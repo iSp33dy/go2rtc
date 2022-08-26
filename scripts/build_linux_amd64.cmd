@@ -1,4 +1,5 @@
 @SET GOOS=linux
 @SET GOARCH=amd64
-cd ..
-go build -ldflags "-s -w" -trimpath && upx-3.96 go2rtc
+@cd ..
+del go2rtc
+go build -ldflags "-s -w" -trimpath
