@@ -23,6 +23,8 @@ go2rtc_win*
 website/.vitepress/cache
 website/.vitepress/dist
 
+*.patch
+
 node_modules
 package-lock.json
 CLAUDE.md
