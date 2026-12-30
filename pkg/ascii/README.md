@@ -1,4 +1,4 @@
-## Useful links
+## Nützliche Links
 
 - https://en.wikipedia.org/wiki/ANSI_escape_code
 - https://paulbourke.net/dataformats/asciiart/

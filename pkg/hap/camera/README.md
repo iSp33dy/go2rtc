@@ -1,3 +1,3 @@
-## Useful links
+## Nützliche Links
 
 - https://github.com/bauer-andreas/secure-video-specification

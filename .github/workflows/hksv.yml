@@ -1,0 +1,47 @@
+name: HKSV build and release
+
+on:
+  push:
+    branches:
+      - hksv
+    tags:
+      - 'hksv-v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: HKSV bauen und veröffentlichen
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Build linux/amd64 and linux/arm64
+        env:
+          CGO_ENABLED: "0"
+        run: |
+          set -euo pipefail
+          for arch in amd64 arm64; do
+            GOOS=linux GOARCH="$arch" go build -trimpath -ldflags "-s -w" \
+              -o "go2rtc-hksv-linux-${arch}" .
+          done
+          cp scripts/install-frigate-hksv.sh go2rtc-hksv-install.sh
+
+      - name: Create GitHub release
+        if: startsWith(github.ref, 'refs/tags/hksv-v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_VERSION: ${{ github.ref_name }}
+        run: |
+          sed "s|@VERSION@|${RELEASE_VERSION}|g" .github/hksv-release-notes.md > release-notes.md
+          gh release create "${GITHUB_REF_NAME}" go2rtc-hksv-linux-amd64 go2rtc-hksv-linux-arm64 go2rtc-hksv-install.sh \
+            --title "${GITHUB_REF_NAME}" --notes-file release-notes.md

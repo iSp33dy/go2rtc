@@ -2,12 +2,12 @@
 
 [`new in v1.6.1`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.6.1)
 
-Private format in some cameras from [dvr163.com](http://help.dvr163.com/) and [eseecloud.com](http://www.eseecloud.com/).
+Privates Format einiger Kameras von [dvr163.com](http://help.dvr163.com/) und [eseecloud.com](http://www.eseecloud.com/).
 
-## Configuration
+## Konfiguration
 
-- you can skip `username`, `password`, `port`, `ch` and `stream` if they are default
-- set up separate streams for different channels and streams
+- Sie können `username`, `password`, `port`, `ch` und `stream` weglassen, wenn sie den Standardwerten entsprechen
+- Richten Sie für verschiedene Kanäle und Streams separate Streams ein
 
 ```yaml
 streams:

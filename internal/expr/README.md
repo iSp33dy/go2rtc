@@ -2,21 +2,21 @@
 
 [`new in v1.8.2`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.8.2)
 
-[Expr](https://github.com/antonmedv/expr) - expression language and expression evaluation for Go.
+[Expr](https://github.com/antonmedv/expr) - Ausdruckssprache und Ausdrucksauswertung für Go.
 
-- [language definition](https://expr.medv.io/docs/Language-Definition) - takes best from JS, Python, Jinja2 syntax
-- your expression should return a link of any supported source
-- expression supports multiple operation, but:
-  - all operations must be separated by a semicolon
-  - all operations, except the last one, must declare a new variable (`let s = "abc";`)
-  - the last operation should return a string
-- go2rtc supports additional functions:
-  - `fetch` - JS-like HTTP requests
-  - `match` - JS-like RegExp queries
+- [Sprachdefinition](https://expr.medv.io/docs/Language-Definition) - vereint das Beste aus der JS-, Python- und Jinja2-Syntax
+- Dein Ausdruck sollte einen Link zu einer beliebigen unterstützten Quelle zurückgeben
+- Der Ausdruck unterstützt mehrere Operationen, aber:
+  - Alle Operationen müssen durch ein Semikolon getrennt werden
+  - Alle Operationen außer der letzten müssen eine neue Variable deklarieren (`let s = "abc";`)
+  - Die letzte Operation sollte einen String zurückgeben
+- go2rtc unterstützt zusätzliche Funktionen:
+  - `fetch` - JS-ähnliche HTTP-Anfragen
+  - `match` - JS-ähnliche RegExp-Abfragen
 
-## Fetch examples
+## Fetch-Beispiele
 
-Multiple fetch requests are executed within a single session. They share the same cookie.
+Mehrere fetch-Anfragen werden innerhalb einer einzigen Sitzung ausgeführt. Sie teilen sich dasselbe Cookie.
 
 **HTTP GET**
 
@@ -34,7 +34,7 @@ var r = fetch('https://example.org/post', {
 });
 ```
 
-**HTTP POST Form**
+**HTTP POST Formular**
 
 ```js
 var r = fetch('https://example.org/post', {
@@ -44,9 +44,9 @@ var r = fetch('https://example.org/post', {
 });
 ```
 
-## Script examples
+## Skriptbeispiele
 
-**Two way audio for Dahua VTO**
+**Zweiwege-Audio für Dahua VTO**
 
 ```yaml
 streams:
@@ -61,7 +61,7 @@ streams:
 
 **dom.ru**
 
-You can get credentials from https://github.com/ad/domru
+Zugangsdaten findest du unter https://github.com/ad/domru
 
 ```yaml
 streams:
@@ -102,9 +102,9 @@ streams:
     'rtsp://' + r2.server.domain + '/' + r2.number + '?token=' + r2.token_l
 ```
 
-**Parse HLS files from Apple**
+**HLS-Dateien von Apple analysieren**
 
-Same example in two languages - python and expr.
+Dasselbe Beispiel in zwei Sprachen - Python und expr.
 
 ```yaml
 streams:
@@ -138,7 +138,7 @@ streams:
     "ffmpeg:" + url3 + "#video=copy"
 ```
 
-## Comparison
+## Vergleich
 
 | expr                         | python                     | js                             |
 |------------------------------|----------------------------|--------------------------------|

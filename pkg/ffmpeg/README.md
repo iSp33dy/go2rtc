@@ -1,18 +1,18 @@
-## FFplay output
+## FFplay-Ausgabe
 
 [FFplay](https://stackoverflow.com/questions/27778678/what-are-mv-fd-aq-vq-sq-and-f-in-a-video-stream) `7.11 A-V:  0.003 fd=   1 aq=   21KB vq=  321KB sq=    0B f=0/0`:
 
-- `7.11` - master clock, is the time from start of the stream/video
-- `A-V` - av_diff, difference between audio and video timestamps
-- `fd` - frames dropped
-- `aq` - audio queue (0 - no delay)
-- `vq` - video queue (0 - no delay)
-- `sq` - subtitle queue
-- `f` - timestamp error correction rate (Not 100% sure)
+- `7.11` - Master Clock, die Zeit seit Beginn des Streams/Videos
+- `A-V` - av_diff, Differenz zwischen Audio- und Video-Zeitstempeln
+- `fd` - verworfene Frames
+- `aq` - Audio-Queue (0 - keine Verzögerung)
+- `vq` - Video-Queue (0 - keine Verzögerung)
+- `sq` - Untertitel-Queue
+- `f` - Rate der Zeitstempel-Fehlerkorrektur (nicht 100 % sicher)
 
-`M-V`, `M-A` means video stream only, audio stream only respectively.
+`M-V`, `M-A` bedeuten nur Videostream bzw. nur Audiostream.
 
-## Devices Windows
+## Geräte unter Windows
 
 ```
 >ffmpeg -hide_banner -f dshow -list_options true -i video="VMware Virtual USB Video Device"
@@ -24,7 +24,7 @@
 [dshow @ 0000025695e52900]   pixel_format=nv12  min s=1280x720 fps=1 max s=1280x720 fps=23 (tv, bt470bg/bt709/unknown, topleft)
 ```
 
-## Devices Mac
+## Geräte unter Mac
 
 ```
 % ./ffmpeg -hide_banner -f avfoundation -list_devices true -i ""
@@ -37,7 +37,7 @@
 [AVFoundation indev @ 0x7f8b1f504d80] [2] Soundflower (64ch)
 ```
 
-## Devices Linux
+## Geräte unter Linux
 
 ```
 # ffmpeg -hide_banner -f v4l2 -list_formats all -i /dev/video0
@@ -52,7 +52,7 @@ streams:
   tts: ffmpeg:#input=-readrate 1 -readrate_initial_burst 0.001 -f lavfi -i "flite=text='1 2 3 4 5 6 7 8 9 0'"#audio=pcma
 ```
 
-## Useful links
+## Nützliche Links
 
 - https://superuser.com/questions/564402/explanation-of-x264-tune
 - https://stackoverflow.com/questions/33624016/why-sliced-thread-affect-so-much-on-realtime-encoding-using-ffmpeg-x264
@@ -65,4 +65,4 @@ streams:
 - https://github.com/leandromoreira/ffmpeg-libav-tutorial
 - https://www.reddit.com/user/VeritablePornocopium/comments/okw130/ffmpeg_with_libfdk_aac_for_windows_x64/
 - https://slhck.info/video/2017/02/24/vbr-settings.html
-- [HomeKit audio samples problem](https://superuser.com/questions/1290996/non-monotonous-dts-with-igndts-flag)
+- [Problem mit HomeKit-Audio-Samples](https://superuser.com/questions/1290996/non-monotonous-dts-with-igndts-flag)

@@ -2,14 +2,14 @@
 
 [`new in v1.2.0`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.2.0)
 
-Private format from DVR-IP NVR, NetSurveillance, Sofia protocol (NETsurveillance ActiveX plugin XMeye SDK).
+Privates Format von DVR-IP NVR, NetSurveillance, Sofia-Protokoll (NETsurveillance ActiveX-Plugin XMeye SDK).
 
-## Configuration
+## Konfiguration
 
-- you can skip `username`, `password`, `port`, `channel` and `subtype` if they are default
-- set up separate streams for different channels
-- use `subtype=0` for Main stream, and `subtype=1` for Extra1 stream
-- only the TCP protocol is supported
+- Sie können `username`, `password`, `port`, `channel` und `subtype` weglassen, wenn sie den Standardwerten entsprechen
+- Richten Sie separate Streams für verschiedene Kanäle ein
+- Verwenden Sie `subtype=0` für den Hauptstream und `subtype=1` für den Extra1-Stream
+- Nur das TCP-Protokoll wird unterstützt
 
 ```yaml
 streams:

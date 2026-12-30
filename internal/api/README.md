@@ -1,22 +1,22 @@
 # HTTP API
 
-The HTTP API is the main part for interacting with the application. Default address: `http://localhost:1984/`.
+Die HTTP API ist der zentrale Teil für die Interaktion mit der Anwendung. Standardadresse: `http://localhost:1984/`.
 
-The HTTP API is described in [OpenAPI](../../website/api/openapi.yaml) format. It can be explored in [interactive viewer](https://go2rtc.org/api/). WebSocket API described [here](ws/README.md).
+Die HTTP API ist im [OpenAPI](../../website/api/openapi.yaml)-Format beschrieben. Sie kann im [interaktiven Viewer](https://go2rtc.org/api/) erkundet werden. Die WebSocket API ist [hier](ws/README.md) beschrieben.
 
-The project's static HTML and JS files are located in the [www](../../www/README.md) folder. An external developer can use them as a basis for integrating go2rtc into their project or for developing a custom web interface for go2rtc.
+Die statischen HTML- und JS-Dateien des Projekts befinden sich im Ordner [www](../../www/README.md). Ein externer Entwickler kann sie als Grundlage für die Integration von go2rtc in sein Projekt oder für die Entwicklung einer eigenen Weboberfläche für go2rtc verwenden.
 
-The contents of `www` folder are built into go2rtc when building, but you can use configuration to specify an external folder as the source of static files.
+Der Inhalt des Ordners `www` wird beim Bauen in go2rtc eingebettet, Sie können jedoch über die Konfiguration einen externen Ordner als Quelle für statische Dateien angeben.
 
-## Configuration
+## Konfiguration
 
-**Important!** go2rtc passes requests from localhost and Unix sockets without HTTP authorization, even if you have it configured. It is your responsibility to set up secure external access to the API. If not properly configured, an attacker can gain access to your cameras and even your server.
+**Wichtig!** go2rtc leitet Anfragen von localhost und Unix-Sockets ohne HTTP-Autorisierung durch, auch wenn Sie eine solche konfiguriert haben. Es liegt in Ihrer Verantwortung, einen sicheren externen Zugriff auf die API einzurichten. Bei fehlerhafter Konfiguration kann ein Angreifer Zugriff auf Ihre Kameras und sogar auf Ihren Server erhalten.
 
-- you can disable HTTP API with `listen: ""` and use, for example, only RTSP client/server protocol
-- you can enable HTTP API only on localhost with `listen: "127.0.0.1:1984"` setting
-- you can change the API `base_path` and host go2rtc on your main app webserver suburl
-- all files from `static_dir` hosted on root path: `/`
-- you can use raw TLS cert/key content or path to files
+- Sie können die HTTP API mit `listen: ""` deaktivieren und beispielsweise nur das RTSP-Client/Server-Protokoll verwenden
+- Sie können die HTTP API mit der Einstellung `listen: "127.0.0.1:1984"` nur auf localhost aktivieren
+- Sie können `base_path` der API ändern und go2rtc unter einer Unter-URL Ihres Haupt-Webservers hosten
+- Alle Dateien aus `static_dir` werden unter dem Wurzelpfad bereitgestellt: `/`
+- Sie können den Inhalt des TLS-Zertifikats/Schlüssels direkt oder den Pfad zu Dateien angeben
 
 ```yaml
 api:
@@ -41,5 +41,5 @@ api:
 
 **PS:**
 
-- MJPEG over WebSocket plays better than native MJPEG because Chrome [bug](https://bugs.chromium.org/p/chromium/issues/detail?id=527446)
-- MP4 over WebSocket was created only for Apple iOS because it doesn't support file streaming
+- MJPEG über WebSocket spielt besser als natives MJPEG, wegen eines Chrome-[Bugs](https://bugs.chromium.org/p/chromium/issues/detail?id=527446)
+- MP4 über WebSocket wurde nur für Apple iOS entwickelt, da es kein Datei-Streaming unterstützt

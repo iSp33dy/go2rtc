@@ -1,27 +1,27 @@
 # Exec
 
-Exec source can run any external application and expect data from it. Two transports are supported - **pipe** ([`new in v1.5.0`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.5.0)) and **RTSP**.
+Die Exec-Quelle kann jede externe Anwendung ausführen und Daten von ihr erwarten. Zwei Transporte werden unterstützt - **pipe** ([`new in v1.5.0`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.5.0)) und **RTSP**.
 
-If you want to use **RTSP** transport, the command must contain the `{output}` argument in any place. On launch, it will be replaced by the local address of the RTSP server.
+Wenn du den **RTSP**-Transport verwenden möchtest, muss der Befehl das Argument `{output}` an beliebiger Stelle enthalten. Beim Start wird es durch die lokale Adresse des RTSP-Servers ersetzt.
 
-**pipe** reads data from app stdout in different formats: **MJPEG**, **H.264/H.265 bitstream**, **MPEG-TS**. Also pipe can write data to app stdin in two formats: **PCMA** and **PCM/48000**.
+**pipe** liest Daten unterschiedlicher Formate aus der Standardausgabe (stdout) der Anwendung: **MJPEG**, **H.264/H.265-Bitstream**, **MPEG-TS**. Außerdem kann pipe Daten in zwei Formaten in die Standardeingabe (stdin) der Anwendung schreiben: **PCMA** und **PCM/48000**.
 
-The source can be used with:
+Die Quelle kann verwendet werden mit:
 
-- [FFmpeg](https://ffmpeg.org/) - go2rtc ffmpeg source is just a shortcut to exec source
-- [FFplay](https://ffmpeg.org/ffplay.html) - play audio on your server
+- [FFmpeg](https://ffmpeg.org/) - Die go2rtc-ffmpeg-Quelle ist nur eine Abkürzung für die exec-Quelle
+- [FFplay](https://ffmpeg.org/ffplay.html) - Audio auf deinem Server abspielen
 - [GStreamer](https://gstreamer.freedesktop.org/)
 - [Raspberry Pi Cameras](https://www.raspberrypi.com/documentation/computers/camera_software.html)
-- any of your own software
+- Jede eigene Software
 
-## Configuration
+## Konfiguration
 
-Pipe commands support parameters (format: `exec:{command}#{param1}#{param2}`):
+Pipe-Befehle unterstützen Parameter (Format: `exec:{command}#{param1}#{param2}`):
 
-- `killsignal` - signal which will be sent to stop the process (numeric form)
-- `killtimeout` - time in seconds for forced termination with sigkill
-- `backchannel` - enable backchannel for two-way audio
-- `starttimeout` - time in seconds for waiting first byte from RTSP
+- `killsignal` - Signal, das zum Beenden des Prozesses gesendet wird (numerische Form)
+- `killtimeout` - Zeit in Sekunden für die erzwungene Beendigung mit sigkill
+- `backchannel` - aktiviert den Backchannel für Zweiwege-Audio
+- `starttimeout` - Zeit in Sekunden, die auf das erste Byte von RTSP gewartet wird
 
 ```yaml
 streams:
@@ -36,8 +36,8 @@ streams:
 
 ## Backchannel
 
-- You can check audio card names in the **Go2rtc > WebUI > Add**
-- You can specify multiple backchannel lines with different codecs
+- Du kannst die Namen der Audiokarten unter **Go2rtc > WebUI > Add** prüfen
+- Du kannst mehrere Backchannel-Zeilen mit unterschiedlichen Codecs angeben
 
 ```yaml
 sources:

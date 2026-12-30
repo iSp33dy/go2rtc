@@ -1,53 +1,53 @@
 # Pinggy
 
-[Pinggy](https://pinggy.io/) - nice service for public tunnels to your local services.
+[Pinggy](https://pinggy.io/) – praktischer Dienst für öffentliche Tunnel zu Ihren lokalen Diensten.
 
-**Features:**
+**Funktionen:**
 
-- A free account does not require registration.
-- It does not require downloading third-party binaries and works over the SSH protocol.
-- Works with HTTP, TCP and UDP protocols.
-- Creates HTTPS for your HTTP services.
+- Ein kostenloses Konto erfordert keine Registrierung.
+- Es erfordert keinen Download von Binärdateien von Drittanbietern und funktioniert über das SSH-Protokoll.
+- Funktioniert mit den Protokollen HTTP, TCP und UDP.
+- Erstellt HTTPS für Ihre HTTP-Dienste.
 
 > [!IMPORTANT]
-> A free account creates a tunnel with a random address that only works for an hour. It is suitable for testing purposes ONLY.
+> Ein kostenloses Konto erstellt einen Tunnel mit einer zufälligen Adresse, der nur eine Stunde lang funktioniert. Er ist NUR für Testzwecke geeignet.
 
 > [!CAUTION]
-> Public access to go2rtc without authorization puts your entire home network at risk. Use with caution.
+> Öffentlicher Zugriff auf go2rtc ohne Autorisierung gefährdet Ihr gesamtes Heimnetzwerk. Verwenden Sie dies mit Vorsicht.
 
-**Why:**
+**Warum:**
 
-- It's easy to set up HTTPS for testing two-way audio.
-- It's easy to check whether external access via WebRTC technology will work.
-- It's easy to share direct access to your RTSP or HTTP camera with the go2rtc developer. If such access is necessary to debug your problem.
+- Es ist einfach, HTTPS zum Testen von Zwei-Wege-Audio einzurichten.
+- Es ist einfach zu prüfen, ob externer Zugriff über WebRTC-Technologie funktionieren wird.
+- Es ist einfach, direkten Zugriff auf Ihre RTSP- oder HTTP-Kamera für den go2rtc-Entwickler freizugeben. Wenn ein solcher Zugriff zur Fehlerbehebung Ihres Problems erforderlich ist.
 
-## Configuration
+## Konfiguration
 
-You will find public links in the go2rtc log after startup.
+Nach dem Start finden Sie öffentliche Links im go2rtc-Log.
 
-**Tunnel to go2rtc WebUI.**
+**Tunnel zur go2rtc-WebUI.**
 
 ```yaml
 pinggy:
   tunnel: http://localhost:1984
 ```
 
-**Tunnel to RTSP camera.**
+**Tunnel zur RTSP-Kamera.**
 
-For example, you have camera: `rtsp://admin:password@192.168.1.123/cam/realmonitor?channel=1&subtype=0`
+Sie haben beispielsweise eine Kamera: `rtsp://admin:password@192.168.1.123/cam/realmonitor?channel=1&subtype=0`
 
 ```yaml
 pinggy:
   tunnel: tcp://192.168.10.91:554
 ```
 
-In go2rtc logs you will get similar output:
+In den go2rtc-Logs erhalten Sie eine ähnliche Ausgabe:
 
 ```
 16:17:43.167 INF [pinggy] proxy url=tcp://abcde-123-123-123-123.a.free.pinggy.link:12345
 ```
 
-Now you have a working stream:
+Jetzt haben Sie einen funktionierenden Stream:
 
 ```
 rtsp://admin:password@abcde-123-123-123-123.a.free.pinggy.link:12345/cam/realmonitor?channel=1&subtype=0

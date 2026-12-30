@@ -1,27 +1,27 @@
 # Echo
 
-Some sources may have a dynamic link. And you will need to get it using a Bash or Python script. Your script should echo a link to the source. RTSP, FFmpeg or any of the supported sources.
+Manche Quellen können einen dynamischen Link haben. Dann musst du ihn mit einem Bash- oder Python-Skript abrufen. Dein Skript sollte einen Link zur Quelle ausgeben. RTSP, FFmpeg oder jede andere unterstützte Quelle.
 
-**Docker** and **Home Assistant add-on** users have preinstalled `python3`, `curl`, `jq`.
+Nutzer von **Docker** und dem **Home Assistant Add-on** haben `python3`, `curl` und `jq` vorinstalliert.
 
-## Configuration
+## Konfiguration
 
 ```yaml
 streams:
   apple_hls: echo:python3 hls.py https://developer.apple.com/streaming/examples/basic-stream-osx-ios5.html
 ```
 
-## Install python libraries
+## Python-Bibliotheken installieren
 
-**Docker** and **Hass Add-on** users have preinstalled `python3` without any additional libraries, like [requests](https://requests.readthedocs.io/) or others. If you need some additional libraries - you need to install them to folder with your script:
+Nutzer von **Docker** und dem **Hass-Add-on** haben `python3` ohne zusätzliche Bibliotheken wie [requests](https://requests.readthedocs.io/) oder andere vorinstalliert. Wenn du weitere Bibliotheken benötigst, musst du sie im Ordner deines Skripts installieren:
 
-1. Install [SSH & Web Terminal](https://github.com/hassio-addons/addon-ssh)
-2. Goto Add-on Web UI
-3. Install library: `pip install requests -t /config/echo`
-4. Add your script to `/config/echo/myscript.py`
-5. Use your script as source `echo:python3 /config/echo/myscript.py`
+1. Installiere [SSH & Web Terminal](https://github.com/hassio-addons/addon-ssh)
+2. Gehe zur WebUI des Add-ons
+3. Installiere die Bibliothek: `pip install requests -t /config/echo`
+4. Lege dein Skript in `/config/echo/myscript.py` ab
+5. Verwende dein Skript als Quelle `echo:python3 /config/echo/myscript.py`
 
-## Example: Apple HLS
+## Beispiel: Apple HLS
 
 ```yaml
 streams:

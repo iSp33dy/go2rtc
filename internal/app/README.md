@@ -1,31 +1,31 @@
 # App
 
-The application module is responsible for reading configuration files, running other modules and setting up [logs](#log).
+Das Anwendungsmodul ist dafür verantwortlich, Konfigurationsdateien zu lesen, andere Module auszuführen und die [Protokollierung](#protokollierung) einzurichten.
 
-The configuration can be edited through the application's WebUI with code highlighting, syntax and specification checking.
+Die Konfiguration kann über die WebUI der Anwendung mit Code-Hervorhebung sowie Syntax- und Spezifikationsprüfung bearbeitet werden.
 
-- By default, go2rtc will search for the `go2rtc.yaml` config file in the current working directory
-- go2rtc supports multiple config files:
+- Standardmäßig sucht go2rtc im aktuellen Arbeitsverzeichnis nach der Konfigurationsdatei `go2rtc.yaml`
+- go2rtc unterstützt mehrere Konfigurationsdateien:
   - `go2rtc -c config1.yaml -c config2.yaml -c config3.yaml`
-- go2rtc supports inline config in multiple formats from the command line:
+- go2rtc unterstützt Inline-Konfiguration in mehreren Formaten über die Kommandozeile:
   - **YAML**: `go2rtc -c '{log: {format: text}}'`
   - **JSON**: `go2rtc -c '{"log":{"format":"text"}}'`
   - **key=value**: `go2rtc -c log.format=text`
-- Each subsequent config will overwrite the previous one (but only for defined params)
+- Jede nachfolgende Konfiguration überschreibt die vorherige (jedoch nur für definierte Parameter)
 
 ```
 go2rtc -config "{log: {format: text}}" -config /config/go2rtc.yaml -config "{rtsp: {listen: ''}}" -config /usr/local/go2rtc/go2rtc.yaml
 ```
 
-or a simpler version
+oder eine einfachere Variante
 
 ```
 go2rtc -c log.format=text -c /config/go2rtc.yaml -c rtsp.listen='' -c /usr/local/go2rtc/go2rtc.yaml
 ```
 
-## Environment variables
+## Umgebungsvariablen
 
-There is support for loading external variables into the config. First, they will be loaded from [credential files](https://systemd.io/CREDENTIALS). If `CREDENTIALS_DIRECTORY` is not set, then the key will be loaded from an environment variable. If no environment variable is set, then the string will be left as-is.
+Es wird unterstützt, externe Variablen in die Konfiguration zu laden. Zuerst werden sie aus [Credential-Dateien](https://systemd.io/CREDENTIALS) geladen. Ist `CREDENTIALS_DIRECTORY` nicht gesetzt, wird der Schlüssel aus einer Umgebungsvariablen geladen. Ist keine Umgebungsvariable gesetzt, bleibt die Zeichenkette unverändert.
 
 ```yaml
 streams:
@@ -36,24 +36,24 @@ rtsp:
   password: ${RTSP_PASS:secret}  # "secret" if "RTSP_PASS" not set
 ```
 
-## JSON Schema
+## JSON-Schema
 
-Editors like [GoLand](https://www.jetbrains.com/go/) and [VS Code](https://code.visualstudio.com/) support autocomplete and syntax validation.
+Editoren wie [GoLand](https://www.jetbrains.com/go/) und [VS Code](https://code.visualstudio.com/) unterstützen Autovervollständigung und Syntaxvalidierung.
 
 ```yaml
 # yaml-language-server: $schema=https://raw.githubusercontent.com/AlexxIT/go2rtc/master/www/schema.json
 ```
 
-or from a running go2rtc:
+oder von einem laufenden go2rtc:
 
 ```yaml
 # yaml-language-server: $schema=http://localhost:1984/schema.json
 ```
 
-## Defaults
+## Standardwerte
 
-- Default values may change in updates
-- FFmpeg module has many presets, they are not listed here because they may also change in updates
+- Standardwerte können sich bei Updates ändern
+- Das FFmpeg-Modul hat viele Voreinstellungen; sie sind hier nicht aufgeführt, weil sie sich bei Updates ebenfalls ändern können
 
 ```yaml
 api:
@@ -80,9 +80,9 @@ webrtc:
     - urls: [ "stun:stun.cloudflare.com:3478", "stun:stun.l.google.com:19302" ]
 ```
 
-## Log
+## Protokollierung
 
-You can set different log levels for different modules.
+Sie können für verschiedene Module unterschiedliche Protokollierungsstufen festlegen.
 
 ```yaml
 log:
@@ -94,4 +94,4 @@ log:
   api: trace   # module name: log level
 ```
 
-Modules: `api`, `streams`, `rtsp`, `webrtc`, `mp4`, `hls`, `mjpeg`, `hass`, `homekit`, `onvif`, `rtmp`, `webtorrent`, `wyoming`, `echo`, `exec`, `expr`, `ffmpeg`, `wyze`, `xiaomi`.
+Module: `api`, `streams`, `rtsp`, `webrtc`, `mp4`, `hls`, `mjpeg`, `hass`, `homekit`, `onvif`, `rtmp`, `webtorrent`, `wyoming`, `echo`, `exec`, `expr`, `ffmpeg`, `wyze`, `xiaomi`.

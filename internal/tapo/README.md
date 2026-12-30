@@ -2,14 +2,14 @@
 
 [`new in v1.2.0`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.2.0)
 
-[TP-Link Tapo](https://www.tapo.com/) proprietary camera protocol with **two-way audio** support.
+[TP-Link Tapo](https://www.tapo.com/) proprietäres Kameraprotokoll mit **Zweiwege-Audio**-Unterstützung.
 
-- stream quality is the same as [RTSP protocol](https://www.tapo.com/en/faq/34/)
-- use the **cloud password**, this is not the RTSP password! you do not need to add a login!
-- you can also use **UPPERCASE** MD5 hash from your cloud password with `admin` username
-- some new camera firmwares require SHA256 instead of MD5
+- Die Stream-Qualität ist dieselbe wie beim [RTSP-Protokoll](https://www.tapo.com/en/faq/34/)
+- Verwende das **Cloud-Passwort**; dies ist nicht das RTSP-Passwort! Du musst keinen Login hinzufügen!
+- Du kannst auch den **GROSSBUCHSTABEN**-MD5-Hash deines Cloud-Passworts mit dem Benutzernamen `admin` verwenden
+- Einige neue Kamera-Firmware-Versionen erfordern SHA256 statt MD5
 
-## Configuration
+## Konfiguration
 
 ```yaml
 streams:
@@ -35,25 +35,25 @@ echo -n "cloud password" | shasum -a 256 | awk '{print toupper($0)}'
 [`new in v1.7.0`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.7.0)
 
 > [!NOTE]
-> This source should be moved to separate module. Because it's source code not related to Tapo.
+> Diese Quelle sollte in ein separates Modul verschoben werden, da ihr Quellcode nicht mit Tapo zusammenhängt.
 
-[TP-Link Kasa](https://www.kasasmart.com/) non-standard protocol [more info](https://medium.com/@hu3vjeen/reverse-engineering-tp-link-kc100-bac4641bf1cd).
+[TP-Link Kasa](https://www.kasasmart.com/) nicht standardisiertes Protokoll [mehr Infos](https://medium.com/@hu3vjeen/reverse-engineering-tp-link-kc100-bac4641bf1cd).
 
-- `username` - urlsafe email, `alex@gmail.com` -> `alex%40gmail.com`
-- `password` - base64password, `secret1` -> `c2VjcmV0MQ==`
+- `username` - URL-sichere E-Mail-Adresse, `alex@gmail.com` -> `alex%40gmail.com`
+- `password` - Base64-Passwort, `secret1` -> `c2VjcmV0MQ==`
 
 ```yaml
 streams:
   kc401: kasa://username:password@192.168.1.123:19443/https/stream/mixed
 ```
 
-Tested: KD110, KC200, KC401, KC420WS, EC71.
+Getestet: KD110, KC200, KC401, KC420WS, EC71.
 
 ## TP-Link Vigi
 
 [`new in v1.9.8`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.9.8)
 
-[TP-Link VIGI](https://www.vigi.com/) cameras. These are cameras from a different sub-brand, but the format is very similar to Tapo. Only the authorization is different. Read more [here](https://github.com/AlexxIT/go2rtc/issues/1470).
+[TP-Link VIGI](https://www.vigi.com/)-Kameras. Dies sind Kameras einer anderen Untermarke, aber das Format ist dem von Tapo sehr ähnlich. Nur die Autorisierung ist anders. Mehr dazu [hier](https://github.com/AlexxIT/go2rtc/issues/1470).
 
 ```yaml
 streams:

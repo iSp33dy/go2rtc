@@ -1,66 +1,66 @@
 # Real-Time Messaging Protocol
 
-This module provides the following features for the RTMP protocol:
+Dieses Modul bietet die folgenden Funktionen für das RTMP-Protokoll:
 
-- Streaming input - [RTMP client](#rtmp-client)
-- Streaming output and ingest in `rtmp` format - [RTMP server](#rtmp-server)
-- Streaming output and ingest in `flv` format - [FLV server](#flv-server)
+- Streaming-Eingang – [RTMP-Client](#rtmp-client)
+- Streaming-Ausgang und Ingest im Format `rtmp` – [RTMP-Server](#rtmp-server)
+- Streaming-Ausgang und Ingest im Format `flv` – [FLV-Server](#flv-server)
 
-## RTMP Client
+## RTMP-Client
 
-You can get a stream from an RTMP server, for example [Nginx with nginx-rtmp-module](https://github.com/arut/nginx-rtmp-module).
+Sie können einen Stream von einem RTMP-Server beziehen, zum Beispiel [Nginx mit nginx-rtmp-module](https://github.com/arut/nginx-rtmp-module).
 
-### Client Configuration
+### Client-Konfiguration
 
 ```yaml
 streams:
   rtmp_stream: rtmp://192.168.1.123/live/camera1
 ```
 
-## RTMP Server
+## RTMP-Server
 
-[`new in v1.8.0`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.8.0)
+[`neu in v1.8.0`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.8.0)
 
-Streaming output stream in `rtmp` format:
+Streaming-Ausgang eines Streams im Format `rtmp`:
 
 ```shell
 ffplay rtmp://localhost:1935/camera1
 ```
 
-Streaming ingest stream in `rtmp` format:
+Streaming-Ingest eines Streams im Format `rtmp`:
 
 ```shell
 ffmpeg -re -i BigBuckBunny.mp4 -c copy -f flv rtmp://localhost:1935/camera1
 ```
 
-### Server Configuration
+### Server-Konfiguration
 
-By default, the RTMP server is disabled.
+Standardmäßig ist der RTMP-Server deaktiviert.
 
 ```yaml
 rtmp:
   listen: ":1935"  # by default - disabled!
 ```
 
-## FLV Server
+## FLV-Server
 
-Streaming output in `flv` format.
+Streaming-Ausgang im Format `flv`.
 
 ```shell
 ffplay http://localhost:1984/stream.flv?src=camera1
 ```
 
-Streaming ingest in `flv` format.
+Streaming-Ingest im Format `flv`.
 
 ```shell
 ffmpeg -re -i BigBuckBunny.mp4 -c copy -f flv http://localhost:1984/api/stream.flv?dst=camera1
 ```
 
-## Tested clients
+## Getestete Clients
 
-| From   | To                              | Comment |
-|--------|---------------------------------|---------|
-| go2rtc | Reolink RLC-520A fw. v3.1.0.801 | OK      |
+| Von    | An                              | Kommentar |
+|--------|---------------------------------|-----------|
+| go2rtc | Reolink RLC-520A fw. v3.1.0.801 | OK        |
 
 **go2rtc.yaml**
 
@@ -71,9 +71,9 @@ streams:
   rtmp-reolink3: rtmp://192.168.10.92/bcs/channel0_ext.bcs?channel=0&stream=1&user=admin&password=password
 ```
 
-## Tested server
+## Getesteter Server
 
-| From                   | To     | Comment             |
+| Von                    | An     | Kommentar           |
 |------------------------|--------|---------------------|
 | OBS 31.0.2             | go2rtc | OK                  |
 | OpenIPC 2.5.03.02-lite | go2rtc | OK                  |
@@ -91,21 +91,21 @@ streams:
 
 **OBS**
  
-Settings > Stream:
+Einstellungen > Stream:
 
-- Service: Custom
+- Dienst: Benutzerdefiniert
 - Server: rtmp://192.168.10.101/tmp
-- Stream Key: `<empty>`
-- Use auth: `<disabled>`
+- Stream-Schlüssel: `<empty>`
+- Authentifizierung verwenden: `<disabled>`
 
 **OpenIPC**
 
-WebUI > Majestic > Settings > Outgoing
+WebUI > Majestic > Einstellungen > Ausgehend
 
-- Enable
-- Address: rtmp://192.168.10.101/tmp
-- Save
-- Restart
+- Aktivieren
+- Adresse: rtmp://192.168.10.101/tmp
+- Speichern
+- Neustart
 
 **FFmpeg**
 
@@ -115,4 +115,4 @@ ffmpeg -re -i bbb.mp4 -c copy -f flv rtmp://192.168.10.101/tmp
 
 **GoPro**
 
-GoPro Quik > Camera > Translation > Other
+GoPro Quik > Kamera > Übertragung > Sonstige

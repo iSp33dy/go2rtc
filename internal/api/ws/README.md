@@ -1,28 +1,28 @@
 # WebSocket
 
-Endpoint: `/api/ws`
+Endpunkt: `/api/ws`
 
-Query parameters:
+Abfrageparameter:
 
-- `src` (required) - Stream name
+- `src` (erforderlich) – Stream-Name
 
 ### WebRTC
 
-Request SDP:
+Anfrage-SDP:
 
 ```json
 {"type":"webrtc/offer","value":"v=0\r\n..."}
 ```
 
-Response SDP:
+Antwort-SDP:
 
 ```json
 {"type":"webrtc/answer","value":"v=0\r\n..."}
 ```
 
-Request/response candidate:
+Anfrage/Antwort-Kandidat:
 
-- empty value also allowed and optional
+- Ein leerer Wert ist ebenfalls zulässig und optional
 
 ```json
 {"type":"webrtc/candidate","value":"candidate:3277516026 1 udp 2130706431 192.168.1.123 54321 typ host"}
@@ -30,15 +30,15 @@ Request/response candidate:
 
 ### MSE
 
-Request:
+Anfrage:
 
-- codecs list optional
+- Codec-Liste optional
 
 ```json
 {"type":"mse","value":"avc1.640029,avc1.64002A,avc1.640033,hvc1.1.6.L153.B0,mp4a.40.2,mp4a.40.5,flac,opus"}
 ```
 
-Response:
+Antwort:
 
 ```json
 {"type":"mse","value":"video/mp4; codecs=\"avc1.64001F,mp4a.40.2\""}
@@ -46,15 +46,15 @@ Response:
 
 ### HLS
 
-Request:
+Anfrage:
 
 ```json
 {"type":"hls","value":"avc1.640029,avc1.64002A,avc1.640033,hvc1.1.6.L153.B0,mp4a.40.2,mp4a.40.5,flac"}
 ```
 
-Response:
+Antwort:
 
-- you MUST rewrite full HTTP path to `http://192.168.1.123:1984/api/hls/playlist.m3u8`
+- Sie MÜSSEN den vollständigen HTTP-Pfad zu `http://192.168.1.123:1984/api/hls/playlist.m3u8` umschreiben
 
 ```json
 {"type":"hls","value":"#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1000000,CODECS=\"avc1.64001F,mp4a.40.2\"\nhls/playlist.m3u8?id=DvmHdd9w"}
@@ -62,7 +62,7 @@ Response:
 
 ### MJPEG
 
-Request/response:
+Anfrage/Antwort:
 
 ```json
 {"type":"mjpeg"}

@@ -1,49 +1,49 @@
 # Wyoming
 
 > [!NOTE]
-> The format is under development and does not yet work stably.
+> Das Format ist in Entwicklung und funktioniert noch nicht stabil.
 
-This module provide [Wyoming Protocol](https://www.home-assistant.io/integrations/wyoming/) support to create local voice assistants using [Home Assistant](https://www.home-assistant.io/).
+Dieses Modul bietet Unterstützung für das [Wyoming-Protokoll](https://www.home-assistant.io/integrations/wyoming/), um lokale Sprachassistenten mit [Home Assistant](https://www.home-assistant.io/) zu erstellen.
 
-- go2rtc can act as [Wyoming Satellite](https://github.com/rhasspy/wyoming-satellite)
-- go2rtc can act as [Wyoming External Microphone](https://github.com/rhasspy/wyoming-mic-external)
-- go2rtc can act as [Wyoming External Sound](https://github.com/rhasspy/wyoming-snd-external)
-- any supported audio source with PCM codec can be used as audio input
-- any supported two-way audio source with PCM codec can be used as audio output
-- any desktop/server microphone/speaker can be used as two-way audio source
-  - supported any OS via FFmpeg or any similar software
-  - supported Linux via alsa source
-- you can change the behavior using the built-in scripting engine
+- go2rtc kann als [Wyoming-Satellite](https://github.com/rhasspy/wyoming-satellite) agieren
+- go2rtc kann als [Wyoming External Microphone](https://github.com/rhasspy/wyoming-mic-external) agieren
+- go2rtc kann als [Wyoming External Sound](https://github.com/rhasspy/wyoming-snd-external) agieren
+- Jede unterstützte Audioquelle mit PCM-Codec kann als Audioeingabe verwendet werden
+- Jede unterstützte Zweiwege-Audioquelle mit PCM-Codec kann als Audioausgabe verwendet werden
+- Jedes Desktop-/Server-Mikrofon und jeder Lautsprecher kann als Zweiwege-Audioquelle verwendet werden
+  - unterstützt jedes Betriebssystem über FFmpeg oder ähnliche Software
+  - unterstützt Linux über die alsa-Quelle
+- Du kannst das Verhalten mit der integrierten Skript-Engine ändern
 
-## Typical Voice Pipeline
+## Typische Sprachpipeline
 
-1. Audio stream (MIC)
-   - any audio source with PCM codec support (include PCMA/PCMU)
-2. Voice Activity Detector (VAD)
+1. Audiostream (MIC)
+   - jede Audioquelle mit PCM-Codec-Unterstützung (einschließlich PCMA/PCMU)
+2. Sprachaktivitätserkennung (VAD)
 3. Wake Word (WAKE)
    - [OpenWakeWord](https://www.home-assistant.io/voice_control/create_wake_word/)
-4. Speech-to-Text (STT)
+4. Sprach-zu-Text (STT)
    - [Whisper](https://github.com/home-assistant/addons/blob/master/whisper/) 
    - [Vosk](https://github.com/rhasspy/hassio-addons/blob/master/vosk/)
-5. Conversation agent (INTENT)
+5. Konversationsagent (INTENT)
    - [Home Assistant](https://www.home-assistant.io/integrations/conversation/)
-6. Text-to-speech (TTS)
+6. Text-zu-Sprache (TTS)
    - [Google Translate](https://www.home-assistant.io/integrations/google_translate/)
    - [Piper](https://github.com/home-assistant/addons/blob/master/piper/)
-7. Audio stream (SND)
-   - any source with two-way audio (backchannel) and PCM codec support (include PCMA/PCMU)
+7. Audiostream (SND)
+   - jede Quelle mit Zweiwege-Audio (Backchannel) und PCM-Codec-Unterstützung (einschließlich PCMA/PCMU)
 
-You can use a large number of different projects for WAKE, STT, INTENT and TTS thanks to the Home Assistant.
+Dank Home Assistant kannst du eine große Anzahl verschiedener Projekte für WAKE, STT, INTENT und TTS verwenden.
 
-And you can use a large number of different technologies for MIC and SND thanks to Go2rtc.
+Und dank go2rtc kannst du eine große Anzahl verschiedener Technologien für MIC und SND verwenden.
 
-## Configuration
+## Konfiguration
 
-You can optionally specify WAKE service. So go2rtc will start transmitting audio to Home Assistant only after WAKE word. If the WAKE service cannot be connected to or not specified - go2rtc will pass all audio to Home Assistant. In this case WAKE service must be configured in your Voice Assistant pipeline.
+Optional kannst du einen WAKE-Dienst angeben. go2rtc beginnt dann erst nach dem WAKE-Wort mit der Audioübertragung an Home Assistant. Wenn keine Verbindung zum WAKE-Dienst möglich ist oder kein solcher angegeben wurde, leitet go2rtc das gesamte Audio an Home Assistant weiter. In diesem Fall muss der WAKE-Dienst in deiner Sprachassistenten-Pipeline konfiguriert sein.
 
-You can optionally specify VAD threshold. So go2rtc will start transmitting audio to WAKE service only after some audio noise.
+Optional kannst du einen VAD-Schwellenwert angeben. Dann beginnt go2rtc erst nach einem gewissen Audiorauschen mit der Übertragung an den WAKE-Dienst.
 
-Your stream must support audio transmission in PCM codec (include PCMA/PCMU).
+Dein Stream muss die Audioübertragung im PCM-Codec (einschließlich PCMA/PCMU) unterstützen.
 
 ```yaml
 wyoming:
@@ -54,20 +54,20 @@ wyoming:
     vad_threshold: 1                    # optional VAD threshold (from 0.1 to 3.5)
 ```
 
-Home Assistant -> Settings -> Integrations -> Add -> Wyoming Protocol -> Host + Port from `go2rtc.yaml`
+Home Assistant -> Einstellungen -> Integrationen -> Hinzufügen -> Wyoming Protocol -> Host + Port aus `go2rtc.yaml`
 
-Select one or multiple wake words:
+Wähle ein oder mehrere Wake Words aus:
 ```yaml
 wake_uri: tcp://192.168.1.23:10400?name=alexa_v0.1&name=hey_jarvis_v0.1&name=hey_mycroft_v0.1&name=hey_rhasspy_v0.1&name=ok_nabu_v0.1
 ```
 
-## Events
+## Ereignisse
 
-You can add wyoming event handling using the [expr](../expr/README.md) language. For example, to pronounce TTS on some media player from HA.
+Du kannst die Wyoming-Ereignisbehandlung mit der [expr](../expr/README.md)-Sprache hinzufügen. Zum Beispiel, um TTS auf einem Mediaplayer von HA auszusprechen.
 
-Turn on the logs to see what kind of events happens.
+Aktiviere die Logs, um zu sehen, welche Ereignisse auftreten.
 
-This is what the default scripts look like:
+So sehen die Standardskripte aus:
 
 ```yaml
 wyoming:
@@ -82,30 +82,30 @@ wyoming:
       internal-detection: WriteEvent("run-pipeline", '{"start_stage":"asr","end_stage":"tts"}') && Stream()
 ```
 
-Supported functions and variables:
+Unterstützte Funktionen und Variablen:
 
-- `Detect()` - start the VAD and WAKE word detection process
-- `Stream()` - start transmission of audio data to the client (Home Assistant)
-- `Stop()` - stop and disconnect stream without disconnecting client (Home Assistant)
-- `Pause()` - temporary pause of audio transfer, without disconnecting the stream
-- `PlayAudio()` - playing the last audio that was sent from client (Home Assistant)
-- `WriteEvent(type, data)` - send event to client (Home Assistant)
-- `Sleep(duration)` - temporary script pause (ex. `Sleep('1.5s')`)
-- `PlayFile(path)` - play audio from `wav` file
-- `Type` - type (name) of event
-- `Data` - event data in JSON format (ex. `{"text":"how are you"}`)
-- also available other functions from [expr](../expr/README.md) module (ex. `fetch`)
+- `Detect()` - startet den Prozess der VAD- und WAKE-Wort-Erkennung
+- `Stream()` - startet die Übertragung von Audiodaten an den Client (Home Assistant)
+- `Stop()` - stoppt und trennt den Stream, ohne die Verbindung zum Client (Home Assistant) zu trennen
+- `Pause()` - unterbricht die Audioübertragung vorübergehend, ohne den Stream zu trennen
+- `PlayAudio()` - gibt das zuletzt vom Client (Home Assistant) gesendete Audio wieder
+- `WriteEvent(type, data)` - sendet ein Ereignis an den Client (Home Assistant)
+- `Sleep(duration)` - vorübergehende Skriptpause (z. B. `Sleep('1.5s')`)
+- `PlayFile(path)` - gibt Audio aus einer `wav`-Datei wieder
+- `Type` - Typ (Name) des Ereignisses
+- `Data` - Ereignisdaten im JSON-Format (z. B. `{"text":"how are you"}`)
+- Des Weiteren sind weitere Funktionen aus dem [expr](../expr/README.md)-Modul verfügbar (z. B. `fetch`)
 
-If you write a script for an event - the default action is no longer executed. You need to repeat the necessary steps yourself.
+Wenn du ein Skript für ein Ereignis schreibst, wird die Standardaktion nicht mehr ausgeführt. Du musst die notwendigen Schritte selbst wiederholen.
 
-In addition to the standard events, there are two additional events:
+Zusätzlich zu den Standardereignissen gibt es zwei weitere Ereignisse:
 
-- `internal-run` - called after `Detect()` when VAD detected, but WAKE service unavailable
-- `internal-detection` - called after `Detect()` when WAKE word detected
+- `internal-run` - wird nach `Detect()` aufgerufen, wenn VAD erkannt wurde, der WAKE-Dienst aber nicht verfügbar ist
+- `internal-detection` - wird nach `Detect()` aufgerufen, wenn das WAKE-Wort erkannt wurde
 
-**Example 1.** You want to play a sound file when a wake word detected (only `wav` supported):
+**Beispiel 1.** Du möchtest eine Sounddatei abspielen, wenn ein Wake Word erkannt wird (nur `wav` wird unterstützt):
 
-- `PlayFile` and `PlayAudio` functions are executed synchronously, the following steps will be executed only after they are completed
+- Die Funktionen `PlayFile` und `PlayAudio` werden synchron ausgeführt; die folgenden Schritte werden erst nach deren Abschluss ausgeführt
 
 ```yaml
 wyoming:
@@ -114,12 +114,12 @@ wyoming:
       internal-detection: PlayFile('/media/beep.wav') && WriteEvent("run-pipeline", '{"start_stage":"asr","end_stage":"tts"}') && Stream()
 ```
 
-**Example 2.** You want to play TTS on a Home Assistant media player:
+**Beispiel 2.** Du möchtest TTS auf einem Home Assistant-Mediaplayer abspielen:
 
-Each event has a `Type` and `Data` in JSON format. You can use their values in scripts.
+Jedes Ereignis hat einen `Type` und `Data` im JSON-Format. Du kannst deren Werte in Skripten verwenden.
 
-- in the `synthesize` step, we get the value of the `text` and call the HA REST API
-- in the `audio-stop` step we get the duration of the TTS in seconds, wait for this time and start the pipeline again
+- Im Schritt `synthesize` rufen wir den Wert von `text` ab und rufen die HA-REST-API auf
+- Im Schritt `audio-stop` rufen wir die Dauer des TTS in Sekunden ab, warten diese Zeit ab und starten die Pipeline erneut
 
 ```yaml
 wyoming:
@@ -144,9 +144,9 @@ wyoming:
         Sleep(delay) && WriteEvent("played") && Detect()
 ```
 
-## Config examples
+## Konfigurationsbeispiele
 
-Satellite on Windows server using FFmpeg and FFplay.
+Satellite auf einem Windows-Server mit FFmpeg und FFplay.
 
 ```yaml
 streams:
@@ -162,7 +162,7 @@ wyoming:
     vad_threshold: 1
 ```
 
-Satellite on Dahua camera with two-way audio support.
+Satellite an einer Dahua-Kamera mit Zweiwege-Audio-Unterstützung.
 
 ```yaml
 streams:
@@ -177,7 +177,7 @@ wyoming:
     vad_threshold: 1
 ```
 
-Satellite on external wyoming Microphone and Sound.
+Satellite mit externem Wyoming-Mikrofon und -Sound.
 
 ```yaml
 streams:
@@ -193,9 +193,9 @@ wyoming:
     vad_threshold: 1
 ```
 
-## Wyoming External Microphone and Sound
+## Externes Wyoming-Mikrofon und -Sound
 
-Advanced users, who want to enjoy the [Wyoming Satellite](https://github.com/rhasspy/wyoming-satellite) project, can use go2rtc as a [Wyoming External Microphone](https://github.com/rhasspy/wyoming-mic-external) or [Wyoming External Sound](https://github.com/rhasspy/wyoming-snd-external).
+Fortgeschrittene Nutzer, die das Projekt [Wyoming Satellite](https://github.com/rhasspy/wyoming-satellite) nutzen möchten, können go2rtc als [Wyoming External Microphone](https://github.com/rhasspy/wyoming-mic-external) oder [Wyoming External Sound](https://github.com/rhasspy/wyoming-snd-external) verwenden.
 
 **go2rtc.yaml**
 
@@ -234,7 +234,7 @@ services:
       - "--debug"
 ```
 
-## Wyoming External Source
+## Externe Wyoming-Quelle
 
 **go2rtc.yaml**
 

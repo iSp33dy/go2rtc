@@ -2,9 +2,9 @@
 
 [`new in v1.3.0`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.3.0)
 
-This source type supports only backchannel audio for the [Hikvision ISAPI](https://tpp.hikvision.com/download/ISAPI_OTAP) protocol. So it should be used as a second source in addition to the RTSP protocol.
+Dieser Quelltyp unterstützt nur Rückkanal-Audio für das [Hikvision ISAPI](https://tpp.hikvision.com/download/ISAPI_OTAP)-Protokoll. Daher sollte er als zweite Quelle zusätzlich zum RTSP-Protokoll verwendet werden.
 
-## Configuration
+## Konfiguration
 
 ```yaml
 streams:

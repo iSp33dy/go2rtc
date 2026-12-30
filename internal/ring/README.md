@@ -1,14 +1,14 @@
 # Ring
 
-[`new in v1.9.13`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.9.13) by [@seydx](https://github.com/seydx)
+[`new in v1.9.13`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.9.13) von [@seydx](https://github.com/seydx)
 
-This source type supports Ring cameras with [two-way audio](../../README.md#two-way-audio) support.
+Dieser Quelltyp unterstützt Ring-Kameras mit [Zwei-Wege-Audio](../../README.md#zwei-wege-audio).
 
-## Configuration
+## Konfiguration
 
-If you have a `refresh_token` and `device_id`, you can use them in the `go2rtc.yaml` config file.
+Wenn Sie einen `refresh_token` und eine `device_id` haben, können Sie sie in der Konfigurationsdatei `go2rtc.yaml` verwenden.
 
-Otherwise, you can use the go2rtc web interface and add your Ring account (WebUI > Add > Ring). Once added, it will list all your Ring cameras.
+Andernfalls können Sie die go2rtc-Weboberfläche verwenden und Ihr Ring-Konto hinzufügen (WebUI > Add > Ring). Nach dem Hinzufügen werden alle Ihre Ring-Kameras aufgelistet.
 
 ```yaml
 streams:

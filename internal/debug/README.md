@@ -1,3 +1,3 @@
 # Debug
 
-This module provides `GET /api/stack`, with which you can find hanging goroutines
+Dieses Modul stellt `GET /api/stack` bereit, mit dem Sie hängende Goroutinen finden können.

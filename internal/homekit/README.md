@@ -1,33 +1,33 @@
 # Apple HomeKit
 
-This module supports both client and server for the [Apple HomeKit](https://www.apple.com/home-app/accessories/) protocol.
+Dieses Modul unterstützt sowohl Client als auch Server für das [Apple HomeKit](https://www.apple.com/home-app/accessories/)-Protokoll.
 
-## HomeKit Client
+## HomeKit-Client
 
-**Important:**
+**Wichtig:**
 
-- You can use HomeKit Cameras **without Apple devices** (iPhone, iPad, etc.), it's just a yet another protocol
-- HomeKit device can be paired with only one ecosystem. So, if you have paired it to an iPhone (Apple Home), you can't pair it with Home Assistant or go2rtc. Or if you have paired it to go2rtc, you can't pair it with an iPhone
-- HomeKit device should be on the same network with working [mDNS](https://en.wikipedia.org/wiki/Multicast_DNS) between the device and go2rtc
+- Sie können HomeKit-Kameras **ohne Apple-Geräte** (iPhone, iPad usw.) verwenden; es ist einfach ein weiteres Protokoll
+- Ein HomeKit-Gerät kann nur mit einem Ökosystem gekoppelt werden. Wenn Sie es also mit einem iPhone (Apple Home) gekoppelt haben, können Sie es nicht mit Home Assistant oder go2rtc koppeln. Oder wenn Sie es mit go2rtc gekoppelt haben, können Sie es nicht mit einem iPhone koppeln
+- Das HomeKit-Gerät sollte sich im selben Netzwerk befinden, mit funktionierendem [mDNS](https://en.wikipedia.org/wiki/Multicast_DNS) zwischen dem Gerät und go2rtc
 
-go2rtc supports importing paired HomeKit devices from [Home Assistant](../hass/README.md). 
-So you can use HomeKit camera with Home Assistant and go2rtc simultaneously. 
-If you are using Home Assistant, I recommend pairing devices with it; it will give you more options.
+go2rtc unterstützt den Import gekoppelter HomeKit-Geräte aus [Home Assistant](../hass/README.md).
+So können Sie eine HomeKit-Kamera gleichzeitig mit Home Assistant und go2rtc verwenden.
+Wenn Sie Home Assistant verwenden, empfehle ich, Geräte damit zu koppeln; das gibt Ihnen mehr Optionen.
 
-You can pair device with go2rtc on the HomeKit page. If you can't see your devices, reload the page. 
-Also, try rebooting your HomeKit device (power off). If you still can't see it, you have a problem with mDNS.
+Sie können ein Gerät auf der HomeKit-Seite mit go2rtc koppeln. Wenn Sie Ihre Geräte nicht sehen, laden Sie die Seite neu.
+Versuchen Sie außerdem, Ihr HomeKit-Gerät neu zu starten (auszuschalten). Wenn Sie es immer noch nicht sehen, haben Sie ein Problem mit mDNS.
 
-If you see a device but it does not have a pairing button, it is paired to some ecosystem (Apple Home, Home Assistant, HomeBridge, etc.). You need to delete the device from that ecosystem, and it will be available for pairing. If you cannot unpair the device, you will have to reset it.
+Wenn Sie ein Gerät sehen, es aber keine Kopplungstaste hat, ist es mit einem Ökosystem gekoppelt (Apple Home, Home Assistant, HomeBridge usw.). Sie müssen das Gerät aus diesem Ökosystem löschen, dann steht es zur Kopplung zur Verfügung. Wenn Sie das Gerät nicht entkoppeln können, müssen Sie es zurücksetzen.
 
-**Important:**
+**Wichtig:**
 
-- HomeKit audio uses very non-standard **AAC-ELD** codec with very non-standard params and specification violations
-- Audio can't be played in `VLC` and probably any other player
-- Audio should be transcoded for use with MSE, WebRTC, etc.
+- HomeKit-Audio verwendet einen sehr nicht standardmäßigen **AAC-ELD**-Codec mit sehr nicht standardmäßigen Parametern und Spezifikationsverletzungen
+- Audio kann in `VLC` und wahrscheinlich in keinem anderen Player abgespielt werden
+- Audio sollte für die Verwendung mit MSE, WebRTC usw. transkodiert werden
 
-### Client Configuration
+### Client-Konfiguration
 
-Recommended settings for using HomeKit Camera with WebRTC, MSE, MP4, RTSP:
+Empfohlene Einstellungen für die Verwendung einer HomeKit-Kamera mit WebRTC, MSE, MP4, RTSP:
 
 ```yaml
 streams:
@@ -36,26 +36,26 @@ streams:
     - ffmpeg:aqara_g3#audio=aac#audio=opus
 ```
 
-RTSP link with "normal" audio for any player: `rtsp://192.168.1.123:8554/aqara_g3?video&audio=aac`
+RTSP-Link mit „normalem“ Audio für jeden Player: `rtsp://192.168.1.123:8554/aqara_g3?video&audio=aac`
 
-**This source is in active development!** Tested only with [Aqara Camera Hub G3](https://www.aqara.com/eu/product/camera-hub-g3) (both EU and CN versions).
+**Diese Quelle befindet sich in aktiver Entwicklung!** Nur mit [Aqara Camera Hub G3](https://www.aqara.com/eu/product/camera-hub-g3) getestet (sowohl EU- als auch CN-Versionen).
 
-## HomeKit Server
+## HomeKit-Server
 
-[`new in v1.7.0`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.7.0)
+[`neu in v1.7.0`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.7.0)
 
-HomeKit module can work in two modes:
+Das HomeKit-Modul kann in zwei Modi arbeiten:
 
-- export any H264 camera to Apple HomeKit
-- transparent proxy any Apple HomeKit camera (Aqara, Eve, Eufy, etc.) back to Apple HomeKit, so you will have all camera features in Apple Home and also will have RTSP/WebRTC/MP4/etc. from your HomeKit camera
+- jede H264-Kamera nach Apple HomeKit exportieren
+- jede Apple-HomeKit-Kamera (Aqara, Eve, Eufy usw.) transparent als Proxy zurück nach Apple HomeKit leiten, sodass Sie alle Kamerafunktionen in Apple Home haben und außerdem RTSP/WebRTC/MP4/usw. von Ihrer HomeKit-Kamera erhalten
 
-**Important**
+**Wichtig**
 
-- HomeKit cameras support only H264 video and OPUS audio
+- HomeKit-Kameras unterstützen nur H264-Video und OPUS-Audio
 
-### Server Configuration
+### Server-Konfiguration
 
-**Minimal config**
+**Minimale Konfiguration**
 
 ```yaml
 streams:
@@ -64,7 +64,7 @@ homekit:
   dahua1:  # same stream ID from streams list, default PIN - 19550224
 ```
 
-**Full config**
+**Vollständige Konfiguration**
 
 ```yaml
 streams:
@@ -84,23 +84,17 @@ homekit:
 
 ### HKSV (HomeKit Secure Video)
 
-go2rtc can expose any camera as a HomeKit Secure Video (HKSV) camera. This allows Apple Home to record video clips to iCloud when motion is detected.
+go2rtc kann jede Kamera als HomeKit Secure Video (HKSV)-Kamera bereitstellen. Dadurch kann Apple Home Videoclips in iCloud aufzeichnen, wenn Bewegung erkannt wird.
 
-**Requirements:**
-- Apple Home Hub (Apple TV, HomePod or iPad) on the same network
-- iCloud storage plan with HomeKit Secure Video support
-- Camera source with H264 video (AAC audio recommended)
+**Anforderungen:**
+- Apple Home Hub (Apple TV, HomePod oder iPad) im selben Netzwerk
+- iCloud-Speichertarif mit Unterstützung für HomeKit Secure Video
+- Kameraquelle mit H264-Video (AAC-Audio empfohlen)
 
-**No re-pairing needed to enable this on an existing camera.** Some other
-guides say you have to remove and re-add an already-paired accessory after
-turning on `hksv: true`, because a paired Home Hub only re-reads
-`/accessories` when the mDNS config number (`c#`) changes, and hardcoding it
-to `1` means it never does. This fork derives `c#` from a hash of the
-accessory database instead, so it moves whenever the database does -
-including the moment you flip on `hksv: true` - and the hub picks up the new
-recording services on its own.
+**Zum Aktivieren bei einer bereits gekoppelten Kamera ist keine erneute Kopplung nötig.** Andere
+Anleitungen besagen, dass Sie ein bereits gekoppeltes Zubehör nach dem Einschalten von `hksv: true` entfernen und erneut hinzufügen müssen, weil ein gekoppelter Home Hub `/accessories` nur dann neu liest, wenn sich die mDNS-Konfigurationsnummer (`c#`) ändert, und ein Festwert `1` bedeutet, dass dies nie geschieht. Dieser Fork leitet `c#` stattdessen aus einem Hash der Zubehör-Datenbank ab, sodass sie sich immer dann ändert, wenn sich die Datenbank ändert – einschließlich in dem Moment, in dem Sie `hksv: true` einschalten – und der Hub die neuen Aufnahmedienste von selbst übernimmt.
 
-**Minimal HKSV config**
+**Minimale HKSV-Konfiguration**
 
 ```yaml
 streams:
@@ -112,7 +106,7 @@ homekit:
     motion: continuous   # always report motion, Home Hub decides what to record
 ```
 
-**Full HKSV config**
+**Vollständige HKSV-Konfiguration**
 
 ```yaml
 streams:
@@ -129,11 +123,9 @@ homekit:
     motion: api          # motion triggered via API
 ```
 
-**Non-16:9 sensors (portrait doorbells, unusual aspect ratios)**
+**Nicht-16:9-Sensoren (Hochformat-Türklingeln, ungewöhnliche Seitenverhältnisse)**
 
-By default the accessory advertises the standard 1920x1080 and 1280x720
-landscape configurations. A camera whose sensor isn't 16:9 - a portrait
-doorbell, most commonly - needs its own:
+Standardmäßig bewirbt das Zubehör die standardmäßigen 1920x1080- und 1280x720-Querformat-Konfigurationen. Eine Kamera, deren Sensor nicht 16:9 entspricht – am häufigsten eine Hochformat-Türklingel – benötigt ihre eigene:
 
 ```yaml
 homekit:
@@ -142,21 +134,11 @@ homekit:
     recording_resolution: 1200x1600  # match your sensor's aspect ratio
 ```
 
-This only changes what the accessory *advertises* - it does not resize,
-crop, or transcode anything. The video source is untouched either way.
+Dies ändert nur, was das Zubehör *bewirbt* – es skaliert, beschneidet oder transkodiert nichts. Die Videoquelle bleibt in jedem Fall unangetastet.
 
-That distinction matters because of what's actually been observed against a
-real Home Hub: HKSV tolerates recording a **larger landscape** resolution
-than advertised without complaint (a 4K source against a 1920x1080/1280x720
-advertised config records fine, no transcode needed) - but a **portrait**
-source against only-landscape advertised configs stalls silently. The hub
-picks a Selected Configuration and then simply never opens a DataStream, no
-error anywhere. So `recording_resolution` is usually only necessary to fix
-the *orientation* mismatch, not the size - set it to any portrait size, even
-one much smaller than your actual sensor, and passthrough of the real
-(larger) resolution still works.
+Diese Unterscheidung ist wichtig wegen dessen, was tatsächlich mit einem echten Home Hub beobachtet wurde: HKSV toleriert die Aufnahme einer **größeren Querformat**-Auflösung, als beworben wird, ohne Beanstandung (eine 4K-Quelle gegenüber einer beworbenen 1920x1080/1280x720-Konfiguration zeichnet problemlos auf, ohne Transkodierung) – aber eine **Hochformat**-Quelle gegenüber nur im Querformat beworbenen Konfigurationen bleibt stillschweigend stehen. Der Hub wählt eine Selected Configuration und öffnet dann einfach nie einen DataStream, ohne Fehler irgendwo. Daher ist `recording_resolution` normalerweise nur nötig, um die *Orientierungs*abweichung zu beheben, nicht die Größe – setzen Sie es auf eine beliebige Hochformatgröße, sogar eine, die viel kleiner ist als Ihr tatsächlicher Sensor, und der Passthrough der echten (größeren) Auflösung funktioniert trotzdem.
 
-**HKSV Doorbell config**
+**HKSV-Türklingel-Konfiguration**
 
 ```yaml
 homekit:
@@ -166,23 +148,23 @@ homekit:
     motion: api
 ```
 
-**Motion modes:**
+**Bewegungsmodi:**
 
-- `continuous` — MotionDetected is always true; Home Hub continuously receives video and decides what to save. Simplest setup, but see the warning below - clips from a static scene get uploaded and then silently discarded, which looks exactly like broken recording.
-- `detect` — automatic motion detection by analyzing H264 P-frame sizes. No external dependencies or CPU-heavy decoding. Works with any H264 source and resolution. Compares each P-frame size against an adaptive baseline using EMA (exponential moving average). When a P-frame exceeds the threshold ratio, motion is triggered with a 30s hold time and 5s cooldown.
-- `onvif` — subscribes to the camera's own ONVIF PullPoint motion events, so detection happens in-camera instead of being inferred from the video. Usually the most accurate option and costs nothing extra, when the camera supports it.
-- `api` — motion is triggered externally via HTTP API. Use this with Frigate, an ONVIF bridge you already run, or any other motion detection system.
+- `continuous` — MotionDetected ist immer wahr; der Home Hub erhält kontinuierlich Video und entscheidet, was er speichert. Einfachste Einrichtung, aber siehe die Warnung unten – Clips einer statischen Szene werden hochgeladen und dann stillschweigend verworfen, was genau wie eine kaputte Aufnahme aussieht.
+- `detect` — automatische Bewegungserkennung durch Analyse von H264-P-Frame-Größen. Keine externen Abhängigkeiten und keine CPU-intensive Dekodierung. Funktioniert mit jeder H264-Quelle und Auflösung. Vergleicht jede P-Frame-Größe mit einer adaptiven Basislinie mittels EMA (exponentieller gleitender Mittelwert). Wenn ein P-Frame das Schwellenverhältnis überschreitet, wird Bewegung mit einer Haltezeit von 30 s und einer Abklingzeit von 5 s ausgelöst.
+- `onvif` — abonniert die ONVIF-PullPoint-Bewegungsereignisse der Kamera selbst, sodass die Erkennung in der Kamera stattfindet, statt aus dem Video abgeleitet zu werden. Meist die genaueste Option und kostet nichts extra, wenn die Kamera sie unterstützt.
+- `api` — Bewegung wird extern über die HTTP API ausgelöst. Verwenden Sie dies mit Frigate, einer ONVIF-Brücke, die Sie bereits betreiben, oder jedem anderen Bewegungserkennungssystem.
 
-**Warning: with `continuous`, "no recordings appear" can mean nothing was actually
-recorded, not that something is broken.** Apple analyzes every clip HKSV uploads,
-and one showing a static, empty scene gets discarded - silently, with zero error
-on either the accessory or hub side. Fragments still flush, the DataStream still
-opens and closes cleanly, the whole pipeline looks completely healthy throughout.
-Before debugging "recording doesn't work," confirm something was actually moving
-in front of the camera during the window you're checking. `detect`, `onvif` and
-`api` don't have this problem, since they only trigger on real activity.
+**Warnung: Bei `continuous` kann „es erscheinen keine Aufnahmen“ bedeuten, dass tatsächlich nichts
+aufgezeichnet wurde, und nicht, dass etwas kaputt ist.** Apple analysiert jeden Clip, den HKSV hochlädt,
+und einer, der eine statische, leere Szene zeigt, wird verworfen – stillschweigend, mit null Fehlern
+auf Zubehör- oder Hub-Seite. Fragmente werden trotzdem geflusht, der DataStream öffnet und schließt sich
+weiterhin sauber, die gesamte Pipeline sieht durchgehend völlig gesund aus.
+Bevor Sie „die Aufnahme funktioniert nicht“ debuggen, bestätigen Sie, dass sich im geprüften Zeitfenster
+tatsächlich etwas vor der Kamera bewegt hat. `detect`, `onvif` und `api` haben dieses Problem nicht,
+da sie nur bei echter Aktivität auslösen.
 
-**Motion detect config:**
+**Bewegungserkennungs-Konfiguration:**
 
 ```yaml
 homekit:
@@ -192,18 +174,18 @@ homekit:
     motion_threshold: 1.0  # P-frame size / baseline ratio to trigger motion (default: 2.0)
 ```
 
-The `motion_threshold` controls sensitivity — it's the ratio of P-frame size to the adaptive baseline. When a P-frame exceeds `baseline × threshold`, motion is triggered.
+Die `motion_threshold` steuert die Empfindlichkeit – sie ist das Verhältnis der P-Frame-Größe zur adaptiven Basislinie. Wenn ein P-Frame `baseline × threshold` überschreitet, wird Bewegung ausgelöst.
 
-| Scenario | threshold | Notes |
+| Szenario | Schwellenwert | Anmerkungen |
 |---|---|---|
-| Quiet indoor scene | 1.3–1.5 | Low noise, stable baseline, even small motion is visible |
-| Standard camera (yard, hallway) | 2.0 (default) | Good balance between sensitivity and false positives |
-| Outdoor with trees/shadows/wind | 2.5–3.0 | Wind and shadows produce medium P-frames, need margin |
-| Busy street / complex scene | 3.0–5.0 | Lots of background motion, react only to large events |
+| Ruhige Innenraumszene | 1,3–1,5 | Geringes Rauschen, stabile Basislinie, auch kleine Bewegungen sind sichtbar |
+| Standardkamera (Garten, Flur) | 2,0 (Standard) | Guter Kompromiss zwischen Empfindlichkeit und Fehlauslösungen |
+| Außenbereich mit Bäumen/Schatten/Wind | 2,5–3,0 | Wind und Schatten erzeugen mittlere P-Frames, benötigen Spielraum |
+| Belebte Straße / komplexe Szene | 3,0–5,0 | Viele Hintergrundbewegungen, reagieren Sie nur auf große Ereignisse |
 
-Values below 1.0 are meaningless (triggers on every frame). Values above 5.0 require very large motion (person filling half the frame).
+Werte unter 1,0 sind sinnlos (löst bei jedem Frame aus). Werte über 5,0 erfordern sehr große Bewegung (eine Person, die die Hälfte des Bildes füllt).
 
-**How to tune:** set `log.level: trace` and watch `motion: status` lines — they show current `ratio`. Walk in front of the camera and note the ratio values:
+**Vorgehen zum Abstimmen:** Setzen Sie `log.level: trace` und beobachten Sie die Zeilen `motion: status` – sie zeigen das aktuelle `ratio`. Gehen Sie vor die Kamera und notieren Sie die Ratio-Werte:
 
 ```
 motion: status baseline=5000 ratio=0.95  ← quiet
@@ -211,26 +193,25 @@ motion: status baseline=5000 ratio=3.21  ← person walked by
 motion: status baseline=5000 ratio=1.40  ← shadow/wind
 ```
 
-Set threshold between "noise" and "real motion". In this example, 2.0 is a good choice (ignores 1.4, catches 3.2).
+Setzen Sie den Schwellenwert zwischen „Rauschen“ und „echter Bewegung“. In diesem Beispiel ist 2,0 eine gute Wahl (ignoriert 1,4, erfasst 3,2).
 
-The table above is a starting point, not a substitute for tuning per camera from
-real data - noise floors vary far more between individual cameras than by scene
-type. Two failure modes worth knowing about, since no threshold fixes either one:
+Die obige Tabelle ist ein Ausgangspunkt, kein Ersatz für die Abstimmung pro Kamera anhand
+realer Daten – Rauschgrenzen variieren zwischen einzelnen Kameras weit stärker als nach Szenentyp.
+Zwei Fehlerarten, die man kennen sollte, da kein Schwellenwert eine davon behebt:
 
-- **A flat noise floor**: some cameras (a reflective surface, a display, IR
-  interference) sit near the trigger line constantly, producing dozens of
-  false triggers an hour with no time-of-day pattern. Only a much higher
-  threshold helps here, and it's worth checking *why* the noise floor is
-  elevated rather than just raising the number.
-- **A dawn/dusk ramp**: as a scene brightens or dims, P-frame size can climb
-  or fall over several minutes faster than the EMA baseline (`motionAlphaSlow`)
-  can track it, causing a sustained run of false triggers - not discrete
-  events, a steadily climbing ratio across many consecutive triggers in one
-  window. A threshold high enough to survive this is too high for real
-  detection the rest of the day. `onvif` or `api` avoid this failure mode
-  entirely, since they don't infer motion from frame size at all.
+- **Eine flache Rauschgrenze**: Manche Kameras (eine reflektierende Oberfläche, ein Display, IR-
+  Interferenz) liegen ständig nahe der Auslöselinie und erzeugen Dutzende Fehlauslösungen pro Stunde
+  ohne Tageszeitmuster. Hier hilft nur ein deutlich höherer Schwellenwert, und es lohnt sich zu prüfen,
+  *warum* die Rauschgrenze erhöht ist, statt nur die Zahl zu erhöhen.
+- **Ein Dämmerungs-Anstieg**: Je heller oder dunkler eine Szene wird, kann die P-Frame-Größe über mehrere
+  Minuten schneller steigen oder fallen, als die EMA-Basislinie (`motionAlphaSlow`) sie nachverfolgen
+  kann, was zu einer anhaltenden Serie von Fehlauslösungen führt – keine diskreten Ereignisse, sondern
+  ein stetig steigendes Verhältnis über viele aufeinanderfolgende Auslösungen in einem Fenster.
+  Ein Schwellenwert, der hoch genug ist, um das zu überstehen, ist für die tatsächliche Erkennung den
+  Rest des Tages zu hoch. `onvif` oder `api` vermeiden diese Fehlerart vollständig, da sie Bewegung
+  überhaupt nicht aus der Framegröße ableiten.
 
-**Motion via ONVIF:**
+**Bewegung über ONVIF:**
 
 ```yaml
 homekit:
@@ -244,88 +225,15 @@ homekit:
                            # (default: 30)
 ```
 
-Subscribes to the camera's ONVIF PullPoint event service and forwards real
-motion events, instead of inferring them from the video. Requires the camera's
-ONVIF *credentials* specifically - some cameras (Axis, notably) use a separate
-ONVIF user configured in the camera's own settings, distinct from the admin
-login used for RTSP and the web UI, so the same password that works everywhere
-else may still get rejected here with a SOAP `NotAuthorized` fault. Also
-requires an `http://` ONVIF service - an HTTPS-only camera web interface isn't
-supported by the ONVIF client yet.
+Abonniert den ONVIF-PullPoint-Ereignisdienst der Kamera und leitet echte Bewegungsereignisse weiter,
+statt sie aus dem Video abzuleiten. Erfordert speziell die ONVIF-*Zugangsdaten* der Kamera – manche
+Kameras (insbesondere Axis) verwenden einen separaten ONVIF-Benutzer, der in den Einstellungen der Kamera
+selbst konfiguriert wird, getrennt vom Admin-Login für RTSP und die Weboberfläche, sodass dasselbe
+Passwort, das überall sonst funktioniert, hier trotzdem mit einem SOAP-`NotAuthorized`-Fault abgelehnt
+werden kann. Erfordert außerdem einen `http://`-ONVIF-Dienst – eine HTTPS-only-Kamera-Weboberfläche wird
+vom ONVIF-Client noch nicht unterstützt.
 
-**The ONVIF port is often not 80.** It is not discoverable from an RTSP URL, so
-`onvif_url` usually has to name it explicitly. Ports seen in practice: Axis on
-80, TP-Link Tapo on **2020** (80 is closed entirely), Reolink on **8000**.
-Auto-discovery only finds a URL if one of the stream's sources is itself an
-`onvif://` URL, so a stream built from `rtsp://` or `ffmpeg:` needs
-`onvif_url` set or the watcher never starts.
-
-**Using the camera's own analytics instead of plain motion**
-
-By default the accessory listens for the standard ONVIF motion topics. A
-camera that runs its own analytics usually reports them under a vendor topic,
-which is both more accurate and less noisy than a raw pixel-change alarm.
-`onvif_topic` selects one, as a case-insensitive substring of the event topic:
-
-```yaml
-homekit:
-  driveway:
-    hksv: true
-    motion: onvif
-    onvif_url: onvif://user:pass@192.168.1.123
-    onvif_topic: ObjectAnalytics/Device1Scenario1  # AXIS Object Analytics
-```
-
-On an Axis running AXIS Object Analytics, `Device1Scenario1` is the first
-configured scenario and `Device1ScenarioANY` fires for any of them. Scoping the
-scenario to people or vehicles is done in the camera's own AOA configuration,
-so HomeKit only sees the events you care about. A camera typically emits a
-great deal besides motion (one tested Axis sent 137 events in 75 seconds, all
-but 3 of them PTZ and hardware status), and the topic filter discards the rest.
-
-Reolink models with AI detection expose a topic per class, so the trigger can
-be narrowed to exactly one without touching the camera's configuration:
-
-```yaml
-    onvif_topic: MyRuleDetector/PeopleDetect  # or VehicleDetect, DogCatDetect,
-                                              # Package, FaceDetect, Visitor
-```
-
-A list triggers on any one of several topics, which is how to combine a
-person detector with plain motion so neither is missed:
-
-```yaml
-    onvif_topic:
-      - MyRuleDetector/PeopleDetect
-      - CellMotionDetector
-```
-
-An Axis with a PIR sensor can use that instead of anything video-based. It
-detects body heat, so it is unaffected by a noisy scene or by the gradual
-brightness change at dawn and dusk:
-
-```yaml
-    onvif_topic: Sensor/PIR
-```
-
-**Finding a camera's topics: watch it, do not ask it.** Set `log: onvif:
-trace` and read the `[onvif] parse: topic` lines, which print every topic
-received. Do *not* rely on the topic list the camera advertises through
-`GetEventProperties`: a tested Reolink advertises five topics while actually
-emitting eight, hiding every one of its AI detectors, and still sets
-`FixedTopicSet` to `true` claiming the list is complete. Subscribing without
-a topic filter for a minute shows the truth, including the initial property
-state most cameras send on subscribe.
-
-`onvif_items` overrides which `SimpleItem` carries the state. The defaults
-(`IsMotion`, `State`, `active`) cover every camera tested, including Axis
-application topics, so this is rarely needed:
-
-```yaml
-    onvif_items: [MyCustomState]
-```
-
-**Motion API:**
+**Bewegungs-API:**
 
 ```bash
 # Get motion status
@@ -347,10 +255,10 @@ curl -X POST "http://localhost:1984/api/homekit/doorbell?id=front_door"
 curl "http://localhost:1984/api/homekit/recording.mp4?src=outdoor&wait=15" -o clip.mp4
 ```
 
-**Proxy HomeKit camera**
+**HomeKit-Kamera als Proxy**
 
-- Video stream from HomeKit camera to Apple device (iPhone, Apple TV) will be transmitted directly
-- Video stream from HomeKit camera to RTSP/WebRTC/MP4/etc. will be transmitted via go2rtc
+- Der Videostream von der HomeKit-Kamera zu einem Apple-Gerät (iPhone, Apple TV) wird direkt übertragen
+- Der Videostream von der HomeKit-Kamera zu RTSP/WebRTC/MP4/usw. wird über go2rtc übertragen
 
 ```yaml
 streams:

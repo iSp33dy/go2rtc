@@ -1,12 +1,12 @@
 # ONVIF
 
-## ONVIF Client
+## ONVIF-Client
 
 [`new in v1.5.0`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.5.0)
 
-The source is not very useful if you already know RTSP and snapshot links for your camera. But it can be useful if you don't.
+Die Quelle ist nicht besonders nützlich, wenn du die RTSP- und Snapshot-Links für deine Kamera bereits kennst. Sie kann aber nützlich sein, wenn du sie nicht kennst.
 
-**WebUI > Add** webpage supports ONVIF autodiscovery. Your server must be on the same subnet as the camera. If you use Docker, you must use "network host".
+Die Webseite **WebUI > Add** unterstützt die ONVIF-Autoerkennung. Dein Server muss sich im selben Subnetz wie die Kamera befinden. Wenn du Docker verwendest, musst du "network host" verwenden.
 
 ```yaml
 streams:
@@ -15,26 +15,26 @@ streams:
   tapo1: onvif://admin:password@192.168.1.123:2020
 ```
 
-## ONVIF Server
+## ONVIF-Server
 
-A regular camera has a single video source (`GetVideoSources`) and two profiles (`GetProfiles`).
+Eine gewöhnliche Kamera hat eine einzelne Videoquelle (`GetVideoSources`) und zwei Profile (`GetProfiles`).
 
-Go2rtc has one video source and one profile per stream.
+Go2rtc hat eine Videoquelle und ein Profil pro Stream.
 
-## Tested clients
+## Getestete Clients
 
-Go2rtc works as ONVIF server:
+Go2rtc funktioniert als ONVIF-Server:
 
-- Happytime onvif client (windows)
-- Home Assistant ONVIF integration (linux)
-- Onvier (android)
-- ONVIF Device Manager (windows)
+- Happytime ONVIF-Client (Windows)
+- Home Assistant ONVIF-Integration (Linux)
+- Onvier (Android)
+- ONVIF Device Manager (Windows)
 
-PS. Supports only TCP transport for RTSP protocol. UDP and HTTP transports - unsupported yet.
+PS. Unterstützt nur den TCP-Transport für das RTSP-Protokoll. UDP- und HTTP-Transporte werden noch nicht unterstützt.
 
-## Tested cameras
+## Getestete Kameras
 
-Go2rtc works as ONVIF client:
+Go2rtc funktioniert als ONVIF-Client:
 
 - Dahua IPC-K42
 - OpenIPC

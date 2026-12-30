@@ -1,22 +1,22 @@
 # Hardware
 
-You **DON'T** need hardware acceleration if:
+Du **BRAUCHST** keine Hardwarebeschleunigung, wenn:
 
-- you're not using the [FFmpeg source](../README.md)
-- you're using only `#video=copy` for the FFmpeg source
-- you're using only `#audio=...` (any audio) transcoding for the FFmpeg source
+- du die [FFmpeg-Quelle](../README.md) nicht verwendest
+- du für die FFmpeg-Quelle nur `#video=copy` verwendest
+- du für die FFmpeg-Quelle nur `#audio=...` (beliebiges Audio) transcodierst
 
-You **NEED** hardware acceleration if you're using `#video=h264`, `#video=h265`, `#video=mjpeg` (video) transcoding.
+Du **BRAUCHST** Hardwarebeschleunigung, wenn du `#video=h264`, `#video=h265` oder `#video=mjpeg` (Video-)Transcoding verwendest.
 
-## Important
+## Wichtig
 
-- Acceleration is disabled by default because it can be unstable (this may change in the future)
-- go2rtc can automatically detect supported hardware acceleration if enabled
-- go2rtc will enable hardware decoding only if hardware encoding is supported
-- go2rtc will use the same GPU for decoder and encoder
-- Intel and AMD will switch to a software decoder if the input codec isn't supported by the hardware decoder
-- NVIDIA will fail if the input codec isn't supported by the hardware decoder
-- Raspberry Pi always uses a software decoder
+- Die Beschleunigung ist standardmäßig deaktiviert, da sie instabil sein kann (dies kann sich in Zukunft ändern)
+- go2rtc kann unterstützte Hardwarebeschleunigung automatisch erkennen, wenn sie aktiviert ist
+- go2rtc aktiviert Hardware-Dekodierung nur, wenn Hardware-Enkodierung unterstützt wird
+- go2rtc verwendet dieselbe GPU für Decoder und Encoder
+- Intel und AMD wechseln auf einen Software-Decoder, wenn der Eingabecodec vom Hardware-Decoder nicht unterstützt wird
+- NVIDIA schlägt fehl, wenn der Eingabecodec vom Hardware-Decoder nicht unterstützt wird
+- Der Raspberry Pi verwendet immer einen Software-Decoder
 
 ```yaml
 streams:
@@ -27,80 +27,80 @@ streams:
   camera1_vaapi: ffmpeg:rtsp://rtsp:12345678@192.168.1.123/av_stream/ch0#video=h264#hardware=vaapi
 ```
 
-## Docker and Hass Addon
+## Docker und Hass-Add-on
 
-There are two versions of the Docker container and Hass Add-on:
+Es gibt zwei Versionen des Docker-Containers und des Hass-Add-ons:
 
-- Latest (Alpine) supports hardware acceleration for Intel iGPU (CPU with graphics) and Raspberry Pi.
-- Hardware (Debian 12) supports Intel iGPU, AMD GPU, NVIDIA GPU.
+- Latest (Alpine) unterstützt die Hardwarebeschleunigung für Intel-iGPU (CPU mit Grafik) und Raspberry Pi.
+- Hardware (Debian 12) unterstützt Intel iGPU, AMD GPU und NVIDIA GPU.
 
 ## Intel iGPU
 
-**Supported on:** Windows binary, Linux binary, Docker, Hass Addon.
+**Unterstützt auf:** Windows-Binary, Linux-Binary, Docker, Hass-Add-on.
 
-If you have an Intel Sandy Bridge (2011) CPU with graphics, you already have hardware decoding/encoding support for `AVC/H.264`.
+Wenn du eine Intel Sandy Bridge (2011) CPU mit Grafik hast, verfügst du bereits über Hardware-Dekodierungs-/Enkodierungsunterstützung für `AVC/H.264`.
 
-If you have an Intel Skylake (2015) CPU with graphics, you already have hardware decoding/encoding support for `AVC/H.264`, `HEVC/H.265` and `MJPEG`.
+Wenn du eine Intel Skylake (2015) CPU mit Grafik hast, verfügst du bereits über Hardware-Dekodierungs-/Enkodierungsunterstützung für `AVC/H.264`, `HEVC/H.265` und `MJPEG`.
 
-Read more [here](https://en.wikipedia.org/wiki/Intel_Quick_Sync_Video#Hardware_decoding_and_encoding) and [here](https://en.wikipedia.org/wiki/Intel_Graphics_Technology#Capabilities_(GPU_video_acceleration)).
+Mehr dazu [hier](https://en.wikipedia.org/wiki/Intel_Quick_Sync_Video#Hardware_decoding_and_encoding) und [hier](https://en.wikipedia.org/wiki/Intel_Graphics_Technology#Capabilities_(GPU_video_acceleration)).
 
-Linux and Docker:
+Linux und Docker:
 
-- It may be important to have a recent OS and Linux kernel. For example, on my **Debian 10 (kernel 4.19)** it did not work, but after updating to **Debian 11 (kernel 5.10)** everything was fine.
-- If you run into trouble, check that you have the `/dev/dri/` folder on your host.
+- Es kann wichtig sein, ein aktuelles Betriebssystem und einen aktuellen Linux-Kernel zu haben. Bei meinem **Debian 10 (Kernel 4.19)** funktionierte es beispielsweise nicht, aber nach dem Update auf **Debian 11 (Kernel 5.10)** war alles in Ordnung.
+- Wenn du Probleme hast, prüfe, ob du den Ordner `/dev/dri/` auf deinem Host hast.
 
-Docker users should add the `--privileged` option to the container for access to the hardware.
+Docker-Nutzer sollten die Option `--privileged` zum Container hinzufügen, um Zugriff auf die Hardware zu erhalten.
 
-**PS.** Supported via [VAAPI](https://trac.ffmpeg.org/wiki/Hardware/VAAPI) engine on Linux and [DXVA2+QSV](https://trac.ffmpeg.org/wiki/Hardware/QuickSync) engine on Windows.
+**PS.** Unterstützt über die [VAAPI](https://trac.ffmpeg.org/wiki/Hardware/VAAPI)-Engine unter Linux und die [DXVA2+QSV](https://trac.ffmpeg.org/wiki/Hardware/QuickSync)-Engine unter Windows.
 
 ## AMD GPU
 
-*I don't have the hardware to test this!!!*
+*Ich habe die Hardware nicht, um dies zu testen!!!*
 
-**Supported on:** Linux binary, Docker, Hass Addon.
+**Unterstützt auf:** Linux-Binary, Docker, Hass-Add-on.
 
-Docker users should install: `alexxit/go2rtc:master-hardware`. Docker users should add the `--privileged` option to the container for access to the hardware.
+Docker-Nutzer sollten `alexxit/go2rtc:master-hardware` installieren. Docker-Nutzer sollten die Option `--privileged` zum Container hinzufügen, um Zugriff auf die Hardware zu erhalten.
 
-Hass Addon users should install **go2rtc master hardware** version.
+Hass-Add-on-Nutzer sollten die Version **go2rtc master hardware** installieren.
 
-**PS.** Supported via [VAAPI](https://trac.ffmpeg.org/wiki/Hardware/VAAPI) engine.
+**PS.** Unterstützt über die [VAAPI](https://trac.ffmpeg.org/wiki/Hardware/VAAPI)-Engine.
 
 ## NVIDIA GPU
 
-**Supported on:** Windows binary, Linux binary, Docker.
+**Unterstützt auf:** Windows-Binary, Linux-Binary, Docker.
 
-Docker users should install: `alexxit/go2rtc:master-hardware`.
+Docker-Nutzer sollten `alexxit/go2rtc:master-hardware` installieren.
 
-Read more [here](https://docs.frigate.video/configuration/hardware_acceleration) and [here](https://jellyfin.org/docs/general/administration/hardware-acceleration/#nvidia-hardware-acceleration-on-docker-linux).
+Mehr dazu [hier](https://docs.frigate.video/configuration/hardware_acceleration) und [hier](https://jellyfin.org/docs/general/administration/hardware-acceleration/#nvidia-hardware-acceleration-on-docker-linux).
 
-**PS.** Supported via [CUDA](https://trac.ffmpeg.org/wiki/HWAccelIntro#CUDANVENCNVDEC) engine.
+**PS.** Unterstützt über die [CUDA](https://trac.ffmpeg.org/wiki/HWAccelIntro#CUDANVENCNVDEC)-Engine.
 
 ## Raspberry Pi 3
 
-**Supported on:** Linux binary, Docker, Hass Addon.
+**Unterstützt auf:** Linux-Binary, Docker, Hass-Add-on.
 
-I don't recommend using transcoding on the Raspberry Pi 3. It's extremely slow, even with hardware acceleration. Also, it may fail when transcoding a 2K+ stream.
+Ich empfehle nicht, Transcoding auf dem Raspberry Pi 3 zu verwenden. Es ist extrem langsam, selbst mit Hardwarebeschleunigung. Außerdem kann es beim Transcodieren eines 2K+-Streams fehlschlagen.
 
 ## Raspberry Pi 4
 
-*I don't have the hardware to test this!!!*
+*Ich habe die Hardware nicht, um dies zu testen!!!*
 
-**Supported on:** Linux binary, Docker, Hass Addon.
+**Unterstützt auf:** Linux-Binary, Docker, Hass-Add-on.
 
-**PS.** Supported via [v4l2m2m](https://lalitm.com/hw-encoding-raspi/) engine.
+**PS.** Unterstützt über die [v4l2m2m](https://lalitm.com/hw-encoding-raspi/)-Engine.
 
 ## macOS
 
-In my tests, transcoding is faster on the M1 CPU than on the M1 GPU. Transcoding time on the M1 CPU is better than any Intel iGPU and comparable to an NVIDIA RTX 2070.
+In meinen Tests ist das Transcoding auf der M1-CPU schneller als auf der M1-GPU. Die Transcoding-Zeit auf der M1-CPU ist besser als die jeder Intel-iGPU und vergleichbar mit einer NVIDIA RTX 2070.
 
-**PS.** Supported via [videotoolbox](https://trac.ffmpeg.org/wiki/HWAccelIntro#VideoToolbox) engine.
+**PS.** Unterstützt über die [videotoolbox](https://trac.ffmpeg.org/wiki/HWAccelIntro#VideoToolbox)-Engine.
 
 ## Rockchip
 
-- It's important to use a custom FFmpeg build with Rockchip support from [@nyanmisaka](https://github.com/nyanmisaka/ffmpeg-rockchip)
-  - Static binaries from [@MarcA711](https://github.com/MarcA711/Rockchip-FFmpeg-Builds/releases/)
-- It's important to have Linux kernel 5.10 or 6.1
+- Es ist wichtig, einen benutzerdefinierten FFmpeg-Build mit Rockchip-Unterstützung von [@nyanmisaka](https://github.com/nyanmisaka/ffmpeg-rockchip) zu verwenden
+  - Statische Binaries von [@MarcA711](https://github.com/MarcA711/Rockchip-FFmpeg-Builds/releases/)
+- Es ist wichtig, Linux-Kernel 5.10 oder 6.1 zu haben
 
-**Tested**
+**Getestet**
 
-- [Orange Pi 3B](https://www.armbian.com/orangepi3b/) with Armbian 6.1, supports transcoding H.264, H.265, MJPEG
+- [Orange Pi 3B](https://www.armbian.com/orangepi3b/) mit Armbian 6.1, unterstützt Transcoding von H.264, H.265, MJPEG

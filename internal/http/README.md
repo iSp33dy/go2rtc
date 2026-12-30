@@ -1,30 +1,30 @@
 # HTTP
 
-This source supports receiving a stream via an HTTP link.
+Diese Quelle unterstützt den Empfang eines Streams über einen HTTP-Link.
 
-It can determine the source format from the`Content-Type` HTTP header:
+Sie kann das Quellformat anhand des HTTP-Headers `Content-Type` bestimmen:
 
-- **HTTP-JPEG** (`image/jpeg`) - camera snapshot link, can be converted by go2rtc to MJPEG stream
-- **HTTP-MJPEG** (`multipart/x-mixed-replace`) - A continuous sequence of JPEG frames (with HTTP headers).
-- **HLS** (`application/vnd.apple.mpegurl`) - A popular [HTTP Live Streaming](https://en.wikipedia.org/wiki/HTTP_Live_Streaming) (HLS) format, which is not designed for real-time media transmission.
+- **HTTP-JPEG** (`image/jpeg`) - Kamera-Snapshot-Link, kann von go2rtc in einen MJPEG-Stream umgewandelt werden
+- **HTTP-MJPEG** (`multipart/x-mixed-replace`) - Eine fortlaufende Folge von JPEG-Frames (mit HTTP-Headern).
+- **HLS** (`application/vnd.apple.mpegurl`) - Ein beliebtes [HTTP Live Streaming](https://en.wikipedia.org/wiki/HTTP_Live_Streaming)-Format (HLS), das nicht für die Echtzeit-Übertragung von Medien konzipiert ist.
 
 > [!WARNING]
-> The HLS format is not designed for real time and is supported quite poorly. It is recommended to use it via ffmpeg source with buffering enabled (disabled by default).
+> Das HLS-Format ist nicht für Echtzeit konzipiert und wird nur recht schlecht unterstützt. Es wird empfohlen, es über die ffmpeg-Quelle mit aktiviertem Puffern (standardmäßig deaktiviert) zu verwenden.
 
 ## TCP
 
-Source also supports HTTP and TCP streams with autodetection for different formats:
+Die Quelle unterstützt auch HTTP- und TCP-Streams mit automatischer Erkennung verschiedener Formate:
 
-- `adts` - Audio stream in [AAC](https://en.wikipedia.org/wiki/Advanced_Audio_Coding) codec with Audio Data Transport Stream (ADTS) headers.
-- `flv` - The legacy but still used [Flash Video](https://en.wikipedia.org/wiki/Flash_Video) format.
-- `h264` - AVC/H.264 bitstream.
-- `hevc` - HEVC/H.265 bitstream.
-- `mjpeg` - A continuous sequence of JPEG frames (without HTTP headers).
-- `mpegts` - The legacy [MPEG transport stream](https://en.wikipedia.org/wiki/MPEG_transport_stream) format.
-- `wav` - Audio stream in [WAV](https://en.wikipedia.org/wiki/WAV) format.
-- `yuv4mpegpipe` - Raw YUV frame stream with YUV4MPEG header.
+- `adts` - Audiostream im [AAC](https://en.wikipedia.org/wiki/Advanced_Audio_Coding)-Codec mit Audio Data Transport Stream (ADTS)-Headern.
+- `flv` - Das ältere, aber noch immer verwendete [Flash Video](https://en.wikipedia.org/wiki/Flash_Video)-Format.
+- `h264` - AVC/H.264-Bitstream.
+- `hevc` - HEVC/H.265-Bitstream.
+- `mjpeg` - Eine fortlaufende Folge von JPEG-Frames (ohne HTTP-Header).
+- `mpegts` - Das ältere [MPEG-Transportstream](https://en.wikipedia.org/wiki/MPEG_transport_stream)-Format.
+- `wav` - Audiostream im [WAV](https://en.wikipedia.org/wiki/WAV)-Format.
+- `yuv4mpegpipe` - Roher YUV-Frame-Stream mit YUV4MPEG-Header.
 
-## Configuration
+## Konfiguration
 
 ```yaml
 streams:
@@ -44,4 +44,4 @@ streams:
   custom_header: "https://mjpeg.sanford.io/count.mjpeg#header=Authorization: Bearer XXX"
 ```
 
-**PS.** Dahua camera has a bug: if you select MJPEG codec for RTSP second stream, snapshot won't work.
+**PS.** Die Dahua-Kamera hat einen Fehler: Wenn du für den zweiten RTSP-Stream den MJPEG-Codec auswählst, funktioniert der Snapshot nicht.

@@ -1,13 +1,13 @@
 # FFmpeg
 
-You can get any stream, file or device via FFmpeg and push it to go2rtc. The app will automatically start FFmpeg with the proper arguments when someone starts watching the stream.
+Über FFmpeg kannst du jeden Stream, jede Datei oder jedes Gerät abrufen und an go2rtc weitergeben. Die App startet FFmpeg automatisch mit den passenden Argumenten, sobald jemand den Stream ansieht.
 
-- FFmpeg preinstalled for **Docker** and **Home Assistant add-on** users
-- **Home Assistant add-on** users can target files from [/media](https://www.home-assistant.io/more-info/local-media/setup-media/) folder
+- FFmpeg ist für Nutzer von **Docker** und dem **Home Assistant Add-on** vorinstalliert
+- Nutzer des **Home Assistant Add-ons** können Dateien aus dem Ordner [/media](https://www.home-assistant.io/more-info/local-media/setup-media/) verwenden
 
-## Configuration
+## Konfiguration
 
-Format: `ffmpeg:{input}#{param1}#{param2}#{param3}`. Examples:
+Format: `ffmpeg:{input}#{param1}#{param2}#{param3}`. Beispiele:
 
 ```yaml
 streams:
@@ -30,9 +30,9 @@ streams:
   rotate: ffmpeg:rtsp://12345678@192.168.1.123/av_stream/ch0#video=h264#rotate=90
 ```
 
-All transcoding formats have [built-in templates](ffmpeg.go): `h264`, `h265`, `opus`, `pcmu`, `pcmu/16000`, `pcmu/48000`, `pcma`, `pcma/16000`, `pcma/48000`, `aac`, `aac/16000`.
+Alle Transcoding-Formate verfügen über [integrierte Vorlagen](ffmpeg.go): `h264`, `h265`, `opus`, `pcmu`, `pcmu/16000`, `pcmu/48000`, `pcma`, `pcma/16000`, `pcma/48000`, `aac`, `aac/16000`.
 
-But you can override them via YAML config. You can also add your own formats to the config and use them with source params.
+Du kannst sie aber über die YAML-Konfiguration überschreiben. Du kannst auch eigene Formate zur Konfiguration hinzufügen und sie mit Quellparametern verwenden.
 
 ```yaml
 ffmpeg:
@@ -45,18 +45,18 @@ ffmpeg:
   myraw: "-ss 00:00:20"
 ```
 
-- You can use go2rtc stream name as ffmpeg input (ex. `ffmpeg:camera1#video=h264`)
-- You can use `video` and `audio` params multiple times (ex. `#video=copy#audio=copy#audio=pcmu`)
-- You can use `rotate` param with `90`, `180`, `270` or `-90` values, important with transcoding (ex. `#video=h264#rotate=90`)
-- You can use `width` and/or `height` params, important with transcoding (ex. `#video=h264#width=1280`)
-- You can use `drawtext` to add a timestamp (ex. `drawtext=x=2:y=2:fontsize=12:fontcolor=white:box=1:boxcolor=black`)
-    - This will greatly increase the CPU of the server, even with hardware acceleration
-- You can use `timeout` param to set RTSP input timeout in seconds (ex. `#timeout=10`)
-- You can use `raw` param for any additional FFmpeg arguments (ex. `#raw=-vf transpose=1`)
-- You can use `input` param to override default input template (ex. `#input=rtsp/udp` will change RTSP transport from TCP to UDP+TCP)
-    - You can use raw input value (ex. `#input=-timeout {timeout} -i {input}`)
-    - You can add your own input templates
+- Du kannst den Namen eines go2rtc-Streams als FFmpeg-Eingabe verwenden (z. B. `ffmpeg:camera1#video=h264`)
+- Du kannst die Parameter `video` und `audio` mehrfach verwenden (z. B. `#video=copy#audio=copy#audio=pcmu`)
+- Du kannst den Parameter `rotate` mit den Werten `90`, `180`, `270` oder `-90` verwenden, wichtig beim Transcoding (z. B. `#video=h264#rotate=90`)
+- Du kannst die Parameter `width` und/oder `height` verwenden, wichtig beim Transcoding (z. B. `#video=h264#width=1280`)
+- Du kannst `drawtext` verwenden, um einen Zeitstempel hinzuzufügen (z. B. `drawtext=x=2:y=2:fontsize=12:fontcolor=white:box=1:boxcolor=black`)
+    - Dies erhöht die CPU-Last des Servers stark, selbst mit Hardwarebeschleunigung
+- Du kannst den Parameter `timeout` verwenden, um das RTSP-Eingabe-Timeout in Sekunden festzulegen (z. B. `#timeout=10`)
+- Du kannst den Parameter `raw` für beliebige zusätzliche FFmpeg-Argumente verwenden (z. B. `#raw=-vf transpose=1`)
+- Du kannst den Parameter `input` verwenden, um die Standard-Eingabevorlage zu überschreiben (z. B. `#input=rtsp/udp` ändert den RTSP-Transport von TCP auf UDP+TCP)
+    - Du kannst den rohen Eingabewert verwenden (z. B. `#input=-timeout {timeout} -i {input}`)
+    - Du kannst eigene Eingabevorlagen hinzufügen
 
-Read more about [hardware acceleration](hardware/README.md).
+Mehr dazu unter [Hardwarebeschleunigung](hardware/README.md).
 
-**PS.** It is recommended to check the available hardware in the WebUI add page.
+**PS.** Es wird empfohlen, die verfügbare Hardware auf der WebUI-Seite „Add“ zu prüfen.

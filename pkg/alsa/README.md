@@ -1,4 +1,4 @@
-## Build
+## Kompilieren
 
 ```shell
 x86_64-linux-gnu-gcc -w -static asound_arch.c -o asound_amd64
@@ -8,7 +8,7 @@ arm-linux-gnueabihf-gcc -w -static asound_arch.c -o asound_arm
 mipsel-linux-gnu-gcc -w -static asound_arch.c -o asound_mipsle -D_TIME_BITS=32
 ```
 
-## Useful links
+## Nützliche Links
 
 - https://github.com/torvalds/linux/blob/master/include/uapi/sound/asound.h
 - https://github.com/yobert/alsa

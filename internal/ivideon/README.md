@@ -1,8 +1,8 @@
 # Ivideon
 
-Support public cameras from the service [Ivideon](https://tv.ivideon.com/).
+Unterstützt öffentliche Kameras des Dienstes [Ivideon](https://tv.ivideon.com/).
 
-## Configuration
+## Konfiguration
 
 ```yaml
 streams:

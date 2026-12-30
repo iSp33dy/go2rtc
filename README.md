@@ -1,411 +1,404 @@
+> **HKSV-Fork:** Dieser Branch ergänzt **HomeKit Secure Video** in go2rtc für Frigate.
+> Drop-in-Installer für Frigate: [`scripts/install-frigate-hksv.sh`](scripts/install-frigate-hksv.sh)
+> · Dokumentation: [`docs/HKSV.md`](docs/HKSV.md)
+> · Release-Binaries: [Releases](../../releases)
+> · HKSV ist noch nicht ins Upstream-Projekt gemergt — Anforderungen und Grenzen stehen in der Doku.
+> · **H.265/HKSV3 ist nicht implementiert** (nur Legacy-HKSV, H.264 max. 1080p); H.265-Quellen müssen für HKSV auf H.264 reduziert werden.
+> · Für **native** Frigate-Installationen (Debian/Proxmox-LXC, z. B. Community-Scripts) oder Docker.
+>
+> 🇬🇧 [English](README.en.md) · 🇩🇪 Deutsch
+
 <h1 align="center">
   <a href="https://github.com/AlexxIT/go2rtc">
     <img src="./website/images/logo.gif" alt="go2rtc - GitHub">
   </a>
 </h1>
-<p align="center">
-  <a href="https://github.com/AlexxIT/go2rtc/stargazers" target="_blank">
-    <img style="display: inline" src="https://img.shields.io/github/stars/AlexxIT/go2rtc?style=flat-square&logo=github" alt="go2rtc - GitHub Stars">
-  </a>
-  <a href="https://hub.docker.com/r/alexxit/go2rtc" target="_blank">
-    <img style="display: inline" src="https://img.shields.io/docker/pulls/alexxit/go2rtc?style=flat-square&logo=docker&logoColor=white&label=pulls" alt="go2rtc - Docker Pulls">
-  </a>
-  <a href="https://github.com/AlexxIT/go2rtc/releases" target="_blank">
-    <img style="display: inline" src="https://img.shields.io/github/downloads/AlexxIT/go2rtc/total?color=blue&style=flat-square&logo=github" alt="go2rtc - GitHub Downloads">
-  </a>
-</p>
-<p align="center">
-  <a href="https://trendshift.io/repositories/4628" target="_blank">
-    <img src="https://trendshift.io/api/badge/repositories/4628" alt="go2rtc - Trendshift"/>
-  </a>
-</p>
 
-Ultimate camera streaming application with support for dozens formats and protocols.
+Ultimative Kamera-Streaming-Anwendung mit Unterstützung für Dutzende Formate und Protokolle.
 
-- zero-dependency [small app](#go2rtc-binary) for all OS (Windows, macOS, Linux, FreeBSD)
-- zero-delay for many [supported protocols](#codecs-madness) (lowest possible streaming latency)
-- [streaming input](#streaming-input) from dozens formats and protocols
-- [streaming output](#streaming-output) in all popular formats
-- [streaming ingest](#streaming-ingest) in a number of popular formats
-- [publish](#publish-stream) any source to popular streaming services (YouTube, Telegram)
-- on-the-fly transcoding only if necessary via [FFmpeg](internal/ffmpeg/README.md)
-- [two-way audio](#two-way-audio) support for many formats
-- [streaming audio](#stream-to-camera) to all cameras with [two-way audio](#two-way-audio) support
-- mixing tracks from different sources to single stream
-- [auto-match](www/README.md#javascript-api) client-supported streaming formats and codecs
-- [streaming stats](#streaming-stats) for all active connections
-- can be [integrated to any project](#projects-using-go2rtc) or be used as [standalone app](#go2rtc-binary)
+-Abhängigkeitsfreie [kleine App](#go2rtc-binary) für alle Betriebssysteme (Windows, macOS, Linux, FreeBSD)
+- Verzögerungsfrei für viele [unterstützte Protokolle](#codec-chaos) (geringste mögliche Streaming-Latenz)
+- [Streaming-Eingabe](#streaming-eingabe) aus Dutzenden Formaten und Protokollen
+- [Streaming-Ausgabe](#streaming-ausgabe) in allen gängigen Formaten
+- [Streaming-Ingest](#streaming-ingest) in einer Reihe gängiger Formate
+- [Veröffentlichen](#stream-veröffentlichen) beliebiger Quellen zu beliebten Streaming-Diensten (YouTube, Telegram)
+- Transkodierung on-the-fly nur bei Bedarf über [FFmpeg](internal/ffmpeg/README.md)
+- [Zwei-Wege-Audio](#zwei-wege-audio) für viele Formate
+- [Audio-Streaming](#stream-zur-kamera) auf alle Kameras mit [Zwei-Wege-Audio](#zwei-wege-audio)
+- Mischen von Spuren aus verschiedenen Quellen zu einem Stream
+- [Automatische Zuordnung](www/README.md#javascript-api) der vom Client unterstützten Streaming-Formate und Codecs
+- [Streaming-Statistiken](#streaming-statistiken) für alle aktiven Verbindungen
+- Kann in [jedes Projekt integriert](#projekte-mit-go2rtc) oder als [Standalone-App](#go2rtc-binary) genutzt werden
 
-#### Inspired by
+#### Inspiriert von
 
-- series of streaming projects from [@deepch](https://github.com/deepch)
-- [webrtc](https://github.com/pion/webrtc) go library and whole [@pion](https://github.com/pion) team
-- [rtsp-simple-server](https://github.com/aler9/rtsp-simple-server) idea from [@aler9](https://github.com/aler9)
-- [GStreamer](https://gstreamer.freedesktop.org/) framework pipeline idea
-- [MediaSoup](https://mediasoup.org/) framework routing idea
-- HomeKit Accessory Protocol from [@brutella](https://github.com/brutella/hap)
-- creator of the project's logo [@v_novoseltsev](https://www.instagram.com/v_novoseltsev)
+- einer Reihe von Streaming-Projekten von [@deepch](https://github.com/deepch)
+- der [webrtc](https://github.com/pion/webrtc)-Go-Bibliothek und dem gesamten [@pion](https://github.com/pion)-Team
+- der [rtsp-simple-server](https://github.com/aler9/rtsp-simple-server)-Idee von [@aler9](https://github.com/aler9)
+- der Pipeline-Idee des [GStreamer](https://gstreamer.freedesktop.org/)-Frameworks
+- der Routing-Idee des [MediaSoup](https://mediasoup.org/)-Frameworks
+- dem HomeKit Accessory Protocol von [@brutella](https://github.com/brutella/hap)
+- dem Erschaffer des Projektlogos [@v_novoseltsev](https://www.instagram.com/v_novoseltsev)
 
 <br>
 <details>
-<summary><b>Table of Contents</b></summary>
+<summary><b>Inhaltsverzeichnis</b></summary>
 
 - [Installation](#installation)
   - [go2rtc: Binary](#go2rtc-binary)
   - [go2rtc: Docker](#go2rtc-docker)
   - [go2rtc: Home Assistant add-on](#go2rtc-home-assistant-add-on)
   - [go2rtc: Home Assistant Integration](#go2rtc-home-assistant-integration)
-  - [go2rtc: Master version](#go2rtc-master-version)
-- [Configuration](#configuration)
-- [Features](#features)
-  - [Streaming input](#streaming-input)
-  - [Streaming output](#streaming-output)
-  - [Streaming ingest](#streaming-ingest)
-  - [Two-way audio](#two-way-audio)
-  - [Stream to camera](#stream-to-camera)
-  - [Publish stream](#publish-stream)
-  - [Preload stream](#preload-stream)
-  - [Streaming stats](#streaming-stats)
+  - [go2rtc: Master-Version](#go2rtc-master-version)
+- [Konfiguration](#konfiguration)
+- [Funktionen](#funktionen)
+  - [Streaming-Eingabe](#streaming-eingabe)
+  - [Streaming-Ausgabe](#streaming-ausgabe)
+  - [Streaming-Ingest](#streaming-ingest)
+  - [Zwei-Wege-Audio](#zwei-wege-audio)
+  - [Stream zur Kamera](#stream-zur-kamera)
+  - [Stream veröffentlichen](#stream-veröffentlichen)
+  - [Stream vorladen](#stream-vorladen)
+  - [Streaming-Statistiken](#streaming-statistiken)
 - [Codecs](#codecs)
-  - [Codecs filters](#codecs-filters)
-  - [Codecs madness](#codecs-madness)
-  - [Built-in transcoding](#built-in-transcoding)
-  - [Codecs negotiation](#codecs-negotiation)
-- [Security](#security)
-- [Projects using go2rtc](#projects-using-go2rtc)
-- [Camera experience](#camera-experience)
-- [Tips](#tips)
+  - [Codec-Filter](#codec-filter)
+  - [Codec-Chaos](#codec-chaos)
+  - [Eingebaute Transkodierung](#eingebaute-transkodierung)
+  - [Codec-Aushandlung](#codec-aushandlung)
+- [Sicherheit](#sicherheit)
+- [Projekte mit go2rtc](#projekte-mit-go2rtc)
+- [Kamera-Erfahrungen](#kamera-erfahrungen)
+- [Tipps](#tipps)
 
 </details>
 
 ## Installation
 
-1. Download [binary](#go2rtc-binary) or use [Docker](#go2rtc-docker) or Home Assistant [add-on](#go2rtc-home-assistant-add-on) or [integration](#go2rtc-home-assistant-integration)
-2. Open web interface: `http://localhost:1984/`
-3. Add [streams](#streaming-input) to [config](#configuration)
+1. [Binary](#go2rtc-binary) herunterladen oder [Docker](#go2rtc-docker), Home Assistant [add-on](#go2rtc-home-assistant-add-on) oder [Integration](#go2rtc-home-assistant-integration) nutzen
+2. Web-Oberfläche öffnen: `http://localhost:1984/`
+3. [Streams](#streaming-eingabe) in die [Konfiguration](#konfiguration) eintragen
 
-**Developers:** integrate [HTTP API](internal/api/README.md) into your smart home platform.
+**Entwickler:** [HTTP-API](internal/api/README.md) in die eigene Smart-Home-Plattform integrieren.
 
 ### go2rtc: Binary
 
-Download binary for your OS from [latest release](https://github.com/AlexxIT/go2rtc/releases/):
+Binary für das eigene Betriebssystem aus dem [letzten Release](https://github.com/AlexxIT/go2rtc/releases/) herunterladen:
 
-| name                                                                                                            | description                                                                                                                               |
+| Name                                                                                                            | Beschreibung                                                                                                                               |
 |-----------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------|
-| [go2rtc_win64.zip](https://github.com/AlexxIT/go2rtc/releases/latest/download/go2rtc_win64.zip)                 | Windows 10+ 64-bit                                                                                                                        |
-| [go2rtc_win32.zip](https://github.com/AlexxIT/go2rtc/releases/latest/download/go2rtc_win32.zip)                 | Windows 10+ 32-bit                                                                                                                        |
-| [go2rtc_win_arm64.zip](https://github.com/AlexxIT/go2rtc/releases/latest/download/go2rtc_win_arm64.zip)         | Windows ARM 64-bit                                                                                                                        |
-| [go2rtc_linux_amd64](https://github.com/AlexxIT/go2rtc/releases/latest/download/go2rtc_linux_amd64)             | Linux 64-bit                                                                                                                              |
-| [go2rtc_linux_i386](https://github.com/AlexxIT/go2rtc/releases/latest/download/go2rtc_linux_i386)               | Linux 32-bit                                                                                                                              |
-| [go2rtc_linux_arm64](https://github.com/AlexxIT/go2rtc/releases/latest/download/go2rtc_linux_arm64)             | Linux ARM 64-bit (ex. Raspberry 64-bit OS)                                                                                                |
-| [go2rtc_linux_arm](https://github.com/AlexxIT/go2rtc/releases/latest/download/go2rtc_linux_arm)                 | Linux ARM 32-bit (ex. Raspberry 32-bit OS)                                                                                                |
-| [go2rtc_linux_armv6](https://github.com/AlexxIT/go2rtc/releases/latest/download/go2rtc_linux_armv6)             | Linux ARMv6 (for old Raspberry 1 and Zero)                                                                                                |
-| [go2rtc_linux_mipsel](https://github.com/AlexxIT/go2rtc/releases/latest/download/go2rtc_linux_mipsel)           | Linux MIPS (ex. [Xiaomi Gateway 3](https://github.com/AlexxIT/XiaomiGateway3), [Wyze cameras](https://github.com/gtxaspec/wz_mini_hacks)) |
-| [go2rtc_mac_amd64.zip](https://github.com/AlexxIT/go2rtc/releases/latest/download/go2rtc_mac_amd64.zip)         | macOS 12+ Intel 64-bit                                                                                                                    |
-| [go2rtc_mac_arm64.zip](https://github.com/AlexxIT/go2rtc/releases/latest/download/go2rtc_mac_arm64.zip)         | macOS ARM 64-bit                                                                                                                          |
-| [go2rtc_freebsd_amd64.zip](https://github.com/AlexxIT/go2rtc/releases/latest/download/go2rtc_freebsd_amd64.zip) | FreeBSD 64-bit                                                                                                                            |
-| [go2rtc_freebsd_arm64.zip](https://github.com/AlexxIT/go2rtc/releases/latest/download/go2rtc_freebsd_arm64.zip) | FreeBSD ARM 64-bit                                                                                                                        |
+| [go2rtc_win64.zip](https://github.com/AlexxIT/go2rtc/releases/latest/download/go2rtc_win64.zip)                 | Windows 10+ 64-Bit                                                                                                                         |
+| [go2rtc_win32.zip](https://github.com/AlexxIT/go2rtc/releases/latest/download/go2rtc_win32.zip)                 | Windows 10+ 32-Bit                                                                                                                         |
+| [go2rtc_win_arm64.zip](https://github.com/AlexxIT/go2rtc/releases/latest/download/go2rtc_win_arm64.zip)         | Windows ARM 64-Bit                                                                                                                         |
+| [go2rtc_linux_amd64](https://github.com/AlexxIT/go2rtc/releases/latest/download/go2rtc_linux_amd64)             | Linux 64-Bit                                                                                                                               |
+| [go2rtc_linux_i386](https://github.com/AlexxIT/go2rtc/releases/latest/download/go2rtc_linux_i386)               | Linux 32-Bit                                                                                                                               |
+| [go2rtc_linux_arm64](https://github.com/AlexxIT/go2rtc/releases/latest/download/go2rtc_linux_arm64)             | Linux ARM 64-Bit (z. B. Raspberry 64-Bit OS)                                                                                               |
+| [go2rtc_linux_arm](https://github.com/AlexxIT/go2rtc/releases/latest/download/go2rtc_linux_arm)                 | Linux ARM 32-Bit (z. B. Raspberry 32-Bit OS)                                                                                               |
+| [go2rtc_linux_armv6](https://github.com/AlexxIT/go2rtc/releases/latest/download/go2rtc_linux_armv6)             | Linux ARMv6 (für alte Raspberry 1 und Zero)                                                                                                |
+| [go2rtc_linux_mipsel](https://github.com/AlexxIT/go2rtc/releases/latest/download/go2rtc_linux_mipsel)           | Linux MIPS (z. B. [Xiaomi Gateway 3](https://github.com/AlexxIT/XiaomiGateway3), [Wyze-Kameras](https://github.com/gtxaspec/wz_mini_hacks)) |
+| [go2rtc_mac_amd64.zip](https://github.com/AlexxIT/go2rtc/releases/latest/download/go2rtc_mac_amd64.zip)         | macOS 12+ Intel 64-Bit                                                                                                                     |
+| [go2rtc_mac_arm64.zip](https://github.com/AlexxIT/go2rtc/releases/latest/download/go2rtc_mac_arm64.zip)         | macOS ARM 64-Bit                                                                                                                           |
+| [go2rtc_freebsd_amd64.zip](https://github.com/AlexxIT/go2rtc/releases/latest/download/go2rtc_freebsd_amd64.zip) | FreeBSD 64-Bit                                                                                                                             |
+| [go2rtc_freebsd_arm64.zip](https://github.com/AlexxIT/go2rtc/releases/latest/download/go2rtc_freebsd_arm64.zip) | FreeBSD ARM 64-Bit                                                                                                                         |
 
-Don't forget to fix the rights `chmod +x go2rtc_xxx_xxx` on Linux and Mac.
+Unter Linux und Mac nicht vergessen, die Rechte zu setzen: `chmod +x go2rtc_xxx_xxx`.
 
-PS. The application is compiled with the latest versions of the Go language for maximum speed and security. Therefore, the [minimum OS versions](https://go.dev/wiki/MinimumRequirements) depend on the Go language.
+PS: Die Anwendung wird mit den neuesten Go-Versionen für maximale Geschwindigkeit und Sicherheit kompiliert. Deshalb hängen die [Mindest-Betriebssystemversionen](https://go.dev/wiki/MinimumRequirements) von der Go-Sprache ab.
 
 ### go2rtc: Docker
 
-The Docker containers [`alexxit/go2rtc`](https://hub.docker.com/r/alexxit/go2rtc) and [`ghcr.io/alexxit/go2rtc`](https://github.com/AlexxIT/go2rtc/pkgs/container/go2rtc) support multiple architectures including `386`, `amd64`, `arm/v6`, `arm/v7` and `arm64`.
-These containers offer the same functionality as the Home Assistant [add-on](#go2rtc-home-assistant-add-on) but are designed to operate independently of Home Assistant.
-It comes preinstalled with [FFmpeg](internal/ffmpeg/README.md) and [Python](internal/echo/README.md).
+Die Docker-Container [`alexxit/go2rtc`](https://hub.docker.com/r/alexxit/go2rtc) und [`ghcr.io/alexxit/go2rtc`](https://github.com/AlexxIT/go2rtc/pkgs/container/go2rtc) unterstützen mehrere Architekturen, darunter `386`, `amd64`, `arm/v6`, `arm/v7` und `arm64`.
+Diese Container bieten dieselbe Funktionalität wie das Home Assistant [add-on](#go2rtc-home-assistant-add-on), sind aber für den unabhängigen Betrieb von Home Assistant gedacht.
+Vorinstalliert sind [FFmpeg](internal/ffmpeg/README.md) und [Python](internal/echo/README.md).
 
 ### go2rtc: Home Assistant add-on
 
 [![Open your Home Assistant instance and show the add add-on repository dialog with a specific repository URL pre-filled.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FAlexxIT%2Fhassio-addons)
 
-1. Settings > Add-ons > Plus > Repositories > Add
+1. Einstellungen > Add-ons > Plus > Repositories > Hinzufügen
    ```
    https://github.com/AlexxIT/hassio-addons
    ```
-2. go2rtc > Install > Start
+2. go2rtc > Installieren > Starten
 
 ### go2rtc: Home Assistant Integration
 
-[WebRTC Camera](https://github.com/AlexxIT/WebRTC) custom component can be used on any Home Assistant [installation](https://www.home-assistant.io/installation/), including [HassWP](https://github.com/AlexxIT/HassWP) on Windows. It can automatically download and use the latest version of go2rtc. Or it can connect to an existing version of go2rtc. Addon installation in this case is optional.
+Die Custom Component [WebRTC Camera](https://github.com/AlexxIT/WebRTC) kann auf jeder Home Assistant [Installation](https://www.home-assistant.io/installation/) genutzt werden, inklusive [HassWP](https://github.com/AlexxIT/HassWP) auf Windows. Sie kann automatisch die neueste go2rtc-Version herunterladen und nutzen oder sich mit einer vorhandenen go2rtc-Instanz verbinden. Die Add-on-Installation ist in diesem Fall optional.
 
-### go2rtc: Master version
+### go2rtc: Master-Version
 
-Latest, but maybe unstable version:
+Die neueste, aber möglicherweise instabile Version:
 
-- Binary: [latest master build](https://nightly.link/AlexxIT/go2rtc/workflows/build/master)
-- Docker: `alexxit/go2rtc:master` or `alexxit/go2rtc:master-hardware` versions
-- Home Assistant add-on: `go2rtc master` or `go2rtc master hardware` versions
+- Binary: [letzter Master-Build](https://nightly.link/AlexxIT/go2rtc/workflows/build/master)
+- Docker: `alexxit/go2rtc:master` oder `alexxit/go2rtc:master-hardware`
+- Home Assistant add-on: `go2rtc master` oder `go2rtc master hardware`
 
-## Configuration
+## Konfiguration
 
-This is the `go2rtc.yaml` file in [YAML-format](https://en.wikipedia.org/wiki/YAML).
-The configuration can be changed in the [WebUI](www/README.md) at `http://localhost:1984`.
-The editor provides syntax highlighting and checking.
+Das ist die Datei `go2rtc.yaml` im [YAML-Format](https://de.wikipedia.org/wiki/YAML).
+Die Konfiguration kann in der [WebUI](www/README.md) unter `http://localhost:1984` geändert werden.
+Der Editor bietet Syntaxhervorhebung und -prüfung.
 
 ![go2rtc webui config](website/images/webui-config.png)
 
-The simplest config looks like this:
+Die einfachste Konfiguration sieht so aus:
 
 ```yaml
 streams:
   hall-camera: rtsp://admin:password@192.168.1.123/cam/realmonitor?channel=1&subtype=0
 ```
 
-- by default go2rtc will search `go2rtc.yaml` in the current work directory
-- `api` server will start on default **1984 port** (TCP)
-- `rtsp` server will start on default **8554 port** (TCP)
-- `webrtc` will use port **8555** (TCP/UDP) for connections
+- Standardmäßig sucht go2rtc `go2rtc.yaml` im aktuellen Arbeitsverzeichnis
+- Der `api`-Server startet standardmäßig auf Port **1984** (TCP)
+- Der `rtsp`-Server startet standardmäßig auf Port **8554** (TCP)
+- `webrtc` nutzt Port **8555** (TCP/UDP) für Verbindungen
 
-More information can be [found here](internal/app/README.md).
+Weitere Informationen [hier](internal/app/README.md).
 
-## Features
+## Funktionen
 
-A summary table of all modules and features can be found [here](internal/README.md).
+Eine Übersichtstabelle aller Module und Funktionen [hier](internal/README.md).
 
-**Core modules**
+**Kernmodule**
 
-- [`app`](internal/app/README.md) - Reading [configs](internal/app/README.md) and setting up [logs](internal/app/README.md#log).
-- [`api`](internal/api/README.md) - Handle [HTTP](internal/api/README.md) and [WebSocket](internal/api/ws/README.md) API.
-- [`streams`](internal/streams/README.md) - Handle a list of streams.
+- [`app`](internal/app/README.md) – [Konfigurationen](internal/app/README.md) lesen und [Logs](internal/app/README.md#log) einrichten.
+- [`api`](internal/api/README.md) – [HTTP](internal/api/README.md)- und [WebSocket](internal/api/ws/README.md)-API verarbeiten.
+- [`streams`](internal/streams/README.md) – Eine Liste von Streams verwalten.
 
-### Streaming input
+### Streaming-Eingabe
 
-#### public protocols
+#### öffentliche Protokolle
 
-- [`mpjpeg`](internal/mjpeg/README.md#mjpeg-client) - The legacy but still used [MJPEG](https://en.wikipedia.org/wiki/Motion_JPEG) protocol for real-time media transmission.
-- [`onvif`](internal/onvif/README.md#onvif-client) - A popular [ONVIF](https://en.wikipedia.org/wiki/ONVIF) protocol for receiving media in RTSP format.
-- [`rtmp`](internal/rtmp/README.md#rtmp-client) - The legacy but still used [RTMP](https://en.wikipedia.org/wiki/Real-Time_Messaging_Protocol) protocol for real-time media transmission.
-- [`rtsp`](internal/rtsp/README.md#rtsp-client) - The most common [RTSP](https://en.wikipedia.org/wiki/Real-Time_Streaming_Protocol) protocol for real-time media transmission.
-- [`webrtc`](internal/webrtc/README.md#webrtc-client) - [WebRTC](https://en.wikipedia.org/wiki/WebRTC) web-compatible protocol for real-time media transmission.
-- [`yuv4mpegpipe`](internal/http/README.md#tcp) - Raw [YUV](https://en.wikipedia.org/wiki/Y%E2%80%B2UV) frame stream with [YUV4MPEG](https://manned.org/yuv4mpeg) header.
+- [`mpjpeg`](internal/mjpeg/README.md#mjpeg-client) – Das alte, aber noch genutzte [MJPEG](https://de.wikipedia.org/wiki/Motion_JPEG)-Protokoll zur Echtzeit-Medienübertragung.
+- [`onvif`](internal/onvif/README.md#onvif-client) – Ein verbreitetes [ONVIF](https://de.wikipedia.org/wiki/ONVIF)-Protokoll zum Empfangen von Medien im RTSP-Format.
+- [`rtmp`](internal/rtmp/README.md#rtmp-client) – Das alte, aber noch genutzte [RTMP](https://de.wikipedia.org/wiki/Real-Time_Messaging_Protocol)-Protokoll zur Echtzeit-Medienübertragung.
+- [`rtsp`](internal/rtsp/README.md#rtsp-client) – Das häufigste [RTSP](https://de.wikipedia.org/wiki/Real-Time_Streaming_Protocol)-Protokoll zur Echtzeit-Medienübertragung.
+- [`webrtc`](internal/webrtc/README.md#webrtc-client) – [WebRTC](https://de.wikipedia.org/wiki/WebRTC), ein webkompatibles Protokoll zur Echtzeit-Medienübertragung.
+- [`yuv4mpegpipe`](internal/http/README.md#tcp) – Roher [YUV](https://de.wikipedia.org/wiki/YUV)-Framestream mit [YUV4MPEG](https://manned.org/yuv4mpeg)-Header.
 
-#### private protocols
+#### private Protokolle
 
-- [`bubble`](internal/bubble/README.md) - Some NVR from [dvr163.com](http://help.dvr163.com/) and [eseecloud.com](http://www.eseecloud.com/).
-- [`doorbird`](internal/doorbird/README.md) - [Doorbird](https://www.doorbird.com/) devices with two-way audio.
-- [`dvrip`](internal/dvrip/README.md) - DVR-IP NVR, NetSurveillance, Sofia protocol (XMeye SDK).
-- [`eseecloud`](internal/eseecloud/README.md) - Some NVR from [dvr163.com](http://help.dvr163.com/) and [eseecloud.com](http://www.eseecloud.com/).
-- [`gopro`](internal/gopro/README.md) - [GoPro](https://gopro.com/) cameras, connected via USB or Wi-Fi.
-- [`hass`](internal/hass/README.md) - Import cameras from [Home Assistant](https://www.home-assistant.io/) config files.
-- [`homekit`](internal/homekit/README.md) - Cameras with [Apple HomeKit](https://www.apple.com/home-app/accessories/) protocol.
-- [`isapi`](internal/isapi/README.md) - Two-way audio for [Hikvision ISAPI](https://tpp.hikvision.com/download/ISAPI_OTAP) protocol.
-- [`kasa`](internal/kasa/README.md) - [TP-Link Kasa](https://www.kasasmart.com/) cameras.
-- [`multitrans`](internal/multitrans/README.md) - Two-way audio for Chinese version of [TP-Link](https://www.tp-link.com.cn/) cameras.
-- [`nest`](internal/nest/README.md) - [Google Nest](https://developers.google.com/nest/device-access/supported-devices) cameras through user-unfriendly and paid APIs.
-- [`ring`](internal/ring/README.md) - Ring cameras with two-way audio support.
-- [`roborock`](internal/roborock/README.md) - [Roborock](https://roborock.com/) vacuums with cameras with two-way audio support. 
-- [`tapo`](internal/tapo/README.md) - [TP-Link Tapo](https://www.tapo.com/) cameras with two-way audio support.
-- [`vigi`](internal/tapo/README.md#tp-link-vigi) - TP-Link Vigi cameras.
-- [`tuya`](internal/tuya/README.md) - [Tuya](https://www.tuya.com/) ecosystem cameras with two-way audio support.
-- [`webtorrent`](internal/webtorrent/README.md) - Stream from another go2rtc via [WebTorrent](https://en.wikipedia.org/wiki/WebTorrent) protocol.
-- [`wyze`](internal/wyze/README.md) - [Wyze](https://wyze.com/) cameras using native P2P protocol
-- [`xiaomi`](internal/xiaomi/README.md) - [Xiaomi Mi Home](https://home.mi.com/) ecosystem cameras with two-way audio support.
+- [`bubble`](internal/bubble/README.md) – Einige NVR von [dvr163.com](http://help.dvr163.com/) und [eseecloud.com](http://www.eseecloud.com/).
+- [`doorbird`](internal/doorbird/README.md) – [Doorbird](https://www.doorbird.com/)-Geräte mit Zwei-Wege-Audio.
+- [`dvrip`](internal/dvrip/README.md) – DVR-IP-NVR, NetSurveillance, Sofia-Protokoll (XMeye SDK).
+- [`eseecloud`](internal/eseecloud/README.md) – Einige NVR von [dvr163.com](http://help.dvr163.com/) und [eseecloud.com](http://www.eseecloud.com/).
+- [`gopro`](internal/gopro/README.md) – [GoPro](https://gopro.com/)-Kameras, verbunden per USB oder WLAN.
+- [`hass`](internal/hass/README.md) – Kameras aus [Home Assistant](https://www.home-assistant.io/)-Konfigurationsdateien importieren.
+- [`homekit`](internal/homekit/README.md) – Kameras mit [Apple HomeKit](https://www.apple.com/home-app/accessories/)-Protokoll.
+- [`isapi`](internal/isapi/README.md) – Zwei-Wege-Audio für das [Hikvision ISAPI](https://tpp.hikvision.com/download/ISAPI_OTAP)-Protokoll.
+- [`kasa`](internal/kasa/README.md) – [TP-Link Kasa](https://www.kasasmart.com/)-Kameras.
+- [`multitrans`](internal/multitrans/README.md) – Zwei-Wege-Audio für die chinesische Version von [TP-Link](https://www.tp-link.com.cn/)-Kameras.
+- [`nest`](internal/nest/README.md) – [Google Nest](https://developers.google.com/nest/device-access/supported-devices)-Kameras über benutzerunfreundliche und kostenpflichtige APIs.
+- [`ring`](internal/ring/README.md) – Ring-Kameras mit Zwei-Wege-Audio.
+- [`roborock`](internal/roborock/README.md) – [Roborock](https://roborock.com/)-Saugroboter mit Kameras und Zwei-Wege-Audio.
+- [`tapo`](internal/tapo/README.md) – [TP-Link Tapo](https://www.tapo.com/)-Kameras mit Zwei-Wege-Audio.
+- [`vigi`](internal/tapo/README.md#tp-link-vigi) – TP-Link Vigi-Kameras.
+- [`tuya`](internal/tuya/README.md) – Kameras aus dem [Tuya](https://www.tuya.com/)-Ökosystem mit Zwei-Wege-Audio.
+- [`webtorrent`](internal/webtorrent/README.md) – Stream von einem anderen go2rtc über [WebTorrent](https://de.wikipedia.org/wiki/WebTorrent).
+- [`wyze`](internal/wyze/README.md) – [Wyze](https://wyze.com/)-Kameras mit nativem P2P-Protokoll.
+- [`xiaomi`](internal/xiaomi/README.md) – Kameras aus dem [Xiaomi Mi Home](https://home.mi.com/)-Ökosystem mit Zwei-Wege-Audio.
 
-#### devices
+#### Geräte
 
-- [`alsa`](internal/alsa/README.md) - A [framework](https://en.wikipedia.org/wiki/Advanced_Linux_Sound_Architecture) for receiving audio from devices on Linux OS.
-- [`v4l2`](internal/v4l2/README.md) - A [framework](https://en.wikipedia.org/wiki/Video4Linux) for receiving video from devices on Linux OS.
+- [`alsa`](internal/alsa/README.md) – Ein [Framework](https://de.wikipedia.org/wiki/Advanced_Linux_Sound_Architecture) zum Empfangen von Audio von Geräten unter Linux.
+- [`v4l2`](internal/v4l2/README.md) – Ein [Framework](https://de.wikipedia.org/wiki/Video4Linux) zum Empfangen von Video von Geräten unter Linux.
 
-#### files
+#### Dateien
 
-- [`adts`](internal/http/README.md#tcp) - Audio stream in [AAC](https://en.wikipedia.org/wiki/Advanced_Audio_Coding) codec with Audio Data Transport Stream headers.
-- [`flv`](internal/http/README.md#tcp) - The legacy but still used [Flash Video](https://en.wikipedia.org/wiki/Flash_Video) format.
-- [`h264`](internal/http/README.md#tcp) - AVC/H.264 bitstream.
-- [`hevc`](internal/http/README.md#tcp) - HEVC/H.265 bitstream.
-- [`hls`](internal/http/README.md) - A popular [HTTP Live Streaming](https://en.wikipedia.org/wiki/HTTP_Live_Streaming) format.
-- [`mjpeg`](internal/http/README.md#tcp) - A continuous sequence of JPEG frames (without HTTP headers).
-- [`mpegts`](internal/http/README.md#tcp) - The legacy [MPEG transport stream](https://en.wikipedia.org/wiki/MPEG_transport_stream) format.
-- [`wav`](internal/http/README.md#tcp) - Audio stream in [Waveform Audio File](https://en.wikipedia.org/wiki/WAV) format.
+- [`adts`](internal/http/README.md#tcp) – Audiostream im [AAC](https://de.wikipedia.org/wiki/Advanced_Audio_Coding)-Codec mit ADTS-Headern.
+- [`flv`](internal/http/README.md#tcp) – Das alte, aber noch genutzte [Flash Video](https://de.wikipedia.org/wiki/Flash_Video)-Format.
+- [`h264`](internal/http/README.md#tcp) – AVC/H.264-Bitstream.
+- [`hevc`](internal/http/README.md#tcp) – HEVC/H.265-Bitstream.
+- [`hls`](internal/http/README.md) – Ein beliebtes [HTTP Live Streaming](https://de.wikipedia.org/wiki/HTTP_Live_Streaming)-Format.
+- [`mjpeg`](internal/http/README.md#tcp) – Eine fortlaufende Sequenz von JPEG-Frames (ohne HTTP-Header).
+- [`mpegts`](internal/http/README.md#tcp) – Das alte [MPEG-Transportstream](https://de.wikipedia.org/wiki/MPEG-Transportstream)-Format.
+- [`wav`](internal/http/README.md#tcp) – Audiostream im [Waveform Audio File](https://de.wikipedia.org/wiki/WAV)-Format.
 
-#### scripts
+#### Skripte
 
-- [`echo`](internal/echo/README.md) - If the source has a dynamic link, you can use a bash or python script to get it.
-- [`exec`](internal/exec/README.md) - You can run an external application (`ffmpeg`, `gstreamer`, `rpicam`, etc.) and receive a media stream from it.
-- [`expr`](internal/expr/README.md) - If the source has a dynamic link, you can use [Expr](https://github.com/expr-lang/expr) language to get it.
-- [`ffmpeg`](internal/ffmpeg/README.md) - Use [FFmpeg](https://ffmpeg.org/) as a stream source. Hardware-accelerated transcoding and streaming from USB devices are supported.
+- [`echo`](internal/echo/README.md) – Wenn die Quelle einen dynamischen Link hat, kann ein Bash- oder Python-Skript ihn besorgen.
+- [`exec`](internal/exec/README.md) – Externe Anwendung (`ffmpeg`, `gstreamer`, `rpicam`, …) starten und einen Medienstream von ihr empfangen.
+- [`expr`](internal/expr/README.md) – Wenn die Quelle einen dynamischen Link hat, kann die [Expr](https://github.com/expr-lang/expr)-Sprache ihn holen.
+- [`ffmpeg`](internal/ffmpeg/README.md) – [FFmpeg](https://ffmpeg.org/) als Streamquelle nutzen. Hardwarebeschleunigte Transkodierung und Streaming von USB-Geräten werden unterstützt.
 
 #### webrtc
 
-- [`creality`](internal/webrtc/README.md#creality) - [Creality](https://www.creality.com/) 3D printer cameras.
-- [`kinesis`](internal/webrtc/README.md#kinesis) - [Amazon Kinesis](https://aws.amazon.com/kinesis/video-streams/) video streams.
-- [`openipc`](internal/webrtc/README.md#openipc) - Cameras on open-source [OpenIPC](https://openipc.org/) firmware.
-- [`switchbot`](internal/webrtc/README.md#switchbot) - [SwitchBot](https://us.switch-bot.com/) cameras.
-- [`whep`](internal/webrtc/README.md#whep) - [WebRTC/WHEP](https://datatracker.ietf.org/doc/draft-murillo-whep/) is replaced by [WebRTC/WISH](https://datatracker.ietf.org/doc/charter-ietf-wish/02/) standard for WebRTC video/audio viewers.
-- [`wyze`](internal/webrtc/README.md#wyze) - Legacy method to connect to [Wyze](https://www.wyze.com/) cameras via [docker-wyze-bridge](https://github.com/mrlt8/docker-wyze-bridge).
+- [`creality`](internal/webrtc/README.md#creality) – [Creality](https://www.creality.com/)-3D-Drucker-Kameras.
+- [`kinesis`](internal/webrtc/README.md#kinesis) – [Amazon Kinesis](https://aws.amazon.com/kinesis/video-streams/)-Videostreams.
+- [`openipc`](internal/webrtc/README.md#openipc) – Kameras mit quelloffener [OpenIPC](https://openipc.org/)-Firmware.
+- [`switchbot`](internal/webrtc/README.md#switchbot) – [SwitchBot](https://us.switch-bot.com/)-Kameras.
+- [`whep`](internal/webrtc/README.md#whep) – [WebRTC/WHEP](https://datatracker.ietf.org/doc/draft-murillo-whep/) wurde durch den [WebRTC/WISH](https://datatracker.ietf.org/doc/charter-ietf-wish/02/)-Standard für WebRTC-Video-/Audio-Viewer ersetzt.
+- [`wyze`](internal/webrtc/README.md#wyze) – Alte Methode, um [Wyze](https://www.wyze.com/)-Kameras über [docker-wyze-bridge](https://github.com/mrlt8/docker-wyze-bridge) zu verbinden.
 
-### Streaming output
+### Streaming-Ausgabe
 
-- [`adts`](internal/mpeg/README.md) - Output stream in ADTS format with [AAC](https://en.wikipedia.org/wiki/Advanced_Audio_Coding) audio.
-- [`ascii`](internal/mjpeg/README.md#ascii) - Just for fun stream as [ASCII to Terminal](https://www.youtube.com/watch?v=sHj_3h_sX7M).
-- [`flv`](internal/rtmp/README.md) - Output stream in [Flash Video](https://en.wikipedia.org/wiki/Flash_Video) format.
-- [`hls`](internal/hls/README.md) - Output stream in [HTTP Live Streaming](https://en.wikipedia.org/wiki/HTTP_Live_Streaming) format.
-- [`homekit`](internal/homekit/README.md#homekit-server) - Output stream to [Apple Home](https://www.apple.com/home-app/) using [HomeKit](https://en.wikipedia.org/wiki/Apple_Home) protocol.
-- [`jpeg`](internal/mjpeg/README.md#jpeg) - Output snapshots in [JPEG](https://en.wikipedia.org/wiki/JPEG) format.
-- [`mpjpeg`](internal/mjpeg/README.md#mpjpeg) - Output a stream in [MJPEG](https://en.wikipedia.org/wiki/Motion_JPEG) format.
-- [`mp4`](internal/mp4/README.md) - Output as [MP4 stream](https://en.wikipedia.org/wiki/Progressive_download) or [Media Source Extensions](https://developer.mozilla.org/en-US/docs/Web/API/Media_Source_Extensions_API) (MSE) compatible format.
-- [`mpegts`](internal/mpeg/README.md) - Output stream in [MPEG transport stream](https://en.wikipedia.org/wiki/MPEG_transport_stream) format.
-- [`onvif`](internal/onvif/README.md#onvif-server) - Output stream using [ONVIF](https://en.wikipedia.org/wiki/ONVIF) protocol.
-- [`rtmp`](internal/rtmp/README.md#rtmp-server) - Output stream using [Real-Time Messaging](https://en.wikipedia.org/wiki/Real-Time_Messaging_Protocol) protocol.
-- [`rtsp`](internal/rtsp/README.md#rtsp-server) - Output stream using [Real-Time Streaming](https://en.wikipedia.org/wiki/Real-Time_Streaming_Protocol) protocol.
-- [`webrtc`](internal/webrtc/README.md#webrtc-server) - Output stream using [Web Real-Time Communication](https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API) API.
-- [`webtorrent`](internal/webtorrent/README.md#webtorrent-server) - Output stream using [WebTorrent](https://en.wikipedia.org/wiki/WebTorrent) protocol.
-- [`yuv4mpegpipe`](internal/mjpeg/README.md#yuv4mpegpipe) - Output in raw [YUV](https://en.wikipedia.org/wiki/Y%E2%80%B2UV) frame stream with [YUV4MPEG](https://manned.org/yuv4mpeg) header.
+- [`adts`](internal/mpeg/README.md) – Ausgabestream im ADTS-Format mit [AAC](https://de.wikipedia.org/wiki/Advanced_Audio_Coding)-Audio.
+- [`ascii`](internal/mjpeg/README.md#ascii) – Nur zum Spaß: Stream als [ASCII im Terminal](https://www.youtube.com/watch?v=sHj_3h_sX7M).
+- [`flv`](internal/rtmp/README.md) – Ausgabestream im [Flash Video](https://de.wikipedia.org/wiki/Flash_Video)-Format.
+- [`hls`](internal/hls/README.md) – Ausgabestream im [HTTP Live Streaming](https://de.wikipedia.org/wiki/HTTP_Live_Streaming)-Format.
+- [`homekit`](internal/homekit/README.md#homekit-server) – Ausgabestream zu [Apple Home](https://www.apple.com/home-app/) per [HomeKit](https://de.wikipedia.org/wiki/Apple_Home)-Protokoll.
+- [`jpeg`](internal/mjpeg/README.md#jpeg) – Schnappschüsse im [JPEG](https://de.wikipedia.org/wiki/JPEG)-Format.
+- [`mpjpeg`](internal/mjpeg/README.md#mpjpeg) – Stream im [MJPEG](https://de.wikipedia.org/wiki/Motion_JPEG)-Format.
+- [`mp4`](internal/mp4/README.md) – [MP4-Stream](https://de.wikipedia.org/wiki/Progressive_Download) oder [Media Source Extensions](https://developer.mozilla.org/en-US/docs/Web/API/Media_Source_Extensions_API) (MSE)-kompatibles Format.
+- [`mpegts`](internal/mpeg/README.md) – Ausgabestream im [MPEG-Transportstream](https://de.wikipedia.org/wiki/MPEG-Transportstream)-Format.
+- [`onvif`](internal/onvif/README.md#onvif-server) – Ausgabestream per [ONVIF](https://de.wikipedia.org/wiki/ONVIF)-Protokoll.
+- [`rtmp`](internal/rtmp/README.md#rtmp-server) – Ausgabestream per [Real-Time Messaging](https://de.wikipedia.org/wiki/Real-Time_Messaging_Protocol)-Protokoll.
+- [`rtsp`](internal/rtsp/README.md#rtsp-server) – Ausgabestream per [Real-Time Streaming](https://de.wikipedia.org/wiki/Real-Time_Streaming_Protocol)-Protokoll.
+- [`webrtc`](internal/webrtc/README.md#webrtc-server) – Ausgabestream über die [Web Real-Time Communication](https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API)-API.
+- [`webtorrent`](internal/webtorrent/README.md#webtorrent-server) – Ausgabestream per [WebTorrent](https://de.wikipedia.org/wiki/WebTorrent)-Protokoll.
+- [`yuv4mpegpipe`](internal/mjpeg/README.md#yuv4mpegpipe) – Ausgabe als roher [YUV](https://de.wikipedia.org/wiki/YUV)-Framestream mit [YUV4MPEG](https://manned.org/yuv4mpeg)-Header.
 
-### Streaming ingest
+### Streaming-Ingest
 
-Supported for: 
-[`flv`](internal/rtmp/README.md#flv-server), 
-[`mjpeg`](internal/mjpeg/README.md#streaming-ingest), 
-[`mpegts`](internal/mpeg/README.md#streaming-ingest), 
-[`rtmp`](internal/rtmp/README.md#rtmp-server), 
-[`rtsp`](internal/rtsp/README.md#streaming-ingest), 
+Unterstützt für:
+[`flv`](internal/rtmp/README.md#flv-server),
+[`mjpeg`](internal/mjpeg/README.md#streaming-ingest),
+[`mpegts`](internal/mpeg/README.md#streaming-ingest),
+[`rtmp`](internal/rtmp/README.md#rtmp-server),
+[`rtsp`](internal/rtsp/README.md#streaming-ingest),
 [`webrtc`](internal/webrtc/README.md#streaming-ingest).
 
-This is a feature when go2rtc expects to receive an incoming stream from an external application. The stream transmission is started and stopped by an external application.
+Das ist eine Funktion, bei der go2rtc einen eingehenden Stream von einer externen Anwendung erwartet. Das Senden des Streams wird von der externen Anwendung gestartet und beendet.
 
-- You can push data only to an existing stream (create a stream with empty source in config).
-- You can push multiple incoming sources to the same stream.
-- You can push data to a non-empty stream, so it will have additional codecs inside.
+- Daten können nur in einen bestehenden Stream gepusht werden (einen Stream mit leerer Quelle in der Konfiguration anlegen).
+- Mehrere eingehende Quellen können in denselben Stream gepusht werden.
+- Daten können in einen nicht-leeren Stream gepusht werden; er erhält dann zusätzliche Codecs.
 
-### Two-way audio
+### Zwei-Wege-Audio
 
-Supported for:
-[`doorbird`](internal/doorbird/README.md), 
-[`dvrip`](internal/dvrip/README.md), 
-[`exec`](internal/exec/README.md), 
-[`isapi`](internal/isapi/README.md), 
-[`multitrans`](internal/multitrans/README.md), 
-[`ring`](internal/ring/README.md), 
-[`roborock`](internal/roborock/README.md), 
-[`rtsp`](internal/rtsp/README.md#two-way-audio), 
-[`tapo`](internal/tapo/README.md), 
-[`tuya`](internal/tuya/README.md), 
-[`webrtc`](internal/webrtc/README.md), 
-[`wyze`](internal/wyze/README.md), 
+Unterstützt für:
+[`doorbird`](internal/doorbird/README.md),
+[`dvrip`](internal/dvrip/README.md),
+[`exec`](internal/exec/README.md),
+[`isapi`](internal/isapi/README.md),
+[`multitrans`](internal/multitrans/README.md),
+[`ring`](internal/ring/README.md),
+[`roborock`](internal/roborock/README.md),
+[`rtsp`](internal/rtsp/README.md#two-way-audio),
+[`tapo`](internal/tapo/README.md),
+[`tuya`](internal/tuya/README.md),
+[`webrtc`](internal/webrtc/README.md),
+[`wyze`](internal/wyze/README.md),
 [`xiaomi`](internal/xiaomi/README.md).
 
-Two-way audio can be used in browser with [WebRTC](internal/webrtc/README.md) technology. The browser will give access to the microphone only for HTTPS sites ([read more](https://stackoverflow.com/questions/52759992/how-to-access-camera-and-microphone-in-chrome-without-https)).
+Zwei-Wege-Audio kann im Browser mit [WebRTC](internal/webrtc/README.md)-Technologie genutzt werden. Der Browser gewährt Zugriff auf das Mikrofon nur für HTTPS-Seiten ([mehr dazu](https://stackoverflow.com/questions/52759992/how-to-access-camera-and-microphone-in-chrome-without-https)).
 
-### Stream to camera
+### Stream zur Kamera
 
-You can play audio files or live streams on any camera with [two-way audio](#two-way-audio) support.
+Audio-Dateien oder Live-Streams können auf jeder Kamera mit [Zwei-Wege-Audio](#zwei-wege-audio) abgespielt werden.
 
-[read more](internal/streams/README.md#stream-to-camera)
+[mehr dazu](internal/streams/README.md#stream-to-camera)
 
-### Publish stream
+### Stream veröffentlichen
 
-You can publish any stream to streaming services (YouTube, Telegram, etc.) via RTMP/RTMPS.
+Jeder Stream kann per RTMP/RTMPS zu Streaming-Diensten (YouTube, Telegram usw.) veröffentlicht werden.
 
-[read more](internal/streams/README.md#publish-stream)
+[mehr dazu](internal/streams/README.md#publish-stream)
 
-### Preload stream
+### Stream vorladen
 
-You can preload any stream on go2rtc start. This is useful for cameras that take a long time to start up.
+Jeder Stream kann beim Start von go2rtc vorgeladen werden. Nützlich für Kameras, die lange zum Hochfahren brauchen.
 
-[read more](internal/streams/README.md#preload-stream)
+[mehr dazu](internal/streams/README.md#preload-stream)
 
-### Streaming stats
+### Streaming-Statistiken
 
-[WebUI](www/README.md) provides detailed information about all active connections, including IP-addresses, formats, protocols, number of packets and bytes transferred. 
-Via the [HTTP API](internal/api/README.md) in [`json`](https://en.wikipedia.org/wiki/JSON) or [`dot`](https://en.wikipedia.org/wiki/DOT_(graph_description_language)) format on an interactive connection map.
+Die [WebUI](www/README.md) liefert detaillierte Informationen über alle aktiven Verbindungen, inklusive IP-Adressen, Formate, Protokolle, Anzahl der Pakete und übertragenen Bytes.
+Über die [HTTP-API](internal/api/README.md) im [`json`](https://de.wikipedia.org/wiki/JSON)- oder [`dot`](https://de.wikipedia.org/wiki/DOT_(graph_description_language))-Format auf einer interaktiven Verbindungskarte.
 
 ![go2rtc webui net](website/images/webui-net.png)
 
 ## Codecs
 
-If you have questions about why video or audio is not displayed, you need to read the following sections.
+Bei Fragen, warum Video oder Audio nicht angezeigt wird, sollten die folgenden Abschnitte gelesen werden.
 
-| Name                         | FFmpeg   | RTSP          | Aliases     |
-|------------------------------|----------|---------------|-------------|
-| Advanced Audio Coding        | `aac`    | MPEG4-GENERIC |             |
-| Advanced Video Coding        | `h264`   | H264          | AVC, H.264  |
-| G.711 PCM (A-law)            | `alaw`   | PCMA          | G711A       |
-| G.711 PCM (µ-law)            | `mulaw`  | PCMU          | G711u       |
-| High Efficiency Video Coding | `hevc`   | H265          | HEVC, H.265 |
-| Motion JPEG                  | `mpjpeg` | JPEG          |             |
-| MPEG-1 Audio Layer III       | `mp3`    | MPA           |             |
-| Opus Codec                   | `opus`   | OPUS          |             |
-| PCM signed 16-bit big-endian | `s16be`  | L16           |             |
+| Name                              | FFmpeg   | RTSP          | Aliase      |
+|-----------------------------------|----------|---------------|-------------|
+| Advanced Audio Coding             | `aac`    | MPEG4-GENERIC |             |
+| Advanced Video Coding             | `h264`   | H264          | AVC, H.264  |
+| G.711 PCM (A-law)                 | `alaw`   | PCMA          | G711A       |
+| G.711 PCM (µ-law)                 | `mulaw`  | PCMU          | G711u       |
+| High Efficiency Video Coding      | `hevc`   | H265          | HEVC, H.265 |
+| Motion JPEG                       | `mpjpeg` | JPEG          |             |
+| MPEG-1 Audio Layer III            | `mp3`    | MPA           |             |
+| Opus Codec                        | `opus`   | OPUS          |             |
+| PCM signed 16-bit big-endian      | `s16be`  | L16           |             |
 
-### Codecs filters
+### Codec-Filter
 
-go2rtc can automatically detect which codecs your device supports for [WebRTC](internal/webrtc/README.md) and [MSE](internal/mp4/README.md) technologies.
+go2rtc erkennt automatisch, welche Codecs das Gerät für [WebRTC](internal/webrtc/README.md) und [MSE](internal/mp4/README.md) unterstützt.
 
-But it cannot be done for [RTSP](internal/rtsp/README.md), [HTTP progressive streaming](internal/mp4/README.md), [HLS](internal/hls/README.md) technologies. 
-You can manually add a codec filter when you create a link to a stream. 
-The filters work the same for all three technologies. 
-Filters do not create a new codec, they only select the suitable codec from existing sources. 
-You can add new codecs to the stream using the [FFmpeg transcoding](internal/ffmpeg/README.md).
+Für [RTSP](internal/rtsp/README.md), [HTTP Progressive Streaming](internal/mp4/README.md) und [HLS](internal/hls/README.md) geht das nicht.
+Beim Erstellen eines Links zu einem Stream kann ein Codec-Filter manuell angehängt werden.
+Die Filter funktionieren für alle drei Technologien gleich.
+Filter erzeugen keinen neuen Codec, sondern wählen den passenden aus den vorhandenen Quellen aus.
+Neue Codecs können per [FFmpeg-Transkodierung](internal/ffmpeg/README.md) zum Stream hinzugefügt werden.
 
-Without filters:
+Ohne Filter:
 
-- RTSP will provide only the first video and only the first audio (any codec)
-- MP4 will include only compatible codecs (H264, H265, AAC)
-- HLS will output in the legacy TS format (H264 without audio)
+- RTSP liefert nur das erste Video und nur das erste Audio (jeglicher Codec)
+- MP4 enthält nur kompatible Codecs (H264, H265, AAC)
+- HLS gibt im alten TS-Format aus (H264 ohne Audio)
 
-Some examples:
+Beispiele:
 
-- `rtsp://192.168.1.123:8554/camera1?mp4` - useful for recording as MP4 files (e.g. Home Assistant or Frigate)
-- `rtsp://192.168.1.123:8554/camera1?video=h264,h265&audio=aac` - full version of the filter above
-- `rtsp://192.168.1.123:8554/camera1?video=h264&audio=aac&audio=opus` - H264 video codec and two separate audio tracks
-- `rtsp://192.168.1.123:8554/camera1?video&audio=all` - any video codec and all audio codecs as separate tracks
-- `http://192.168.1.123:1984/api/stream.m3u8?src=camera1&mp4` - HLS stream with MP4 compatible codecs (HLS/fMP4)
-- `http://192.168.1.123:1984/api/stream.m3u8?src=camera1&mp4=flac` - HLS stream with PCMA/PCMU/PCM audio support (HLS/fMP4), won't work on old devices
-- `http://192.168.1.123:1984/api/stream.mp4?src=camera1&mp4=flac` - MP4 file with PCMA/PCMU/PCM audio support, won't work on old devices (ex. iOS 12)
-- `http://192.168.1.123:1984/api/stream.mp4?src=camera1&mp4=all` - MP4 file with non-standard audio codecs, won't work on some players
+- `rtsp://192.168.1.123:8554/camera1?mp4` – nützlich zum Aufzeichnen als MP4-Dateien (z. B. Home Assistant oder Frigate)
+- `rtsp://192.168.1.123:8554/camera1?video=h264,h265&audio=aac` – vollständige Version des Filters oben
+- `rtsp://192.168.1.123:8554/camera1?video=h264&audio=aac&audio=opus` – H264-Video und zwei getrennte Audiospuren
+- `rtsp://192.168.1.123:8554/camera1?video&audio=all` – beliebiger Video-Codec und alle Audio-Codecs als getrennte Spuren
+- `http://192.168.1.123:1984/api/stream.m3u8?src=camera1&mp4` – HLS-Stream mit MP4-kompatiblen Codecs (HLS/fMP4)
+- `http://192.168.1.123:1984/api/stream.m3u8?src=camera1&mp4=flac` – HLS-Stream mit PCMA/PCMU/PCM-Audio (HLS/fMP4), läuft nicht auf alten Geräten
+- `http://192.168.1.123:1984/api/stream.mp4?src=camera1&mp4=flac` – MP4-Datei mit PCMA/PCMU/PCM-Audio, läuft nicht auf alten Geräten (z. B. iOS 12)
+- `http://192.168.1.123:1984/api/stream.mp4?src=camera1&mp4=all` – MP4-Datei mit nicht-standardkonformen Audio-Codecs, läuft in manchen Playern nicht
 
-### Codecs madness
+### Codec-Chaos
 
-`AVC/H.264` video can be played almost anywhere. But `HEVC/H.265` has many limitations in supporting different devices and browsers.
+`AVC/H.264`-Video lässt sich fast überall abspielen. `HEVC/H.265` hat dagegen viele Einschränkungen bei der Unterstützung verschiedener Geräte und Browser.
 
-| Device                                                             | WebRTC                                  | MSE                                     | HTTP*                                        | HLS                         |
+| Gerät                                                              | WebRTC                                  | MSE                                     | HTTP*                                        | HLS                         |
 |--------------------------------------------------------------------|-----------------------------------------|-----------------------------------------|----------------------------------------------|-----------------------------|
-| *latency*                                                          | best                                    | medium                                  | bad                                          | bad                         |
-| Desktop Chrome 136+ <br/> Desktop Edge <br/> Android Chrome 136+   | H264, H265* <br/> PCMU, PCMA <br/> OPUS | H264, H265* <br/> AAC, FLAC* <br/> OPUS | H264, H265* <br/> AAC, FLAC* <br/> OPUS, MP3 | no                          |
-| Desktop Firefox                                                    | H264 <br/> PCMU, PCMA <br/> OPUS        | H264 <br/> AAC, FLAC* <br/> OPUS        | H264 <br/> AAC, FLAC* <br/> OPUS             | no                          |
-| Desktop Safari 14+ <br/> iPad Safari 14+ <br/> iPhone Safari 17.1+ | H264, H265* <br/> PCMU, PCMA <br/> OPUS | H264, H265 <br/> AAC, FLAC*             | **no!**                                      | H264, H265 <br/> AAC, FLAC* |
-| iPhone Safari 14+                                                  | H264, H265* <br/> PCMU, PCMA <br/> OPUS | **no!**                                 | **no!**                                      | H264, H265 <br/> AAC, FLAC* |
-| macOS [Hass App][1]                                                | no                                      | no                                      | no                                           | H264, H265 <br/> AAC, FLAC* |
+| *Latenz*                                                           | beste                                   | mittel                                  | schlecht                                     | schlecht                    |
+| Desktop Chrome 136+ <br/> Desktop Edge <br/> Android Chrome 136+   | H264, H265* <br/> PCMU, PCMA <br/> OPUS | H264, H265* <br/> AAC, FLAC* <br/> OPUS | H264, H265* <br/> AAC, FLAC* <br/> OPUS, MP3 | nein                        |
+| Desktop Firefox                                                    | H264 <br/> PCMU, PCMA <br/> OPUS        | H264 <br/> AAC, FLAC* <br/> OPUS        | H264 <br/> AAC, FLAC* <br/> OPUS             | nein                        |
+| Desktop Safari 14+ <br/> iPad Safari 14+ <br/> iPhone Safari 17.1+ | H264, H265* <br/> PCMU, PCMA <br/> OPUS | H264, H265 <br/> AAC, FLAC*             | **nein!**                                    | H264, H265 <br/> AAC, FLAC* |
+| iPhone Safari 14+                                                  | H264, H265* <br/> PCMU, PCMA <br/> OPUS | **nein!**                               | **nein!**                                    | H264, H265 <br/> AAC, FLAC* |
+| macOS [Hass App][1]                                                | nein                                    | nein                                    | nein                                         | H264, H265 <br/> AAC, FLAC* |
 
 [1]: https://apps.apple.com/app/home-assistant/id1099568401
 
-- `HTTP*` - HTTP Progressive Streaming, not related to [progressive download](https://en.wikipedia.org/wiki/Progressive_download), because the file has no size and no end
-- `WebRTC H265` - supported in [Chrome 136+](https://developer.chrome.com/release-notes/136), supported in [Safari 18+](https://developer.apple.com/documentation/safari-release-notes/safari-18-release-notes)
-- `MSE iPhone` - supported in [iOS 17.1+](https://webkit.org/blog/14735/webkit-features-in-safari-17-1/)
+- `HTTP*` – HTTP Progressive Streaming, nicht zu verwechseln mit [Progressive Download](https://de.wikipedia.org/wiki/Progressive_Download); die Datei hat keine Größe und kein Ende
+- `WebRTC H265` – unterstützt in [Chrome 136+](https://developer.chrome.com/release-notes/136), unterstützt in [Safari 18+](https://developer.apple.com/documentation/safari-release-notes/safari-18-release-notes)
+- `MSE iPhone` – unterstützt in [iOS 17.1+](https://webkit.org/blog/14735/webkit-features-in-safari-17-1/)
 
 **Audio**
 
-- go2rtc supports [automatic repackaging](#built-in-transcoding) of `PCMA/PCMU/PCM` codecs into `FLAC` for MSE/MP4/HLS so they'll work almost anywhere
-- **WebRTC** audio codecs: `PCMU/8000`, `PCMA/8000`, `OPUS/48000/2`
-- `OPUS` and `MP3` inside **MP4** are part of the standard, but some players do not support them anyway (especially Apple)
+- go2rtc unterstützt [automatisches Umpacken](#eingebaute-transkodierung) von `PCMA/PCMU/PCM`-Codecs in `FLAC` für MSE/MP4/HLS, damit sie fast überall funktionieren
+- **WebRTC**-Audio-Codecs: `PCMU/8000`, `PCMA/8000`, `OPUS/48000/2`
+- `OPUS` und `MP3` in **MP4** sind Teil des Standards, aber manche Player unterstützen sie trotzdem nicht (besonders Apple)
 
-**Apple devices**
+**Apple-Geräte**
 
-- all Apple devices don't support HTTP progressive streaming
-- old iPhone firmwares don't support MSE technology because it competes with the HTTP Live Streaming (HLS) technology, invented by Apple
-- HLS is the worst technology for **live** streaming, it still exists only because of iPhones
+- alle Apple-Geräte unterstützen HTTP Progressive Streaming nicht
+- alte iPhone-Firmwares unterstützen MSE nicht, weil es mit der von Apple erfundenen HTTP-Live-Streaming-Technologie (HLS) konkurriert
+- HLS ist die schlechteste Technologie für **Live**-Streaming; sie existiert nur noch wegen iPhones
 
-### Built-in transcoding
+### Eingebaute Transkodierung
 
-There are no plans to embed complex transcoding algorithms inside go2rtc. 
-[FFmpeg source](internal/ffmpeg/README.md) does a great job with this. 
-Including [hardware acceleration](https://github.com/AlexxIT/go2rtc/wiki/Hardware-acceleration) support.
+Es gibt keine Pläne, komplexe Transkodierungsalgorithmen in go2rtc einzubauen.
+Die [FFmpeg-Quelle](internal/ffmpeg/README.md) macht das hervorragend, inklusive [Hardwarebeschleunigung](https://github.com/AlexxIT/go2rtc/wiki/Hardware-acceleration).
 
-But go2rtc has some simple algorithms. They are turned on automatically; you do not need to set them up additionally.
+go2rtc hat aber einige einfache Algorithmen. Sie werden automatisch aktiviert; eine zusätzliche Einrichtung ist nicht nötig.
 
-**PCM for MSE/MP4/HLS**
+**PCM für MSE/MP4/HLS**
 
-Go2rtc can pack `PCMA`, `PCMU` and `PCM` codecs into an MP4 container so that they work in all browsers and all built-in players on modern devices. Including Apple QuickTime:
+go2rtc kann `PCMA`, `PCMU` und `PCM` in einen MP4-Container packen, sodass sie in allen Browsern und allen eingebauten Playern auf modernen Geräten funktionieren. Inklusive Apple QuickTime:
 
 ```text
 PCMA/PCMU => PCM => FLAC => MSE/MP4/HLS
 ```
 
-**Resample PCMA/PCMU for WebRTC**
+**PCMA/PCMU für WebRTC umsamplen**
 
-By default WebRTC supports only `PCMA/8000` and `PCMU/8000`. But go2rtc can automatically resample PCMA and PCMU codecs with a different sample rate. Also, go2rtc can transcode `PCM` codec to `PCMA/8000`, so WebRTC can play it:
+Standardmäßig unterstützt WebRTC nur `PCMA/8000` und `PCMU/8000`. go2rtc kann PCMA- und PCMU-Codecs mit anderer Samplerate automatisch umsamplen. Außerdem kann go2rtc `PCM` zu `PCMA/8000` transkodieren, damit WebRTC es abspielen kann:
 
 ```text
 PCM/xxx => PCMA/8000 => WebRTC
@@ -413,26 +406,26 @@ PCMA/xxx => PCMA/8000 => WebRTC
 PCMU/xxx => PCMU/8000 => WebRTC
 ```
 
-**Important**
+**Wichtig**
 
-- FLAC codec not supported in an RTSP stream. If you are using Frigate or Home Assistant for recording MP4 files with PCMA/PCMU/PCM audio, you should set up transcoding to the AAC codec.
-- PCMA and PCMU are VERY low-quality codecs. They support only 256! different sounds. Use them only when you have no other options.
+- Der FLAC-Codec wird in einem RTSP-Stream nicht unterstützt. Wer Frigate oder Home Assistant zum Aufzeichnen von MP4-Dateien mit PCMA/PCMU/PCM-Audio nutzt, sollte Transkodierung zu AAC einrichten.
+- PCMA und PCMU sind SEHR niedrigqualitative Codecs. Sie unterstützen nur 256! verschiedene Klänge. Nur nutzen, wenn es keine andere Möglichkeit gibt.
 
-### Codecs negotiation
+### Codec-Aushandlung
 
-For example, you want to watch an RTSP stream from a [Dahua IPC-K42](https://www.dahuasecurity.com/fr/products/All-Products/Network-Cameras/Wireless-Series/Wi-Fi-Series/4MP/IPC-K42) camera in your Chrome browser.
+Beispiel: Ein RTSP-Stream einer [Dahua IPC-K42](https://www.dahuasecurity.com/fr/products/All-Products/Network-Cameras/Wireless-Series/Wi-Fi-Series/4MP/IPC-K42)-Kamera soll im Chrome-Browser angesehen werden.
 
-- this camera supports two-way audio standard **ONVIF Profile T**
-- this camera supports codecs **H264, H265** for sending video, and you select `H264` in camera settings
-- this camera supports codecs **AAC, PCMU, PCMA** for sending audio (from mic), and you select `AAC/16000` in camera settings
-- this camera supports codecs **AAC, PCMU, PCMA** for receiving audio (to speaker), you don't need to select them
-- your browser supports codecs **H264, VP8, VP9, AV1** for receiving video, you don't need to select them
-- your browser supports codecs **OPUS, PCMU, PCMA** for sending and receiving audio, you don't need to select them
-- you can't get the camera audio directly because its audio codecs don't match your browser's codecs
-    - so you decide to use transcoding via FFmpeg and add this setting to the config YAML file
-    - you have chosen `OPUS/48000/2` codec, because it is higher quality than the `PCMU/8000` or `PCMA/8000`
+- Die Kamera unterstützt den Zwei-Wege-Audio-Standard **ONVIF Profile T**
+- Die Kamera unterstützt **H264, H265** zum Senden von Video; in den Kameraeinstellungen ist `H264` gewählt
+- Die Kamera unterstützt **AAC, PCMU, PCMA** zum Senden von Audio (vom Mikrofon); in den Kameraeinstellungen ist `AAC/16000` gewählt
+- Die Kamera unterstützt **AAC, PCMU, PCMA** zum Empfangen von Audio (zum Lautsprecher); hier muss nichts gewählt werden
+- Der Browser unterstützt **H264, VP8, VP9, AV1** zum Empfangen von Video; hier muss nichts gewählt werden
+- Der Browser unterstützt **OPUS, PCMU, PCMA** zum Senden und Empfangen von Audio; hier muss nichts gewählt werden
+- Das Kamera-Audio kann nicht direkt übernommen werden, weil die Audio-Codecs nicht zu den Browser-Codecs passen
+    - also Transkodierung per FFmpeg nutzen und diese Einstellung in die YAML-Konfiguration aufnehmen
+    - gewählt wurde `OPUS/48000/2`, weil es eine höhere Qualität hat als `PCMU/8000` oder `PCMA/8000`
 
-Now you have a stream with two sources - **RTSP and FFmpeg**:
+Nun hat man einen Stream mit zwei Quellen – **RTSP und FFmpeg**:
 
 ```yaml
 streams:
@@ -441,36 +434,36 @@ streams:
     - ffmpeg:rtsp://admin:password@192.168.1.123/cam/realmonitor?channel=1&subtype=0#audio=opus
 ```
 
-**go2rtc** automatically matches codecs for your browser across all of your stream sources. This is called **multi-source two-way codec negotiation**, and it's one of the main features of this app.
+**go2rtc** passt die Codecs automatisch über alle Stream-Quellen an den Browser an. Das nennt sich **Multi-Source-Zwei-Wege-Codec-Aushandlung** und ist eine der Hauptfunktionen der App.
 
-**PS.** You can select `PCMU` or `PCMA` codec in camera settings and not use transcoding at all. Or you can select `AAC` codec for main stream and `PCMU` codec for second stream and add both RTSP to YAML config, this also will work fine.
+**PS:** `PCMU` oder `PCMA` in den Kameraeinstellungen wählen und gar nicht transkodieren. Oder `AAC` für den Hauptstream und `PCMU` für den zweiten Stream wählen und beide RTSP-URLs in die YAML-Konfiguration aufnehmen – auch das funktioniert gut.
 
-## Security
+## Sicherheit
 
 > [!IMPORTANT]
-> If an attacker gains access to the API, you are in danger. Through the API, an attacker can use insecure sources such as echo and exec. And get full access to your server.
+> Erlangt ein Angreifer Zugriff auf die API, ist man in Gefahr. Über die API kann ein Angreifer unsichere Quellen wie echo und exec nutzen und vollen Zugriff auf den Server erhalten.
 
-For maximum (paranoid) security, go2rtc has special settings:
+Für maximale (paranoide) Sicherheit hat go2rtc spezielle Einstellungen:
 
 ```yaml
 app:
-  # use only allowed modules
+  # nur erlaubte Module verwenden
   modules: [api, rtsp, webrtc, exec, ffmpeg, mjpeg]
 
 api:
-  # use only allowed API paths
+  # nur erlaubte API-Pfade verwenden
   allow_paths: [/api, /api/streams, /api/webrtc, /api/frame.jpeg]
-  # enable auth for localhost (used together with username and password)
+  # Authentifizierung für localhost aktivieren (zusammen mit Benutzername und Passwort)
   local_auth: true
 
 exec:
-  # use only allowed exec paths
+  # nur erlaubte exec-Pfade verwenden
   allow_paths: [ffmpeg]
 ```
 
-By default, `go2rtc` starts the Web interface on port `1984` and RTSP on port `8554`, as well as uses port `8555` for WebRTC connections. The three ports are accessible from your local network. So anyone on your local network can watch video from your cameras without authorization. The same rule applies to the Home Assistant add-on.
+Standardmäßig startet `go2rtc` die Web-Oberfläche auf Port `1984` und RTSP auf Port `8554` und nutzt Port `8555` für WebRTC-Verbindungen. Diese drei Ports sind aus dem lokalen Netzwerk erreichbar. Jeder im lokalen Netzwerk kann also Video von den Kameras ohne Autorisierung ansehen. Dasselbe gilt für das Home Assistant add-on.
 
-This is not a problem if you trust your local network as much as I do. But you can change this behaviour with a `go2rtc.yaml` config:
+Das ist kein Problem, wenn man dem lokalen Netzwerk genauso vertraut wie ich. Das Verhalten lässt sich aber in `go2rtc.yaml` ändern:
 
 ```yaml
 api:
@@ -480,33 +473,33 @@ rtsp:
   listen: "127.0.0.1:8554" # localhost
 
 webrtc:
-  listen: ":8555" # external TCP/UDP port
+  listen: ":8555" # externer TCP/UDP-Port
 ```
 
-- local access to RTSP is not a problem for [FFmpeg](internal/ffmpeg/README.md) integration, because it runs locally on your server
-- local access to API is not a problem for the [Home Assistant add-on](#go2rtc-home-assistant-add-on), because Home Assistant runs locally on the same server, and the add-on web UI is protected with Home Assistant authorization ([Ingress feature](https://www.home-assistant.io/blog/2019/04/15/hassio-ingress/))
-- external access to WebRTC TCP port is not a problem, because it is used only for transmitting encrypted media data
-    - anyway you need to open this port to your local network and to the Internet for WebRTC to work
+- lokaler Zugriff auf RTSP ist für die [FFmpeg](internal/ffmpeg/README.md)-Integration kein Problem, weil sie lokal auf dem Server läuft
+- lokaler Zugriff auf die API ist für das [Home Assistant add-on](#go2rtc-home-assistant-add-on) kein Problem, weil Home Assistant lokal auf demselben Server läuft und die Add-on-WebUI durch Home-Assistant-Authentifizierung geschützt ist ([Ingress-Feature](https://www.home-assistant.io/blog/2019/04/15/hassio-ingress/))
+- externer Zugriff auf den WebRTC-TCP-Port ist kein Problem, weil er nur zur Übertragung verschlüsselter Mediendaten genutzt wird
+    - trotzdem muss dieser Port für WebRTC im lokalen Netzwerk und im Internet geöffnet sein
 
-If you need web interface protection without the Home Assistant add-on, you need to use a reverse proxy, like [Nginx](https://nginx.org/), [Caddy](https://caddyserver.com/), etc.
+Wenn die Web-Oberfläche ohne das Home Assistant add-on geschützt werden soll, ist ein Reverse Proxy wie [Nginx](https://nginx.org/), [Caddy](https://caddyserver.com/) usw. nötig.
 
-PS. Additionally, WebRTC will try to use the 8555 UDP port to transmit encrypted media. It works without problems on the local network, and sometimes also works for external access, even if you haven't opened this port on your router ([read more](https://en.wikipedia.org/wiki/UDP_hole_punching)). But for stable external WebRTC access, you need to open the 8555 port on your router for both TCP and UDP.
+PS: Zusätzlich versucht WebRTC, den UDP-Port 8555 zur Übertragung verschlüsselter Medien zu nutzen. Im lokalen Netzwerk funktioniert das problemlos und manchmal auch für externen Zugriff, selbst wenn der Port im Router nicht geöffnet ist ([mehr dazu](https://de.wikipedia.org/wiki/UDP_hole_punching)). Für stabilen externen WebRTC-Zugriff muss Port 8555 im Router für TCP und UDP geöffnet sein.
 
-## Projects using go2rtc
+## Projekte mit go2rtc
 
-- [Home Assistant](https://www.home-assistant.io/) [2024.11+](https://www.home-assistant.io/integrations/go2rtc/) - top open-source smart home project
-- [Frigate](https://frigate.video/) [0.12+](https://docs.frigate.video/guides/configuring_go2rtc/) - open-source NVR built around real-time AI object detection
-- [camera.ui](https://www.cameraui.com/) - The modern, local-first platform for professional video surveillance.
-- [Advanced Camera Card](https://github.com/dermotduffy/advanced-camera-card) - custom card for Home Assistant
-- [OpenIPC](https://github.com/OpenIPC/firmware/tree/master/general/package/go2rtc) - alternative IP camera firmware from an open community
-- [wz_mini_hacks](https://github.com/gtxaspec/wz_mini_hacks) - custom firmware for Wyze cameras
-- [EufyP2PStream](https://github.com/oischinger/eufyp2pstream) - a small project that provides a video/audio stream from Eufy cameras that don't directly support RTSP
-- [ioBroker.euSec](https://github.com/bropat/ioBroker.eusec) - [ioBroker](https://www.iobroker.net/) adapter for controlling Eufy security devices
-- [MMM-go2rtc](https://github.com/Anonym-tsk/MMM-go2rtc) - MagicMirror² module
-- [ring-mqtt](https://github.com/tsightler/ring-mqtt) - Ring-to-MQTT bridge
+- [Home Assistant](https://www.home-assistant.io/) [2024.11+](https://www.home-assistant.io/integrations/go2rtc/) – Top-Open-Source-Smart-Home-Projekt
+- [Frigate](https://frigate.video/) [0.12+](https://docs.frigate.video/guides/configuring_go2rtc/) – Open-Source-NVR mit Echtzeit-KI-Objekterkennung
+- [camera.ui](https://www.cameraui.com/) – die moderne, lokale Plattform für professionelle Videoüberwachung
+- [Advanced Camera Card](https://github.com/dermotduffy/advanced-camera-card) – Custom Card für Home Assistant
+- [OpenIPC](https://github.com/OpenIPC/firmware/tree/master/general/package/go2rtc) – alternative IP-Kamera-Firmware aus einer offenen Community
+- [wz_mini_hacks](https://github.com/gtxaspec/wz_mini_hacks) – Custom-Firmware für Wyze-Kameras
+- [EufyP2PStream](https://github.com/oischinger/eufyp2pstream) – kleines Projekt, das Audio-/Videostream von Eufy-Kameras ohne direktes RTSP liefert
+- [ioBroker.euSec](https://github.com/bropat/ioBroker.eusec) – [ioBroker](https://www.iobroker.net/)-Adapter zur Steuerung von Eufy-Sicherheitsgeräten
+- [MMM-go2rtc](https://github.com/Anonym-tsk/MMM-go2rtc) – MagicMirror²-Modul
+- [ring-mqtt](https://github.com/tsightler/ring-mqtt) – Ring-zu-MQTT-Brücke
 - [lightNVR](https://github.com/opensensor/lightNVR)
 
-**Distributions**
+**Distributionen**
 
 - [Alpine Linux](https://pkgs.alpinelinux.org/packages?name=go2rtc)
 - [Arch User Repository](https://linux-packages.com/aur/package/go2rtc)
@@ -517,23 +510,23 @@ PS. Additionally, WebRTC will try to use the 8555 UDP port to transmit encrypted
 - [Synology NAS](https://synocommunity.com/package/go2rtc)
 - [Unraid](https://unraid.net/community/apps?q=go2rtc)
 
-## Camera experience
+## Kamera-Erfahrungen
 
-- [Dahua](https://www.dahuasecurity.com/) - reference implementation streaming protocols, a lot of settings, high stream quality, multiple streaming clients
-- [EZVIZ](https://www.ezviz.com/) - awful RTSP protocol implementation, many bugs in SDP
-- [Hikvision](https://www.hikvision.com/) - a lot of proprietary streaming technologies
-- [Reolink](https://reolink.com/) - some models have an awful, unusable RTSP implementation and not the best RTMP alternative (I recommend that you contact Reolink support for new firmware), few settings
-- [Sonoff](https://sonoff.tech/) - very low stream quality, no settings, not the best protocol implementation
-- [TP-Link](https://www.tp-link.com/) - few streaming clients, packet loss?
-- Cheap noname cameras, Wyze Cams, Xiaomi cameras with hacks (usually have `/live/ch00_1` in RTSP URL) - awful but usable RTSP protocol implementation, low stream quality, few settings, packet loss?
+- [Dahua](https://www.dahuasecurity.com/) – Referenzimplementierung der Streaming-Protokolle, viele Einstellungen, hohe Stream-Qualität, mehrere Streaming-Clients
+- [EZVIZ](https://www.ezviz.com/) – schreckliche RTSP-Implementierung, viele Bugs im SDP
+- [Hikvision](https://www.hikvision.com/) – viele proprietäre Streaming-Technologien
+- [Reolink](https://reolink.com/) – manche Modelle haben eine schreckliche, unbrauchbare RTSP-Implementierung und keine bessere RTMP-Alternative (Kontakt mit Reolink-Support für neue Firmware empfohlen), wenige Einstellungen
+- [Sonoff](https://sonoff.tech/) – sehr niedrige Stream-Qualität, keine Einstellungen, nicht die beste Protokollimplementierung
+- [TP-Link](https://www.tp-link.com/) – wenige Streaming-Clients, Paketverlust?
+- Billige No-Name-Kameras, Wyze Cams, Xiaomi-Kameras mit Hacks (meist `/live/ch00_1` in der RTSP-URL) – schreckliche, aber nutzbare RTSP-Implementierung, niedrige Stream-Qualität, wenige Einstellungen, Paketverlust?
 
-## Tips
+## Tipps
 
-**Using apps for low RTSP delay**
+**Apps für geringe RTSP-Verzögerung**
 
 - `ffplay -fflags nobuffer -flags low_delay "rtsp://192.168.1.123:8554/camera1"`
 - VLC > Preferences > Input / Codecs > Default Caching Level: Lowest Latency
 
-**Snapshots to Telegram**
+**Schnappschüsse zu Telegram**
 
-[read more](https://github.com/AlexxIT/go2rtc/wiki/Snapshot-to-Telegram)
+[mehr dazu](https://github.com/AlexxIT/go2rtc/wiki/Snapshot-to-Telegram)

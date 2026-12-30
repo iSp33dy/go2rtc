@@ -1,71 +1,71 @@
-# Modules
+# Module
 
-go2rtc tries to name formats, protocols and codecs the same way they are named in FFmpeg.
-Some formats and protocols go2rtc supports exclusively. They have no equivalent in FFmpeg.
+go2rtc versucht, Formate, Protokolle und Codecs genauso zu benennen wie in FFmpeg.
+Einige Formate und Protokolle unterstützt go2rtc exklusiv. Sie haben kein Äquivalent in FFmpeg.
 
-- The [`echo`], [`expr`], [`hass`] and [`onvif`] modules receive a link to a stream. They don't know the protocol in advance.
-- The [`exec`] and [`ffmpeg`] modules support many formats. They are identical to the [`http`] module.
-- The [`api`], [`app`], [`debug`], [`ngrok`], [`pinggy`], [`srtp`], [`streams`] are supporting modules.
+- Die Module [`echo`], [`expr`], [`hass`] und [`onvif`] erhalten einen Link zu einem Stream. Sie kennen das Protokoll nicht im Voraus.
+- Die Module [`exec`] und [`ffmpeg`] unterstützen viele Formate. Sie sind identisch mit dem Modul [`http`].
+- Die Module [`api`], [`app`], [`debug`], [`ngrok`], [`pinggy`], [`srtp`], [`streams`] sind unterstützende Module.
 
-**Modules** implement communication APIs: authorization, encryption, command set, structure of media packets.
+**Module** implementieren Kommunikations-APIs: Autorisierung, Verschlüsselung, Befehlssatz, Struktur der Medienpakete.
 
-**Formats** describe the structure of the data being transmitted.
+**Formate** beschreiben die Struktur der übertragenen Daten.
 
-**Protocols** implement transport for data transmission.
+**Protokolle** implementieren den Transport für die Datenübertragung.
 
-| module         | formats         | protocols        | input | output | ingest | two-way |
-|----------------|-----------------|------------------|-------|--------|--------|---------|
-| [`alsa`]       | `pcm`           | `ioctl`          | yes   |        |        |         |
-| [`bubble`]     | -               | `http`           | yes   |        |        |         |
-| [`doorbird`]   | `mulaw`         | `http`           | yes   |        |        | yes     |
-| [`dvrip`]      | -               | `tcp`            | yes   |        |        | yes     |
-| [`echo`]       | *               | *                | yes   |        |        |         |
-| [`eseecloud`]  | `rtp`           | `http`           | yes   |        |        |         |
-| [`exec`]       | *               | `pipe`, `rtsp`   | yes   |        |        | yes     |
-| [`expr`]       | *               | *                | yes   |        |        |         |
-| [`ffmpeg`]     | *               | `pipe`, `rtsp`   | yes   |        |        |         |
-| [`flussonic`]  | `mp4`           | `ws`             | yes   |        |        |         |
-| [`gopro`]      | `mpegts`        | `udp`            | yes   |        |        |         |
-| [`hass`]       | *               | *                | yes   |        |        |         |
-| [`hls`]        | `mpegts`, `mp4` | `http`           |       | yes    |        |         |
-| [`homekit`]    | `srtp`          | `hap`            | yes   | yes    |        | no      |
-| [`http`]       | `adts`          | `http`, `tcp`    | yes   |        |        |         |
-| [`http`]       | `flv`           | `http`, `tcp`    | yes   |        |        |         |
-| [`http`]       | `h264`          | `http`, `tcp`    | yes   |        |        |         |
-| [`http`]       | `hevc`          | `http`, `tcp`    | yes   |        |        |         |
-| [`http`]       | `hls`           | `http`, `tcp`    | yes   |        |        |         |
-| [`http`]       | `mjpeg`         | `http`, `tcp`    | yes   |        |        |         |
-| [`http`]       | `mpjpeg`        | `http`           | yes   |        |        |         |
-| [`http`]       | `mpegts`        | `http`, `tcp`    | yes   |        |        |         |
-| [`http`]       | `wav`           | `http`, `tcp`    | yes   |        |        |         |
-| [`http`]       | `yuv4mpegpipe`  | `http`, `tcp`    | yes   |        |        |         |
-| [`isapi`]      | `alaw`, `mulaw` | `http`           |       |        |        | yes     |
-| [`ivideon`]    | `mp4`           | `ws`             | yes   |        |        |         |
-| [`kasa`]       | `h264`, `mulaw` | `http`           | yes   |        |        |         |
-| [`mjpeg`]      | `ascii`         | `http`           |       | yes    |        |         |
-| [`mjpeg`]      | `jpeg`          | `http`           |       | yes    |        |         |
-| [`mjpeg`]      | `mpjpeg`        | `http`           |       | yes    | yes    |         |
-| [`mjpeg`]      | `yuv4mpegpipe`  | `http`           |       | yes    |        |         |
-| [`mp4`]        | `mp4`           | `http`, `ws`     |       | yes    |        |         |
-| [`mpeg`]       | `adts`          | `http`           |       | yes    |        |         |
-| [`mpeg`]       | `mpegts`        | `http`           |       | yes    | yes    |         |
-| [`multitrans`] | `rtp`           | `tcp`            |       |        |        | yes     |
-| [`nest`]       | `srtp`          | `rtsp`, `webrtc` | yes   |        |        | no      |
-| [`onvif`]      | `rtp`           | *                | yes   | yes    |        |         |
-| [`ring`]       | `srtp`          | `webrtc`         | yes   |        |        | yes     |
-| [`roborock`]   | `srtp`          | `webrtc`         | yes   |        |        | yes     |
-| [`rtmp`]       | `flv`           | `rtmp`           | yes   | yes    | yes    |         |
-| [`rtmp`]       | `flv`           | `http`           |       | yes    | yes    |         |
-| [`rtsp`]       | `rtsp`          | `rtsp`           | yes   | yes    | yes    | yes     |
-| [`tapo`]       | `mpegts`        | `http`           | yes   |        |        | yes     |
-| [`tuya`]       | `srtp`          | `webrtc`         | yes   |        |        | yes     |
-| [`v4l2`]       | `rawvideo`      | `ioctl`          | yes   |        |        |         |
-| [`webrtc`]     | `srtp`          | `webrtc`         | yes   | yes    | yes    | yes     |
-| [`webtorrent`] | `srtp`          | `webrtc`         | yes   | yes    |        |         |
-| [`wyoming`]    | `pcm`           | `tcp`            |       | yes    |        |         |
-| [`wyze`]       | -               | `tutk`           | yes   |        |        | yes     |
-| [`xiaomi`]     | -               | `cs2`, `tutk`    | yes   |        |        | yes     |
-| [`yandex`]     | `srtp`          | `webrtc`         | yes   |        |        |         |
+| Modul          | Formate         | Protokolle       | Eingabe | Ausgabe | Ingest | Zweiwege |
+|----------------|-----------------|------------------|---------|---------|--------|----------|
+| [`alsa`]       | `pcm`           | `ioctl`          | ja      |         |        |          |
+| [`bubble`]     | -               | `http`           | ja      |         |        |          |
+| [`doorbird`]   | `mulaw`         | `http`           | ja      |         |        | ja       |
+| [`dvrip`]      | -               | `tcp`            | ja      |         |        | ja       |
+| [`echo`]       | *               | *                | ja      |         |        |          |
+| [`eseecloud`]  | `rtp`           | `http`           | ja      |         |        |          |
+| [`exec`]       | *               | `pipe`, `rtsp`   | ja      |         |        | ja       |
+| [`expr`]       | *               | *                | ja      |         |        |          |
+| [`ffmpeg`]     | *               | `pipe`, `rtsp`   | ja      |         |        |          |
+| [`flussonic`]  | `mp4`           | `ws`             | ja      |         |        |          |
+| [`gopro`]      | `mpegts`        | `udp`            | ja      |         |        |          |
+| [`hass`]       | *               | *                | ja      |         |        |          |
+| [`hls`]        | `mpegts`, `mp4` | `http`           |         | ja      |        |          |
+| [`homekit`]    | `srtp`          | `hap`            | ja      | ja      |        | nein     |
+| [`http`]       | `adts`          | `http`, `tcp`    | ja      |         |        |          |
+| [`http`]       | `flv`           | `http`, `tcp`    | ja      |         |        |          |
+| [`http`]       | `h264`          | `http`, `tcp`    | ja      |         |        |          |
+| [`http`]       | `hevc`          | `http`, `tcp`    | ja      |         |        |          |
+| [`http`]       | `hls`           | `http`, `tcp`    | ja      |         |        |          |
+| [`http`]       | `mjpeg`         | `http`, `tcp`    | ja      |         |        |          |
+| [`http`]       | `mpjpeg`        | `http`           | ja      |         |        |          |
+| [`http`]       | `mpegts`        | `http`, `tcp`    | ja      |         |        |          |
+| [`http`]       | `wav`           | `http`, `tcp`    | ja      |         |        |          |
+| [`http`]       | `yuv4mpegpipe`  | `http`, `tcp`    | ja      |         |        |          |
+| [`isapi`]      | `alaw`, `mulaw` | `http`           |         |         |        | ja       |
+| [`ivideon`]    | `mp4`           | `ws`             | ja      |         |        |          |
+| [`kasa`]       | `h264`, `mulaw` | `http`           | ja      |         |        |          |
+| [`mjpeg`]      | `ascii`         | `http`           |         | ja      |        |          |
+| [`mjpeg`]      | `jpeg`          | `http`           |         | ja      |        |          |
+| [`mjpeg`]      | `mpjpeg`        | `http`           |         | ja      | ja     |          |
+| [`mjpeg`]      | `yuv4mpegpipe`  | `http`           |         | ja      |        |          |
+| [`mp4`]        | `mp4`           | `http`, `ws`     |         | ja      |        |          |
+| [`mpeg`]       | `adts`          | `http`           |         | ja      |        |          |
+| [`mpeg`]       | `mpegts`        | `http`           |         | ja      | ja     |          |
+| [`multitrans`] | `rtp`           | `tcp`            |         |         |        | ja       |
+| [`nest`]       | `srtp`          | `rtsp`, `webrtc` | ja      |         |        | nein     |
+| [`onvif`]      | `rtp`           | *                | ja      | ja      |        |          |
+| [`ring`]       | `srtp`          | `webrtc`         | ja      |         |        | ja       |
+| [`roborock`]   | `srtp`          | `webrtc`         | ja      |         |        | ja       |
+| [`rtmp`]       | `flv`           | `rtmp`           | ja      | ja      | ja     |          |
+| [`rtmp`]       | `flv`           | `http`           |         | ja      | ja     |          |
+| [`rtsp`]       | `rtsp`          | `rtsp`           | ja      | ja      | ja     | ja       |
+| [`tapo`]       | `mpegts`        | `http`           | ja      |         |        | ja       |
+| [`tuya`]       | `srtp`          | `webrtc`         | ja      |         |        | ja       |
+| [`v4l2`]       | `rawvideo`      | `ioctl`          | ja      |         |        |          |
+| [`webrtc`]     | `srtp`          | `webrtc`         | ja      | ja      | ja     | ja       |
+| [`webtorrent`] | `srtp`          | `webrtc`         | ja      | ja      |        |          |
+| [`wyoming`]    | `pcm`           | `tcp`            |         | ja      |        |          |
+| [`wyze`]       | -               | `tutk`           | ja      |         |        | ja       |
+| [`xiaomi`]     | -               | `cs2`, `tutk`    | ja      |         |        | ja       |
+| [`yandex`]     | `srtp`          | `webrtc`         | ja      |         |        |          |
 
 [`alsa`]: alsa/README.md
 [`api`]: api/README.md

@@ -1,15 +1,15 @@
 # WebTorrent
 
 > [!NOTE]
-> This section needs some improvement.
+> Dieser Abschnitt muss noch verbessert werden.
 
-## WebTorrent Client
+## WebTorrent-Client
 
 [`new in v1.3.0`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.3.0)
 
-This source can get a stream from another go2rtc via [WebTorrent](https://en.wikipedia.org/wiki/WebTorrent) protocol.
+Diese Quelle kann einen Stream von einem anderen go2rtc über das [WebTorrent](https://en.wikipedia.org/wiki/WebTorrent)-Protokoll beziehen.
 
-### Client Configuration
+### Client-Konfiguration
 
 ```yaml
 streams:
@@ -20,19 +20,19 @@ streams:
 
 [`new in v1.3.0`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.3.0)
 
-This module supports:
+Dieses Modul unterstützt:
 
-- Share any local stream via [WebTorrent](https://webtorrent.io/) technology
-- Get any [incoming stream](../webrtc/README.md#ingest-browser) from PC or mobile via [WebTorrent](https://webtorrent.io/) technology
-- Get any remote go2rtc source via [WebTorrent](https://webtorrent.io/) technology
+- Beliebige lokale Streams über die [WebTorrent](https://webtorrent.io/)-Technologie teilen
+- Einen beliebigen [eingehenden Stream](../webrtc/README.md#ingest-browser) von PC oder Mobilgerät über die [WebTorrent](https://webtorrent.io/)-Technologie beziehen
+- Eine beliebige Remote-go2rtc-Quelle über die [WebTorrent](https://webtorrent.io/)-Technologie beziehen
 
-Securely and freely. You do not need to open a public access to the go2rtc server. But in some cases (Symmetric NAT), you may need to set up external access to [WebRTC module](../webrtc/README.md).
+Sicher und kostenlos. Sie müssen keinen öffentlichen Zugang zum go2rtc-Server öffnen. In einigen Fällen (symmetrisches NAT) müssen Sie jedoch möglicherweise externen Zugriff auf das [WebRTC-Modul](../webrtc/README.md) einrichten.
 
-To generate a sharing link or incoming link, go to the go2rtc WebUI (stream links page). This link is **temporary** and will stop working after go2rtc is restarted!
+Um einen Freigabe-Link oder einen eingehenden Link zu erzeugen, gehen Sie zur go2rtc-WebUI (Seite „Stream-Links“). Dieser Link ist **temporär** und funktioniert nach einem Neustart von go2rtc nicht mehr!
 
-### Server Configuration
+### Server-Konfiguration
 
-You can create permanent external links in the go2rtc config:
+Sie können dauerhafte externe Links in der go2rtc-Konfiguration erstellen:
 
 ```yaml
 webtorrent:
@@ -42,4 +42,4 @@ webtorrent:
       src: rtsp-dahua1   # stream name from streams section
 ```
 
-Link example: `https://go2rtc.org/webtorrent/#share=02SNtgjKXY&pwd=wznEQqznxW&media=video+audio`
+Beispiel-Link: `https://go2rtc.org/webtorrent/#share=02SNtgjKXY&pwd=wznEQqznxW&media=video+audio`

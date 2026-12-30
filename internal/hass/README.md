@@ -1,13 +1,13 @@
 # Hass
 
-Support import camera links from [Home Assistant](https://www.home-assistant.io/) config files:
+Unterstützt den Import von Kamera-Links aus [Home Assistant](https://www.home-assistant.io/)-Konfigurationsdateien:
 
-- [Generic Camera](https://www.home-assistant.io/integrations/generic/), setup via GUI
+- [Generic Camera](https://www.home-assistant.io/integrations/generic/), Einrichtung über die GUI
 - [HomeKit Camera](https://www.home-assistant.io/integrations/homekit_controller/)
 - [ONVIF](https://www.home-assistant.io/integrations/onvif/)
-- [Roborock](https://github.com/humbertogontijo/homeassistant-roborock) vacuums with camera
+- [Roborock](https://github.com/humbertogontijo/homeassistant-roborock)-Saugroboter mit Kamera
 
-## Configuration
+## Konfiguration
 
 ```yaml
 hass:
@@ -18,15 +18,15 @@ streams:
   aqara_g3: hass:Camera-Hub-G3-AB12
 ```
 
-### WebRTC Cameras
+### WebRTC-Kameras
 
 [`new in v1.6.0`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.6.0)
 
-Any cameras in WebRTC format are supported. But at the moment Home Assistant only supports some [Nest](https://www.home-assistant.io/integrations/nest/) cameras in this format.
+Alle Kameras im WebRTC-Format werden unterstützt. Derzeit unterstützt Home Assistant in diesem Format jedoch nur einige [Nest](https://www.home-assistant.io/integrations/nest/)-Kameras.
 
-**Important.** The Nest API only allows you to get a link to a stream for 5 minutes.
-Do not use this with Frigate! If the stream expires, Frigate will consume all available RAM on your machine within seconds.
-It's recommended to use [Nest source](../nest/README.md) - it supports extending the stream.
+**Wichtig.** Die Nest-API erlaubt es nur, einen Link zu einem Stream für 5 Minuten abzurufen.
+Verwende dies nicht mit Frigate! Wenn der Stream abläuft, verbraucht Frigate innerhalb von Sekunden den gesamten verfügbaren RAM auf deinem Rechner.
+Es wird empfohlen, die [Nest-Quelle](../nest/README.md) zu verwenden - sie unterstützt die Verlängerung des Streams.
 
 ```yaml
 streams:
@@ -36,6 +36,6 @@ streams:
   hass-webrtc2: hass://192.168.1.123:8123?entity_id=camera.nest_doorbell&token=eyXYZ...
 ```
 
-### RTSP Cameras
+### RTSP-Kameras
 
-By default, the Home Assistant API does not allow you to get a dynamic RTSP link to a camera stream. [This method](https://github.com/felipecrs/hass-expose-camera-stream-source#importing-cameras-from-home-assistant-to-go2rtc-or-frigate) can work around it.
+Standardmäßig erlaubt die Home Assistant API nicht, einen dynamischen RTSP-Link zu einem Kamera-Stream abzurufen. [Diese Methode](https://github.com/felipecrs/hass-expose-camera-stream-source#importing-cameras-from-home-assistant-to-go2rtc-or-frigate) kann dies umgehen.

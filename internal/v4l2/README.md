@@ -2,39 +2,39 @@
 
 [`new in v1.9.9`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.9.9)
 
-What you should to know about [V4L2](https://en.wikipedia.org/wiki/Video4Linux):
+Was du über [V4L2](https://en.wikipedia.org/wiki/Video4Linux) wissen solltest:
 
-- V4L2 (Video for Linux API version 2) works only in Linux
-- supports USB cameras and other similar devices
-- one device can only be connected to one software simultaneously
-- cameras support a fixed list of formats, resolutions and frame rates
-- basic cameras supports only RAW (non-compressed) pixel formats
-- regular cameras supports MJPEG format (series of JPEG frames)
-- advances cameras support H264 format (MSE/MP4, WebRTC compatible)
-- using MJPEG and H264 formats (if the camera supports them) won't cost you the CPU usage
-- transcoding RAW format to MJPEG or H264 - will cost you a significant CPU usage
-- H265 (HEVC) format is also supported (if the camera supports it)
+- V4L2 (Video for Linux API Version 2) funktioniert nur unter Linux
+- unterstützt USB-Kameras und andere ähnliche Geräte
+- Ein Gerät kann nur gleichzeitig mit einer Software verbunden werden
+- Kameras unterstützen eine feste Liste von Formaten, Auflösungen und Bildraten
+- Einfache Kameras unterstützen nur RAW-(unkomprimierte) Pixelformate
+- Reguläre Kameras unterstützen das MJPEG-Format (Reihe von JPEG-Frames)
+- Fortgeschrittene Kameras unterstützen das H264-Format (MSE/MP4, WebRTC-kompatibel)
+- Die Verwendung der Formate MJPEG und H264 (sofern die Kamera sie unterstützt) kostet dich keine CPU-Leistung
+- Das Transcodieren von RAW in MJPEG oder H264 kostet dich erhebliche CPU-Leistung
+- Das H265-(HEVC-)Format wird ebenfalls unterstützt (sofern die Kamera es unterstützt)
 
-Tests show that the basic Keenetic router with MIPS processor can broadcast three MJPEG cameras in the following resolutions: 1600х1200 + 640х480 + 640х480. The USB bus bandwidth is no more enough for larger resolutions. CPU consumption is no more than 5%.
+Tests zeigen, dass der einfache Keenetic-Router mit MIPS-Prozessor drei MJPEG-Kameras in den folgenden Auflösungen übertragen kann: 1600х1200 + 640х480 + 640х480. Die Bandbreite des USB-Busses reicht für größere Auflösungen nicht mehr aus. Die CPU-Auslastung beträgt nicht mehr als 5%.
 
-Supported formats for your camera can be found here: **Go2rtc > WebUI > Add > V4L2**.
+Die unterstützten Formate deiner Kamera findest du hier: **Go2rtc > WebUI > Add > V4L2**.
 
-## RAW format
+## RAW-Format
 
-Example:
+Beispiel:
 
 ```yaml
 streams:
   camera1: v4l2:device?video=/dev/video0&input_format=yuyv422&video_size=1280x720&framerate=10
 ```
 
-Go2rtc supports built-in transcoding of RAW to MJPEG format. This does not need to be additionally configured.
+Go2rtc unterstützt das integrierte Transcodieren von RAW in das MJPEG-Format. Dies muss nicht zusätzlich konfiguriert werden.
 
 ```
 ffplay http://localhost:1984/api/stream.mjpeg?src=camera1
 ```
 
-**Important.** You don't have to transcode the RAW format to transmit it over the network. You can stream it in `y4m` format, which is perfectly supported by ffmpeg. It won't cost you a CPU usage. But will require high network bandwidth.
+**Wichtig.** Du musst das RAW-Format nicht transcodieren, um es über das Netzwerk zu übertragen. Du kannst es im Format `y4m` streamen, das von ffmpeg hervorragend unterstützt wird. Es kostet dich keine CPU-Leistung. Es erfordert jedoch eine hohe Netzwerkbandbreite.
 
 ```
 ffplay http://localhost:1984/api/stream.y4m?src=camera1

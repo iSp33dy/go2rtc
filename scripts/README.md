@@ -1,14 +1,14 @@
-# Scripts
+# Skripte
 
-This folder contains a script for building binaries for all platforms.
+Dieser Ordner enthält ein Skript zum Erstellen von Binaries für alle Plattformen.
 
-The project has no `CGO` dependencies, so building is as simple as possible using the `go build` command.
+Das Projekt hat keine `CGO`-Abhängigkeiten, daher ist das Builden mit dem Befehl `go build` so einfach wie möglich.
 
-The project has to use the latest versions of go due to dependencies on third-party go libraries. Such as `pion/webrtc` or `golang.org/x`. Unfortunately, this breaks compatibility with older versions of operating systems.
+Das Projekt muss die neuesten Go-Versionen verwenden, da es von Go-Bibliotheken Dritter abhängt, wie z. B. `pion/webrtc` oder `golang.org/x`. Leider bricht dies die Kompatibilität mit älteren Versionen von Betriebssystemen.
 
-The project uses [UPX](https://github.com/upx/upx) to compress binaries for Linux. The project does not use compression for Windows due to false antivirus alarms. The project does not use compression for macOS due to broken result.
+Das Projekt verwendet [UPX](https://github.com/upx/upx), um Binaries für Linux zu komprimieren. Unter Windows wird keine Komprimierung verwendet, da es zu Fehlalarmen von Antivirenprogrammen kommt. Für macOS wird keine Komprimierung verwendet, da das Ergebnis defekt ist.
 
-## Useful commands
+## Nützliche Befehle
 
 ```
 go get -u
@@ -18,7 +18,7 @@ go list -deps .\cmd\go2rtc_rtsp\
 ./goweight
 ```
 
-## Dependencies
+## Abhängigkeiten
 
 ```
 - gopkg.in/yaml.v3
@@ -45,7 +45,7 @@ go list -deps .\cmd\go2rtc_rtsp\
   - golang.org/x/tools
 ```
 
-## Licenses
+## Lizenzen
 
 - github.com/asticode/go-astits - MIT
 - github.com/eclipse/paho.mqtt.golang - EPL-2.0
@@ -68,9 +68,9 @@ go list -deps .\cmd\go2rtc_rtsp\
 - github.com/stretchr/testify - MIT
 - github.com/tadglines/go-pkgs - Apache
 - golang.org/x/crypto - BSD-3
-- gopkg.in/yaml.v3 - MIT and Apache
+- gopkg.in/yaml.v3 - MIT und Apache
 - github.com/asticode/go-astikit - MIT
-- github.com/davecgh/go-spew - ISC (BSD/MIT like)
+- github.com/davecgh/go-spew - ISC (ähnlich BSD/MIT)
 - github.com/google/uuid - BSD-3
 - github.com/kr/pretty - MIT
 - github.com/mattn/go-colorable - MIT
@@ -87,12 +87,12 @@ go list -deps .\cmd\go2rtc_rtsp\
 - golang.org/x/sys - BSD-3
 - golang.org/x/tools - BSD-3
 
-## Virus
+## Viren
 
 - https://go.dev/doc/faq#virus
 - https://groups.google.com/g/golang-nuts/c/lPwiWYaApSU
 
-## Useful links
+## Nützliche Links
 
 - https://github.com/golang-standards/project-layout
 - https://github.com/micro/micro

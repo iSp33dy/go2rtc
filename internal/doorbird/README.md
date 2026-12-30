@@ -2,14 +2,14 @@
 
 [`new in v1.9.8`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.9.8)
 
-This source type supports [Doorbird](https://www.doorbird.com/) devices including MJPEG stream, audio stream as well as two-way audio.
+Dieser Quelltyp unterstützt [Doorbird](https://www.doorbird.com/)-Geräte einschließlich MJPEG-Stream, Audiostream sowie Zwei-Wege-Audio.
 
-It is recommended to create a separate user within your doorbird setup for go2rtc. Minimum permissions for the user are:
+Es wird empfohlen, in Ihrer Doorbird-Einrichtung einen separaten Benutzer für go2rtc anzulegen. Die Mindestberechtigungen für den Benutzer sind:
 
-- Watch always
-- API operator
+- Immer beobachten
+- API-Betreiber
 
-## Configuration
+## Konfiguration
 
 ```yaml
 streams:

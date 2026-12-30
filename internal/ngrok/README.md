@@ -1,41 +1,41 @@
 # ngrok
 
-With the ngrok integration, you can get external access to your streams when your Internet connection is behind a private IP address.
+Mit der ngrok-Integration erhalten Sie externen Zugriff auf Ihre Streams, wenn Ihre Internetverbindung hinter einer privaten IP-Adresse liegt.
 
-- you may need external access for two different things:
-    - WebRTC streams (tunnel the WebRTC TCP port, e.g. 8555)
-    - go2rtc web interface (tunnel the API HTTP port, e.g. 1984)
-- ngrok supports authorization for your web interface
-- ngrok automatically adds HTTPS to your web interface
+- Für zwei verschiedene Dinge benötigen Sie möglicherweise externen Zugriff:
+    - WebRTC-Streams (tunneln Sie den WebRTC-TCP-Port, z. B. 8555)
+    - go2rtc-Weboberfläche (tunneln Sie den API-HTTP-Port, z. B. 1984)
+- ngrok unterstützt die Autorisierung für Ihre Weboberfläche
+- ngrok fügt Ihrer Weboberfläche automatisch HTTPS hinzu
 
-The ngrok free subscription has the following limitations:
+Der kostenlose ngrok-Tarif hat folgende Einschränkungen:
 
-- You can reserve a free domain for serving the web interface, but the TCP address you get will always be random and will change with each restart of the ngrok agent (not a problem for WebRTC streams)
-- You can forward multiple ports from a single agent, but you can only run one ngrok agent on the free plan
+- Sie können eine kostenlose Domain für die Bereitstellung der Weboberfläche reservieren, aber die erhaltene TCP-Adresse ist immer zufällig und ändert sich bei jedem Neustart des ngrok-Agenten (kein Problem für WebRTC-Streams)
+- Sie können mehrere Ports von einem einzigen Agenten weiterleiten, aber im kostenlosen Tarif können Sie nur einen ngrok-Agenten ausführen
 
-go2rtc will automatically get your external TCP address (if you enable it in the ngrok config) and use it for WebRTC connections (if you enable it in the WebRTC config).
+go2rtc ermittelt automatisch Ihre externe TCP-Adresse (wenn Sie sie in der ngrok-Konfiguration aktivieren) und verwendet sie für WebRTC-Verbindungen (wenn Sie sie in der WebRTC-Konfiguration aktivieren).
 
-You need to manually download the [ngrok agent](https://ngrok.com/download) for your OS and register with the [ngrok service](https://ngrok.com/signup).
+Sie müssen den [ngrok-Agenten](https://ngrok.com/download) für Ihr Betriebssystem manuell herunterladen und sich beim [ngrok-Dienst](https://ngrok.com/signup) registrieren.
 
-**Tunnel for only WebRTC Stream**
+**Tunnel nur für WebRTC-Streams**
 
-You need to add your [ngrok authtoken](https://dashboard.ngrok.com/get-started/your-authtoken) and WebRTC TCP port to YAML:
+Sie müssen Ihren [ngrok-Authtoken](https://dashboard.ngrok.com/get-started/your-authtoken) und den WebRTC-TCP-Port zu YAML hinzufügen:
 
 ```yaml
 ngrok:
   command: ngrok tcp 8555 --authtoken eW91IHNoYWxsIG5vdCBwYXNzCnlvdSBzaGFsbCBub3QgcGFzcw
 ```
 
-**Tunnel for WebRTC and Web interface**
+**Tunnel für WebRTC und Weboberfläche**
 
-You need to create `ngrok.yaml` config file and add it to the go2rtc config:
+Sie müssen eine Konfigurationsdatei `ngrok.yaml` erstellen und sie zur go2rtc-Konfiguration hinzufügen:
 
 ```yaml
 ngrok:
   command: ngrok start --all --config ngrok.yaml
 ```
 
-ngrok config example:
+Beispiel für die ngrok-Konfiguration:
 
 ```yaml
 version: "2"
@@ -51,4 +51,4 @@ tunnels:
     proto: tcp
 ```
 
-See the [ngrok agent documentation](https://ngrok.com/docs/agent/config/) for more details on the ngrok configuration file.
+Weitere Details zur ngrok-Konfigurationsdatei finden Sie in der [ngrok-Agent-Dokumentation](https://ngrok.com/docs/agent/config/).

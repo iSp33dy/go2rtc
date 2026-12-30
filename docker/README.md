@@ -1,17 +1,17 @@
 # Docker
 
-Images are built automatically via [GitHub actions](https://github.com/AlexxIT/go2rtc/actions) and published on [Docker Hub](https://hub.docker.com/r/alexxit/go2rtc) and [GitHub](https://github.com/AlexxIT/go2rtc/pkgs/container/go2rtc).
+Images werden automatisch über [GitHub Actions](https://github.com/AlexxIT/go2rtc/actions) erstellt und auf [Docker Hub](https://hub.docker.com/r/alexxit/go2rtc) und [GitHub](https://github.com/AlexxIT/go2rtc/pkgs/container/go2rtc) veröffentlicht.
 
-## Versions
+## Versionen
 
-- `alexxit/go2rtc:latest` - latest release based on `alpine` (`amd64`, `386`, `arm/v6`, `arm/v7`, `arm64`) with support for hardware transcoding for Intel iGPU and Raspberry
-- `alexxit/go2rtc:latest-hardware` - latest release based on `debian 13` (`amd64`) with support for hardware transcoding for Intel iGPU, AMD GPU and NVidia GPU
-- `alexxit/go2rtc:latest-rockchip` - latest release based on `debian 12` (`arm64`) with support for hardware transcoding for Rockchip RK35xx
-- `alexxit/go2rtc:master` - latest unstable version based on `alpine`
-- `alexxit/go2rtc:master-hardware` - latest unstable version based on `debian 13` (`amd64`)
-- `alexxit/go2rtc:master-rockchip` - latest unstable version based on `debian 12` (`arm64`)
+- `alexxit/go2rtc:latest` - neueste Version auf Basis von `alpine` (`amd64`, `386`, `arm/v6`, `arm/v7`, `arm64`) mit Unterstützung für Hardware-Transkodierung für Intel iGPU und Raspberry
+- `alexxit/go2rtc:latest-hardware` - neueste Version auf Basis von `debian 13` (`amd64`) mit Unterstützung für Hardware-Transkodierung für Intel iGPU, AMD GPU und NVidia GPU
+- `alexxit/go2rtc:latest-rockchip` - neueste Version auf Basis von `debian 12` (`arm64`) mit Unterstützung für Hardware-Transkodierung für Rockchip RK35xx
+- `alexxit/go2rtc:master` - neueste instabile Version auf Basis von `alpine`
+- `alexxit/go2rtc:master-hardware` - neueste instabile Version auf Basis von `debian 13` (`amd64`)
+- `alexxit/go2rtc:master-rockchip` - neueste instabile Version auf Basis von `debian 12` (`arm64`)
 
-## Docker compose
+## Docker Compose
 
 ```yaml
 services:
@@ -26,7 +26,7 @@ services:
       - "~/go2rtc:/config"   # folder for go2rtc.yaml file (edit from WebUI)
 ```
 
-## Basic Deployment
+## Grundlegendes Deployment
 
 ```bash
 docker run -d \
@@ -39,7 +39,7 @@ docker run -d \
   alexxit/go2rtc
 ```
 
-## Deployment with GPU Acceleration
+## Deployment mit GPU-Beschleunigung
 
 ```bash
 docker run -d \

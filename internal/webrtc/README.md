@@ -1,16 +1,16 @@
 # WebRTC
 
-## WebRTC Client
+## WebRTC-Client
 
-[`new in v1.3.0`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.3.0)
+[`neu in v1.3.0`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.3.0)
 
-This source type supports four connection formats.
+Dieser Quelltyp unterstützt vier Verbindungsformate.
 
 ### Creality
 
-[`new in v1.9.10`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.9.10)
+[`neu in v1.9.10`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.9.10)
 
-[Creality](https://www.creality.com/) 3D printer camera. Read more [here](https://github.com/AlexxIT/go2rtc/issues/1600).
+[Creality](https://www.creality.com/)-3D-Drucker-Kamera. Mehr dazu [hier](https://github.com/AlexxIT/go2rtc/issues/1600).
 
 ```yaml
 streams:
@@ -19,7 +19,7 @@ streams:
 
 ### go2rtc
 
-This format is only supported in go2rtc. Unlike WHEP, it supports asynchronous WebRTC connections and two-way audio.
+Dieses Format wird nur von go2rtc unterstützt. Im Gegensatz zu WHEP unterstützt es asynchrone WebRTC-Verbindungen und Zweiwege-Audio.
 
 ```yaml
 streams:
@@ -28,22 +28,22 @@ streams:
 
 ### Kinesis
 
-[`new in v1.6.1`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.6.1)
+[`neu in v1.6.1`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.6.1)
 
-Supports [Amazon Kinesis Video Streams](https://aws.amazon.com/kinesis/video-streams/), using WebRTC protocol. You need to specify the signaling WebSocket URL with all credentials in query params, `client_id` and `ice_servers` list in [JSON format](https://developer.mozilla.org/en-US/docs/Web/API/RTCIceServer).
+Unterstützt [Amazon Kinesis Video Streams](https://aws.amazon.com/kinesis/video-streams/) über das WebRTC-Protokoll. Sie müssen die Signalisierungs-WebSocket-URL mit allen Zugangsdaten in den Abfrageparametern, `client_id` und die `ice_servers`-Liste im [JSON-Format](https://developer.mozilla.org/en-US/docs/Web/API/RTCIceServer) angeben.
 
 ```yaml
 streams:
   webrtc-kinesis:   webrtc:wss://...amazonaws.com/?...#format=kinesis#client_id=...#ice_servers=[{...},{...}]
 ```
 
-**PS.** For `kinesis` sources, you can use [echo](../echo/README.md) to get connection params using `bash`, `python` or any other script language.
+**PS.** Für `kinesis`-Quellen können Sie [echo](../echo/README.md) verwenden, um Verbindungsparameter über `bash`, `python` oder jede andere Skriptsprache zu ermitteln.
 
 ### OpenIPC
 
-[`new in v1.7.0`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.7.0)
+[`neu in v1.7.0`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.7.0)
 
-Cameras on open-source [OpenIPC](https://openipc.org/) firmware.
+Kameras mit der Open-Source-Firmware [OpenIPC](https://openipc.org/).
 
 ```yaml
 streams:
@@ -52,7 +52,7 @@ streams:
 
 ### SwitchBot
 
-Support connection to [SwitchBot](https://us.switch-bot.com/) cameras that are based on Kinesis Video Streams. Specifically, this includes [Pan/Tilt Cam Plus 2K](https://us.switch-bot.com/pages/switchbot-pan-tilt-cam-plus-2k) and [Pan/Tilt Cam Plus 3K](https://us.switch-bot.com/pages/switchbot-pan-tilt-cam-plus-3k) and [Smart Video Doorbell](https://www.switchbot.jp/products/switchbot-smart-video-doorbell). `Outdoor Spotlight Cam 1080P`, `Outdoor Spotlight Cam 2K`, `Pan/Tilt Cam`, `Pan/Tilt Cam 2K`, `Indoor Cam` are based on Tuya, so this feature is not available.
+Unterstützt die Verbindung zu [SwitchBot](https://us.switch-bot.com/)-Kameras, die auf Kinesis Video Streams basieren. Konkret umfasst dies [Pan/Tilt Cam Plus 2K](https://us.switch-bot.com/pages/switchbot-pan-tilt-cam-plus-2k) und [Pan/Tilt Cam Plus 3K](https://us.switch-bot.com/pages/switchbot-pan-tilt-cam-plus-3k) sowie [Smart Video Doorbell](https://www.switchbot.jp/products/switchbot-smart-video-doorbell). `Outdoor Spotlight Cam 1080P`, `Outdoor Spotlight Cam 2K`, `Pan/Tilt Cam`, `Pan/Tilt Cam 2K`, `Indoor Cam` basieren auf Tuya, daher ist diese Funktion nicht verfügbar.
 
 ```yaml
 streams:
@@ -61,7 +61,7 @@ streams:
 
 ### WHEP
 
-[WebRTC/WHEP](https://datatracker.ietf.org/doc/draft-murillo-whep/) is replaced by [WebRTC/WISH](https://datatracker.ietf.org/doc/charter-ietf-wish/02/) standard for WebRTC video/audio viewers. But it may already be supported in some third-party software. It is supported in go2rtc.
+[WebRTC/WHEP](https://datatracker.ietf.org/doc/draft-murillo-whep/) wird durch den Standard [WebRTC/WISH](https://datatracker.ietf.org/doc/charter-ietf-wish/02/) für WebRTC-Video-/Audio-Viewer ersetzt. Er wird jedoch möglicherweise bereits von einiger Drittanbieter-Software unterstützt. In go2rtc wird er unterstützt.
 
 ```yaml
 streams:
@@ -70,49 +70,49 @@ streams:
 
 ### Wyze
 
-[`new in v1.6.1`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.6.1)
+[`neu in v1.6.1`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.6.1)
 
-Legacy method to connect to [Wyze](https://www.wyze.com/) cameras using WebRTC protocol via [docker-wyze-bridge](https://github.com/mrlt8/docker-wyze-bridge). For native P2P support without docker-wyze-bridge, see [Source: Wyze](../wyze/README.md).
+Legacy-Methode zum Verbinden mit [Wyze](https://www.wyze.com/)-Kameras über das WebRTC-Protokoll mittels [docker-wyze-bridge](https://github.com/mrlt8/docker-wyze-bridge). Für native P2P-Unterstützung ohne docker-wyze-bridge siehe [Quelle: Wyze](../wyze/README.md).
 
 ```yaml
 streams:
   webrtc-wyze:      webrtc:http://192.168.1.123:5000/signaling/camera1?kvs#format=wyze
 ```
 
-## WebRTC Server
+## WebRTC-Server
 
-What you should know about WebRTC:
+Was Sie über WebRTC wissen sollten:
 
-- It's almost always a **direct [peer-to-peer](https://en.wikipedia.org/wiki/Peer-to-peer) connection** from your browser to the go2rtc app
-- When you use Home Assistant, Frigate, Nginx, Nabu Casa, Cloudflare, and other software, they are only **involved in establishing** the connection; they are **not involved in transferring** media data
-- WebRTC media cannot be transferred inside an HTTP connection
-- Usually, WebRTC uses random UDP ports on the client and server to establish a connection
-- Usually, WebRTC uses public [STUN](https://en.wikipedia.org/wiki/STUN) servers to establish a connection outside the LAN; these servers are only needed to establish a connection and are not involved in data transfer
-- Usually, WebRTC will automatically discover all of your local and public addresses and try to establish a connection
+- Es ist fast immer eine **direkte [Peer-to-Peer](https://en.wikipedia.org/wiki/Peer-to-peer)-Verbindung** von Ihrem Browser zur go2rtc-App
+- Wenn Sie Home Assistant, Frigate, Nginx, Nabu Casa, Cloudflare und andere Software verwenden, sind diese nur **am Aufbau** der Verbindung beteiligt; sie sind **nicht am Übertragen** der Mediendaten beteiligt
+- WebRTC-Medien können nicht innerhalb einer HTTP-Verbindung übertragen werden
+- Üblicherweise verwendet WebRTC zufällige UDP-Ports auf Client und Server, um eine Verbindung herzustellen
+- Üblicherweise verwendet WebRTC öffentliche [STUN](https://en.wikipedia.org/wiki/STUN)-Server, um eine Verbindung außerhalb des LAN herzustellen; diese Server werden nur zum Aufbau einer Verbindung benötigt und sind nicht am Datentransfer beteiligt
+- Üblicherweise ermittelt WebRTC automatisch alle Ihre lokalen und öffentlichen Adressen und versucht, eine Verbindung herzustellen
 
-If an external connection via STUN is used:
+Wenn eine externe Verbindung über STUN verwendet wird:
 
-- Uses [UDP hole punching](https://en.wikipedia.org/wiki/UDP_hole_punching) technology to bypass NAT even if you haven't opened your server to the world
-- For about 20% of users, the technology will not work because of the [Symmetric NAT](https://tomchen.github.io/symmetric-nat-test/)
-- UDP is not suitable for transmitting 2K and 4K high bit rate video over open networks because of the high loss rate:
+- Es nutzt die Technologie [UDP hole punching](https://en.wikipedia.org/wiki/UDP_hole_punching), um NAT zu umgehen, selbst wenn Sie Ihren Server nicht für die Welt geöffnet haben
+- Für etwa 20 % der Nutzer funktioniert die Technologie wegen [Symmetric NAT](https://tomchen.github.io/symmetric-nat-test/) nicht
+- UDP ist nicht geeignet, um 2K- und 4K-Video mit hoher Bitrate über offene Netze zu übertragen, wegen der hohen Verlustrate:
   - https://habr.com/ru/companies/flashphoner/articles/480006/
   - https://www.youtube.com/watch?v=FXVg2ckuKfs
 
-### Configuration suggestions
+### Konfigurationsempfehlungen
 
-- by default, WebRTC uses both TCP and UDP on port 8555 for connections
-- you can use this port for external access
-- you can change the port in YAML config:
+- Standardmäßig verwendet WebRTC sowohl TCP als auch UDP auf Port 8555 für Verbindungen
+- Sie können diesen Port für den externen Zugriff verwenden
+- Sie können den Port in der YAML-Konfiguration ändern:
 
 ```yaml
 webrtc:
   listen: ":8555"  # address of your local server and port (TCP/UDP)
 ```
 
-#### Static public IP
+#### Statische öffentliche IP
 
-- forward the port 8555 on your router (you can use the same 8555 port or any other as external port)
-- add your external IP address and external port to the YAML config
+- Leiten Sie den Port 8555 auf Ihrem Router weiter (Sie können denselben Port 8555 oder jeden anderen als externen Port verwenden)
+- Fügen Sie Ihre externe IP-Adresse und Ihren externen Port zur YAML-Konfiguration hinzu
 
 ```yaml
 webrtc:
@@ -120,11 +120,11 @@ webrtc:
     - 216.58.210.174:8555  # if you have a static public IP address
 ```
 
-#### Dynamic public IP
+#### Dynamische öffentliche IP
 
-- forward the port 8555 on your router (you can use the same 8555 port or any other as the external port)
-- add `stun` word and external port to YAML config
-    - go2rtc automatically detects your external address with STUN server
+- Leiten Sie den Port 8555 auf Ihrem Router weiter (Sie können denselben Port 8555 oder jeden anderen als externen Port verwenden)
+- Fügen Sie das Wort `stun` und den externen Port zur YAML-Konfiguration hinzu
+    - go2rtc ermittelt Ihre externe Adresse automatisch über einen STUN-Server
 
 ```yaml
 webrtc:
@@ -132,13 +132,13 @@ webrtc:
     - stun:8555  # if you have a dynamic public IP address
 ```
 
-#### Hard tech way 1. Own TCP-tunnel
+#### Schwieriger Weg 1: Eigener TCP-Tunnel
 
-If you have a personal [VPS](https://en.wikipedia.org/wiki/Virtual_private_server), you can create a TCP tunnel and setup in the same way as "Static public IP". But use your VPS IP address in the YAML config.
+Wenn Sie einen persönlichen [VPS](https://en.wikipedia.org/wiki/Virtual_private_server) haben, können Sie einen TCP-Tunnel erstellen und ihn genauso einrichten wie unter „Statische öffentliche IP“. Verwenden Sie jedoch die IP-Adresse Ihres VPS in der YAML-Konfiguration.
 
-#### Hard tech way 2. Using TURN-server
+#### Schwieriger Weg 2: TURN-Server verwenden
 
-If you have personal [VPS](https://en.wikipedia.org/wiki/Virtual_private_server), you can install TURN server (e.g. [coturn](https://github.com/coturn/coturn), config [example](https://github.com/AlexxIT/WebRTC/wiki/Coturn-Example)).
+Wenn Sie einen persönlichen [VPS](https://en.wikipedia.org/wiki/Virtual_private_server) haben, können Sie einen TURN-Server installieren (z. B. [coturn](https://github.com/coturn/coturn), Konfigurations-[Beispiel](https://github.com/AlexxIT/WebRTC/wiki/Coturn-Example)).
 
 ```yaml
 webrtc:
@@ -149,9 +149,9 @@ webrtc:
       credential: your_pass
 ```
 
-### Full configuration
+### Vollständige Konfiguration
 
-**Important!** This example is not for copy/pasting!
+**Wichtig!** Dieses Beispiel ist nicht zum Kopieren/Einfügen gedacht!
 
 ```yaml
 webrtc:
@@ -201,19 +201,19 @@ webrtc:
     udp_ports: [ 50000, 50100 ]
 ```
 
-By default, go2rtc uses a **fixed TCP** port and **fixed UDP** ports for each **direct** WebRTC connection: `listen: ":8555"`.
+Standardmäßig verwendet go2rtc für jede **direkte** WebRTC-Verbindung einen **festen TCP**-Port und **feste UDP**-Ports: `listen: ":8555"`.
 
-You can set a **fixed TCP** port and a **random UDP** port for all connections: `listen: ":8555/tcp"`.
+Sie können einen **festen TCP**-Port und einen **zufälligen UDP**-Port für alle Verbindungen festlegen: `listen: ":8555/tcp"`.
 
-You can also disable the TCP port and leave only random UDP ports: `listen: ""`.
+Sie können den TCP-Port auch deaktivieren und nur zufällige UDP-Ports übrig lassen: `listen: ""`.
 
-### Configuration filters
+### Konfigurationsfilter
 
-**Important!** By default, go2rtc excludes all Docker-like candidates (`172.16.0.0/12`). This cannot be disabled.
+**Wichtig!** Standardmäßig schließt go2rtc alle Docker-ähnlichen Kandidaten (`172.16.0.0/12`) aus. Dies kann nicht deaktiviert werden.
 
-Filters allow you to exclude unnecessary candidates. Extra candidates don't make your connection worse or better. But the wrong filter settings can break everything. Skip this setting if you don't understand it.
+Filter ermöglichen es Ihnen, unnötige Kandidaten auszuschließen. Zusätzliche Kandidaten machen Ihre Verbindung weder schlechter noch besser. Falsche Filtereinstellungen können jedoch alles zum Scheitern bringen. Lassen Sie diese Einstellung weg, wenn Sie sie nicht verstehen.
 
-For example, go2rtc is installed on the host system. And there are unnecessary interfaces. You can keep only the relevant via `interfaces` or `ips` options. You can also exclude IPv6 candidates if your server supports them but your home network does not.
+Beispielsweise ist go2rtc auf dem Hostsystem installiert. Und es gibt unnötige Schnittstellen. Sie können über die Optionen `interfaces` oder `ips` nur die relevanten behalten. Sie können auch IPv6-Kandidaten ausschließen, wenn Ihr Server sie unterstützt, Ihr Heimnetzwerk jedoch nicht.
 
 ```yaml
 webrtc:
@@ -223,7 +223,7 @@ webrtc:
     networks: [ udp4, tcp4 ]  # skip IPv6, if it's not supported for you
 ```
 
-For example, go2rtc is inside a closed Docker container (e.g. [Frigate](https://frigate.video/)). You shouldn't filter Docker interfaces; otherwise, go2rtc won't be able to connect anywhere. But you can filter the Docker candidates because no one can connect to them.
+Beispielsweise befindet sich go2rtc in einem geschlossenen Docker-Container (z. B. [Frigate](https://frigate.video/)). Sie sollten Docker-Schnittstellen nicht filtern; andernfalls kann go2rtc keinerlei Verbindungen aufbauen. Sie können jedoch die Docker-Kandidaten filtern, da sich niemand mit ihnen verbinden kann.
 
 ```yaml
 webrtc:
@@ -231,29 +231,29 @@ webrtc:
   candidates: [ 192.168.1.2:8555 ]  # add manual host candidate (use docker port forwarding)
 ```
 
-## Streaming ingest
+## Streaming-Ingest
 
 ### Ingest: Browser
 
-[`new in v1.3.0`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.3.0)
+[`neu in v1.3.0`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.3.0)
 
-You can turn the browser of any PC or mobile into an IP camera with support for video and two-way audio. Or even broadcast your PC screen:
+Sie können den Browser eines beliebigen PCs oder Mobilgeräts in eine IP-Kamera mit Unterstützung für Video und Zweiwege-Audio verwandeln. Oder sogar Ihren PC-Bildschirm übertragen:
 
-1. Create empty stream in the `go2rtc.yaml`
-2. Go to go2rtc WebUI
-3. Open `links` page for your stream
-4. Select `camera+microphone` or `display+speaker` option
-5. Open `webrtc` local page (your go2rtc **should work over HTTPS!**) or `share link` via [WebTorrent](../webtorrent/README.md) technology (work over HTTPS by default)
+1. Erstellen Sie in der `go2rtc.yaml` einen leeren Stream
+2. Gehen Sie zur go2rtc-WebUI
+3. Öffnen Sie die Seite `links` für Ihren Stream
+4. Wählen Sie die Option `camera+microphone` oder `display+speaker`
+5. Öffnen Sie die lokale Seite `webrtc` (Ihr go2rtc **sollte über HTTPS laufen!**) oder den `share link` über die [WebTorrent](../webtorrent/README.md)-Technologie (funktioniert standardmäßig über HTTPS)
 
 ### Ingest: WHIP
 
-[`new in v1.3.0`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.3.0)
+[`neu in v1.3.0`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.3.0)
 
-You can use **OBS Studio** or any other broadcast software with [WHIP](https://www.ietf.org/archive/id/draft-ietf-wish-whip-01.html) protocol support. This standard has not yet been approved. But you can download OBS Studio [dev version](https://github.com/obsproject/obs-studio/actions/runs/3969201209):
+Sie können **OBS Studio** oder eine andere Broadcast-Software mit Unterstützung für das [WHIP](https://www.ietf.org/archive/id/draft-ietf-wish-whip-01.html)-Protokoll verwenden. Dieser Standard ist noch nicht verabschiedet. Sie können jedoch die OBS-Studio-[Dev-Version](https://github.com/obsproject/obs-studio/actions/runs/3969201209) herunterladen:
 
-- Settings > Stream > Service: WHIP > `http://192.168.1.123:1984/api/webrtc?dst=camera1`
+- Einstellungen > Stream > Dienst: WHIP > `http://192.168.1.123:1984/api/webrtc?dst=camera1`
 
-## Useful links
+## Nützliche Links
 
 - https://www.ietf.org/archive/id/draft-ietf-wish-whip-01.html
 - https://www.ietf.org/id/draft-murillo-whep-01.html

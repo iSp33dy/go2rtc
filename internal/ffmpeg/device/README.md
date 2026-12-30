@@ -1,14 +1,14 @@
-# FFmpeg Device
+# FFmpeg-Gerät
 
-You can get video from any USB camera or Webcam as RTSP or WebRTC stream. This is part of FFmpeg integration.
+Du kannst Video von jeder USB-Kamera oder Webcam als RTSP- oder WebRTC-Stream abrufen. Dies ist Teil der FFmpeg-Integration.
 
-- check available devices in web interface
-- `video_size` and `framerate` must be supported by your camera!
-- for Linux supported only video for now
-- for macOS you can stream FaceTime camera or whole desktop!
-- for macOS important to set right framerate
+- Verfügbare Geräte in der Weboberfläche prüfen
+- `video_size` und `framerate` müssen von deiner Kamera unterstützt werden!
+- Unter Linux wird vorerst nur Video unterstützt
+- Unter macOS kannst du die FaceTime-Kamera oder den gesamten Desktop streamen!
+- Unter macOS ist es wichtig, die richtige Bildrate einzustellen
 
-## Configuration
+## Konfiguration
 
 Format: `ffmpeg:device?{input-params}#{param1}#{param2}#{param3}`
 
@@ -19,4 +19,4 @@ streams:
   macos_facetime: ffmpeg:device?video=0&audio=1&video_size=1280x720&framerate=30#video=h264#audio=pcma
 ```
 
-**PS.** It is recommended to check the available devices in the WebUI add page.
+**PS.** Es wird empfohlen, die verfügbaren Geräte auf der WebUI-Seite „Add“ zu prüfen.
