@@ -44,6 +44,12 @@ curl -fsSL https://github.com/iSp33dy/go2rtc/releases/latest/download/go2rtc-hks
 bash /tmp/install-frigate-hksv.sh
 ```
 
+If the installer aborts with "… not found", the go2rtc HomeKit export in Frigate is
+usually not enabled yet (it creates `/config/go2rtc_homekit.yml`), or the commands were
+run outside the Frigate container. Set up HomeKit in Frigate first (see
+[Frigate HomeKit docs](https://docs.frigate.video/integrations/homekit)), then run the
+installer again as root inside the container/LXC.
+
 The script (German messages):
 
 1. checks the Frigate/go2rtc setup,

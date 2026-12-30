@@ -5,6 +5,7 @@
 > · HKSV ist noch nicht ins Upstream-Projekt gemergt — Anforderungen und Grenzen stehen in der Doku.
 > · **H.265/HKSV3 ist nicht implementiert** (nur Legacy-HKSV, H.264 max. 1080p); H.265-Quellen müssen für HKSV auf H.264 reduziert werden.
 > · Für **native** Frigate-Installationen (Debian/Proxmox-LXC, z. B. Community-Scripts) oder Docker.
+> · **Voraussetzung:** go2rtc-HomeKit-Export in Frigate aktiv (`/config/go2rtc_homekit.yml`); Installer als root **im** Frigate-LXC/Container ausführen (`pct exec <CTID> -- bash` bzw. `docker exec -it frigate bash`).
 >
 > 🇬🇧 [English](README.en.md) · 🇩🇪 Deutsch
 

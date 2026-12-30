@@ -9,6 +9,7 @@
 ## Voraussetzung
 
 - Frigate-Installation — **native** (Debian/Proxmox-LXC, z. B. Community-Scripts) oder **Docker**, jeweils mit go2rtc-HomeKit-Export (`/config/go2rtc_homekit.yml`).
+- Installer als root **im** Frigate-LXC/Container ausführen (native: `pct exec <CTID> -- bash`, Docker: `docker exec -it frigate bash`).
 
 ## Installation (native, empfohlen — als root im Frigate-LXC)
 
