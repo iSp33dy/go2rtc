@@ -2,8 +2,8 @@
 
 [`new in v1.6.0`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.6.0)
 
-For simplicity, it is recommended to connect the Nest/WebRTC camera to the [Home Assistant](../hass/README.md). 
-But if you can somehow get the below parameters, Nest/WebRTC source will work without Home Assistant.
+Der Einfachheit halber empfiehlt es sich, die Nest/WebRTC-Kamera mit [Home Assistant](../hass/README.md) zu verbinden.
+Wenn Sie die folgenden Parameter jedoch irgendwie erhalten können, funktioniert die Nest/WebRTC-Quelle auch ohne Home Assistant.
 
 ```yaml
 streams:

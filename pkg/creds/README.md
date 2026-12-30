@@ -1,7 +1,7 @@
-# Credentials
+# Zugangsdaten
 
-This module allows you to get variables:
+Dieses Modul ermöglicht das Abrufen von Variablen:
 
-- from custom storage (ex. config file)
-- from [credential files](https://systemd.io/CREDENTIALS/)
-- from environment variables
+- aus eigenem Speicher (z. B. Konfigurationsdatei)
+- aus [Credential-Dateien](https://systemd.io/CREDENTIALS/)
+- aus Umgebungsvariablen

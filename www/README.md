@@ -1,62 +1,60 @@
 # www
 
-This folder contains static HTTP and JS content that is embedded into the application during build. An external developer can use it as a basis for integrating go2rtc into their project or for developing a custom web interface for go2rtc.
+Dieser Ordner enthält statische HTTP- und JS-Inhalte, die während des Builds in die Anwendung eingebettet werden. Ein externer Entwickler kann sie als Grundlage nutzen, um go2rtc in sein Projekt zu integrieren oder eine eigene Weboberfläche für go2rtc zu entwickeln.
 
-## HTTP API
+## HTTP-API
 
-`www/stream.html` - universal viewer with support params in URL:
+`www/stream.html` - universeller Viewer mit Unterstützung für Parameter in der URL:
 
-- multiple streams on page `src=camera1&src=camera2...`
-- stream technology autoselection `mode=webrtc,webrtc/tcp,mse,hls,mp4,mjpeg`
-- stream technology comparison `src=camera1&mode=webrtc&mode=mse&mode=mp4`
-- player width setting in pixels `width=320px` or percents `width=50%`
+- mehrere Streams auf einer Seite `src=camera1&src=camera2...`
+- automatische Auswahl der Stream-Technologie `mode=webrtc,webrtc/tcp,mse,hls,mp4,mjpeg`
+- Vergleich von Stream-Technologien `src=camera1&mode=webrtc&mode=mse&mode=mp4`
+- Einstellung der Player-Breite in Pixeln `width=320px` oder in Prozent `width=50%`
 
-`www/webrtc.html` - WebRTC viewer with support two way audio and params in URL:
+`www/webrtc.html` - WebRTC-Viewer mit Unterstützung für Zwei-Wege-Audio und Parameter in der URL:
 
-- `media=video+audio` - simple viewer
-- `media=video+audio+microphone` - two way audio from camera
-- `media=camera+microphone` - stream from browser
-- `media=display+speaker` - stream from desktop
+- `media=video+audio` - einfacher Viewer
+- `media=video+audio+microphone` - Zwei-Wege-Audio von der Kamera
+- `media=camera+microphone` - Stream aus dem Browser
+- `media=display+speaker` - Stream vom Desktop
 
-`www/webrtc-mic.html?src=camera1` - test WebRTC renegotiation by enabling or disabling the microphone on the existing camera audio transceiver.
+## JavaScript-API
 
-## JavaScript API
+- Sie können Ihren Viewer von Grund auf selbst schreiben
+- Sie können den integrierten Viewer erweitern - `www/video-rtc.js`
+- Beispiel ansehen - `www/video-stream.js`
+- Beispiel ansehen - https://github.com/AlexxIT/WebRTC
 
-- You can write your viewer from the scratch
-- You can extend the built-in viewer - `www/video-rtc.js`
-- Check example - `www/video-stream.js`
-- Check example - https://github.com/AlexxIT/WebRTC
+Funktionen von `video-rtc.js`:
 
-`video-rtc.js` features:
+- unterstützte Technologien:
+    - WebRTC über UDP oder TCP
+    - MSE oder HLS oder MP4 oder MJPEG über WebSocket
+- automatische Auswahl der besten Technologie anhand von:
+    - Codecs in Ihrem Stream
+    - aktuellen Fähigkeiten des Browsers
+    - aktuellen Netzwerkkonfiguration
+- automatisches Beenden des Streams, während Browser oder Seite nicht aktiv sind
+- automatisches Beenden des Streams, während der Player nicht im sichtbaren Bereich der Seite liegt
+- automatische Wiederverbindung
 
-- support technologies:
-    - WebRTC over UDP or TCP
-    - MSE or HLS or MP4 or MJPEG over WebSocket
-- automatic selection best technology according on:
-    - codecs inside your stream
-    - current browser capabilities
-    - current network configuration
-- automatic stop stream while browser or page not active
-- automatic stop stream while player not inside page viewport
-- automatic reconnection
+Auswahl der Technologie nach Prioritäten:
 
-Technology selection based on priorities:
+1. Video und Audio sind besser als nur Video
+2. H265 ist besser als H264
+3. WebRTC ist besser als MSE, MSE besser als HLS, HLS besser als MJPEG
 
-1. Video and Audio better than just Video
-2. H265 better than H264
-3. WebRTC better than MSE, than HLS, than MJPEG
+## Browser-Unterstützung
 
-## Browser support
+[ECMAScript 2019 (ES10)](https://caniuse.com/?search=es10) wird von [iOS 12](https://en.wikipedia.org/wiki/IOS_12) (iPhone 5S, iPad Air, iPad Mini 2 usw.) unterstützt.
 
-[ECMAScript 2019 (ES10)](https://caniuse.com/?search=es10) supported by [iOS 12](https://en.wikipedia.org/wiki/IOS_12) (iPhone 5S, iPad Air, iPad Mini 2, etc.).
+Aber [ECMAScript 2017 (ES8)](https://caniuse.com/?search=es8) ist ebenfalls fast in Ordnung (`es6 + async`) und wird für [React+TypeScript](https://github.com/typescript-cheatsheets/react) empfohlen.
 
-But [ECMAScript 2017 (ES8)](https://caniuse.com/?search=es8) almost fine (`es6 + async`) and recommended for [React+TypeScript](https://github.com/typescript-cheatsheets/react).
+## Bekannte Probleme
 
-## Known problems
+- Autoplay funktioniert für WebRTC in Safari nicht [mehr erfahren](https://developer.apple.com/documentation/webkit/delivering_video_content_for_safari/).
 
-- Autoplay doesn't work for WebRTC in Safari [read more](https://developer.apple.com/documentation/webkit/delivering_video_content_for_safari/).
-
-## Useful links
+## Nützliche Links
 
 - https://www.webrtc-experiment.com/DetectRTC/
 - https://divtable.com/table-styler/

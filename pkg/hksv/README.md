@@ -1,21 +1,21 @@
-# hksv - HomeKit Secure Video Library for Go
+# hksv - HomeKit Secure Video-Bibliothek für Go
 
-`hksv` is a standalone Go library that implements HomeKit Secure Video (HKSV) recording, motion detection, and HAP (HomeKit Accessory Protocol) camera server functionality. It can be used independently of go2rtc in any Go project that needs HKSV support.
+`hksv` ist eine eigenständige Go-Bibliothek, die HKSV-Aufzeichnung (HomeKit Secure Video), Bewegungserkennung und die Funktionalität eines HAP-(HomeKit Accessory Protocol)-Kamerasevers implementiert. Sie kann unabhängig von go2rtc in jedem Go-Projekt verwendet werden, das HKSV-Unterstützung benötigt.
 
-## Author
+## Autor
 
 Sergei "svk" Krashevich <svk@svk.su>
 
-## Features
+## Funktionen
 
-- **HKSV Recording** - Fragmented MP4 (fMP4) muxing with GOP-based buffering, sent over HDS (HomeKit DataStream)
-- **Motion Detection** - P-frame size analysis using EMA (Exponential Moving Average) baseline with configurable threshold
-- **HAP Server** - Full HomeKit pairing (SRP), encrypted communication, accessory management
-- **Proxy Mode** - Transparent proxy for existing HomeKit cameras
-- **Live Streaming** - Pluggable interface for RTP/SRTP live view (bring your own implementation)
-- **Zero internal dependencies** - Only depends on `pkg/` packages, never on `internal/`
+- **HKSV-Aufzeichnung** - Fragmentiertes MP4-(fMP4)-Muxing mit GOP-basierter Pufferung, gesendet über HDS (HomeKit DataStream)
+- **Bewegungserkennung** - Analyse der P-Frame-Größe mit EMA-(Exponential Moving Average)-Basiswert und konfigurierbarem Schwellenwert
+- **HAP-Server** - Vollständiges HomeKit-Pairing (SRP), verschlüsselte Kommunikation, Zubehörverwaltung
+- **Proxy-Modus** - Transparenter Proxy für vorhandene HomeKit-Kameras
+- **Live-Streaming** - Erweiterbare Schnittstelle für RTP/SRTP-Liveansicht (eigene Implementierung mitbringen)
+- **Keine internen Abhängigkeiten** - Hängt nur von `pkg/`-Paketen ab, niemals von `internal/`
 
-## Architecture
+## Architektur
 
 ```
 pkg/hksv/
@@ -28,7 +28,7 @@ pkg/hksv/
     motion_test.go   - Motion detector tests and benchmarks
 ```
 
-### Dependency Graph
+### Abhängigkeitsgraph
 
 ```
 pkg/hksv/
@@ -47,9 +47,9 @@ pkg/hksv/
   -> ZERO imports from internal/
 ```
 
-## Quick Start
+## Schnellstart
 
-### Minimal HKSV Camera
+### Minimale HKSV-Kamera
 
 ```go
 package main
@@ -100,7 +100,7 @@ func main() {
 }
 ```
 
-### HKSV Camera with Live Streaming
+### HKSV-Kamera mit Live-Streaming
 
 ```go
 srv, err := hksv.NewServer(hksv.Config{
@@ -119,7 +119,7 @@ srv, err := hksv.NewServer(hksv.Config{
 })
 ```
 
-### Basic Camera (no HKSV, live streaming only)
+### Einfache Kamera (kein HKSV, nur Live-Streaming)
 
 ```go
 srv, err := hksv.NewServer(hksv.Config{
@@ -134,7 +134,7 @@ srv, err := hksv.NewServer(hksv.Config{
 })
 ```
 
-### Proxy Mode (transparent proxy for existing HomeKit camera)
+### Proxy-Modus (transparenter Proxy für eine vorhandene HomeKit-Kamera)
 
 ```go
 srv, err := hksv.NewServer(hksv.Config{
@@ -147,7 +147,7 @@ srv, err := hksv.NewServer(hksv.Config{
 })
 ```
 
-### HomeKit Doorbell
+### HomeKit-Türklingel
 
 ```go
 srv, err := hksv.NewServer(hksv.Config{
@@ -168,13 +168,13 @@ srv, err := hksv.NewServer(hksv.Config{
 srv.TriggerDoorbell()
 ```
 
-## Interfaces
+## Schnittstellen
 
-The library uses dependency injection via four interfaces. You implement these to connect `hksv` to your own stream management, storage, and media pipeline.
+Die Bibliothek nutzt Dependency Injection über vier Schnittstellen. Sie implementieren diese, um `hksv` mit Ihrer eigenen Stream-Verwaltung, Speicherung und Medien-Pipeline zu verbinden.
 
-### StreamProvider (required)
+### StreamProvider (erforderlich)
 
-Connects HKSV consumers to your video/audio streams.
+Verbindet HKSV-Consumer mit Ihren Video-/Audio-Streams.
 
 ```go
 type StreamProvider interface {
@@ -187,7 +187,7 @@ type StreamProvider interface {
 }
 ```
 
-**Example implementation:**
+**Beispielimplementierung:**
 
 ```go
 type myStreamProvider struct {
@@ -211,7 +211,7 @@ func (p *myStreamProvider) RemoveConsumer(name string, cons core.Consumer) {
 
 ### PairingStore (optional)
 
-Persists HomeKit pairing data across restarts. If `nil`, pairings are lost on restart and the device must be re-paired.
+Speichert HomeKit-Pairing-Daten über Neustarts hinweg. Wenn `nil`, gehen Pairings beim Neustart verloren und das Gerät muss erneut gepaart werden.
 
 ```go
 type PairingStore interface {
@@ -219,7 +219,7 @@ type PairingStore interface {
 }
 ```
 
-**Example implementation (JSON file):**
+**Beispielimplementierung (JSON-Datei):**
 
 ```go
 type filePairingStore struct {
@@ -238,7 +238,7 @@ func (s *filePairingStore) SavePairings(name string, pairings []string) error {
 
 ### SnapshotProvider (optional)
 
-Generates JPEG snapshots for HomeKit `/resource` requests (shown in the Home app timeline and notifications). If `nil`, snapshots are not available.
+Erzeugt JPEG-Snapshots für HomeKit-`/resource`-Anfragen (angezeigt in der Timeline der Home-App und in Benachrichtigungen). Wenn `nil`, sind keine Snapshots verfügbar.
 
 ```go
 type SnapshotProvider interface {
@@ -246,7 +246,7 @@ type SnapshotProvider interface {
 }
 ```
 
-**Example implementation (ffmpeg):**
+**Beispielimplementierung (ffmpeg):**
 
 ```go
 type ffmpegSnapshotProvider struct {
@@ -272,7 +272,7 @@ func (p *ffmpegSnapshotProvider) GetSnapshot(name string, w, h int) ([]byte, err
 
 ### LiveStreamHandler (optional)
 
-Handles live-streaming requests from the Home app (RTP/SRTP setup). If `nil`, only HKSV recording is available (no live view).
+Verarbeitet Live-Streaming-Anfragen der Home-App (RTP/SRTP-Setup). Wenn `nil`, ist nur die HKSV-Aufzeichnung verfügbar (keine Liveansicht).
 
 ```go
 type LiveStreamHandler interface {
@@ -298,7 +298,7 @@ type ConnTracker interface {
 }
 ```
 
-**Example implementation (SRTP-based):**
+**Beispielimplementierung (SRTP-basiert):**
 
 ```go
 type srtpLiveStreamHandler struct {
@@ -370,7 +370,7 @@ func (h *srtpLiveStreamHandler) StopStream(sessionID string, ct hksv.ConnTracker
 }
 ```
 
-## Config Reference
+## Config-Referenz
 
 ```go
 type Config struct {
@@ -410,31 +410,31 @@ type Config struct {
 }
 ```
 
-## Motion Detection
+## Bewegungserkennung
 
-The library includes a built-in P-frame based motion detector that works without any external motion detection system.
+Die Bibliothek enthält einen integrierten, auf P-Frames basierenden Bewegungserkenner, der ohne jedes externe Bewegungserkennungssystem funktioniert.
 
-### How It Works
+### Funktionsweise
 
-1. During a **warmup phase** (30 P-frames), the detector establishes a baseline average frame size using fast EMA (alpha=0.1).
-2. After warmup, each P-frame size is compared against the baseline multiplied by the threshold.
-3. If `frame_size > baseline * threshold`, motion is detected.
-4. Motion stays active for a **hold period** (30 seconds) after the last trigger frame.
-5. After motion ends, there is a **cooldown period** (5 seconds) before new motion can be detected.
-6. The baseline is updated continuously with slow EMA (alpha=0.02) during idle periods.
-7. FPS is recalibrated every 150 frames for accurate hold/cooldown timing.
+1. Während einer **Aufwärmphase** (30 P-Frames) ermittelt der Detektor einen Basiswert für die durchschnittliche Frame-Größe mithilfe eines schnellen EMA (alpha=0.1).
+2. Nach der Aufwärmphase wird jede P-Frame-Größe mit dem mit dem Schwellenwert multiplizierten Basiswert verglichen.
+3. Wenn `frame_size > baseline * threshold`, wird Bewegung erkannt.
+4. Die Bewegung bleibt nach dem letzten auslösenden Frame für eine **Haltezeit** (30 Sekunden) aktiv.
+5. Nach dem Ende der Bewegung gibt es eine **Abkühlphase** (5 Sekunden), bevor neue Bewegung erkannt werden kann.
+6. Der Basiswert wird in Ruhephasen kontinuierlich mit langsamem EMA (alpha=0.02) aktualisiert.
+7. Die FPS werden alle 150 Frames neu kalibriert, um ein genaues Timing für Halte- und Abkühlzeit zu gewährleisten.
 
-### Motion Modes
+### Bewegungsmodi
 
-| Mode | Description |
+| Modus | Beschreibung |
 |------|-------------|
-| `"api"` | Motion is triggered externally via `srv.SetMotionDetected(true/false)` |
-| `"detect"` | Automatic P-frame analysis (starts on first Home Hub connection) |
-| `"continuous"` | Always reports motion every 30 seconds (for testing/always-record) |
+| `"api"` | Bewegung wird extern über `srv.SetMotionDetected(true/false)` ausgelöst |
+| `"detect"` | Automatische P-Frame-Analyse (beginnt mit der ersten Home-Hub-Verbindung) |
+| `"continuous"` | Meldet alle 30 Sekunden dauerhaft Bewegung (für Tests/Daueraufnahme) |
 
-### Using the MotionDetector Standalone
+### MotionDetector eigenständig verwenden
 
-The `MotionDetector` can be used independently as a `core.Consumer`:
+Der `MotionDetector` kann unabhängig als `core.Consumer` verwendet werden:
 
 ```go
 onMotion := func(detected bool) {
@@ -460,9 +460,9 @@ go func() {
 detector.Stop()
 ```
 
-## Server API
+## Server-API
 
-### Motion Control
+### Bewegungssteuerung
 
 ```go
 // Check current motion status
@@ -478,7 +478,7 @@ srv.SetMotionDetected(false)
 srv.TriggerDoorbell()
 ```
 
-### Connection Tracking
+### Verbindungsverfolgung
 
 ```go
 // Register a connection (for monitoring/JSON output)
@@ -488,7 +488,7 @@ srv.AddConn(conn)
 srv.DelConn(conn)
 ```
 
-### Pairing Management
+### Pairing-Verwaltung
 
 ```go
 // Add a new pairing (called automatically during HAP pair-setup)
@@ -501,9 +501,9 @@ srv.DelPair(clientID)
 pubKey := srv.GetPair(clientID)
 ```
 
-### JSON Serialization
+### JSON-Serialisierung
 
-The server implements `json.Marshaler` for status reporting:
+Der Server implementiert `json.Marshaler` zur Statusmeldung:
 
 ```go
 b, _ := json.Marshal(srv)
@@ -513,7 +513,7 @@ b, _ := json.Marshal(srv)
 // {"name":"go2rtc-A1B2","device_id":"AA:BB:CC:DD:EE:FF","setup_code":"195-50-224","setup_id":"A1B2"}
 ```
 
-### mDNS Advertisement
+### mDNS-Ankündigung
 
 ```go
 entry := srv.MDNSEntry()
@@ -522,9 +522,9 @@ entry := srv.MDNSEntry()
 go mdns.Serve(mdns.ServiceHAP, []*mdns.ServiceEntry{entry})
 ```
 
-## Helper Functions
+## Hilfsfunktionen
 
-For deterministic ID generation from stream names:
+Für deterministische ID-Erzeugung aus Stream-Namen:
 
 ```go
 // Generate a display name from a seed
@@ -551,9 +551,9 @@ catID := hksv.CalcCategoryID("doorbell")
 // => "18" (hap.CategoryDoorbell)
 ```
 
-## Multiple Cameras
+## Mehrere Kameras
 
-You can run multiple HKSV cameras on a single port. Each camera gets its own mDNS entry and is resolved by hostname:
+Sie können mehrere HKSV-Kameras auf einem einzigen Port betreiben. Jede Kamera erhält ihren eigenen mDNS-Eintrag und wird über den Hostnamen aufgelöst:
 
 ```go
 cameras := []string{"front-door", "backyard", "garage"}
@@ -594,9 +594,9 @@ go mdns.Serve(mdns.ServiceHAP, entries)
 http.ListenAndServe(":8080", nil)
 ```
 
-## HKSV Recording Flow
+## HKSV-Aufnahmeablauf
 
-Understanding the recording flow helps with debugging:
+Das Verständnis des Aufnahmeablaufs hilft beim Debugging:
 
 ```
 1. Home Hub discovers camera via mDNS
@@ -617,11 +617,11 @@ Understanding the recording flow helps with debugging:
 8. Motion timeout -> SetMotionDetected(false)
 ```
 
-## Example CLI Application
+## Beispiel-CLI-Anwendung
 
-The `example/` directory contains a standalone CLI app that exports any RTSP camera as an HKSV camera in HomeKit.
+Das Verzeichnis `example/` enthält eine eigenständige CLI-Anwendung, die jede RTSP-Kamera als HKSV-Kamera in HomeKit exportiert.
 
-### Build & Run
+### Bauen & Ausführen
 
 ```bash
 # Run directly
@@ -634,24 +634,24 @@ go build -o hksv-camera ./pkg/hksv/example
 
 ### Flags
 
-| Flag | Default | Description |
+| Flag | Standard | Beschreibung |
 |------|---------|-------------|
-| `-url` | (required) | RTSP stream URL |
-| `-pin` | `27041991` | HomeKit pairing PIN |
-| `-port` | `0` (auto) | HAP HTTP port |
-| `-motion` | `detect` | Motion mode: `detect`, `continuous`, `api` |
-| `-threshold` | `2.0` | Motion sensitivity (lower = more sensitive) |
-| `-pairings` | `pairings.json` | File to persist HomeKit pairings |
+| `-url` | (erforderlich) | RTSP-Stream-URL |
+| `-pin` | `27041991` | HomeKit-Pairing-PIN |
+| `-port` | `0` (automatisch) | HAP-HTTP-Port |
+| `-motion` | `detect` | Bewegungsmodus: `detect`, `continuous`, `api` |
+| `-threshold` | `2.0` | Bewegungsempfindlichkeit (niedriger = empfindlicher) |
+| `-pairings` | `pairings.json` | Datei zur Persistenz der HomeKit-Pairings |
 
-### How It Works
+### Funktionsweise
 
-1. Connects to the RTSP source, discovers available tracks (H264/AAC)
-2. Creates an HKSV server with HAP pairing and encrypted communication
-3. Advertises the camera via mDNS — it appears in the Home app
-4. On motion detection, Home Hub opens an HDS DataStream and records fMP4 fragments
-5. Pairings are saved to a JSON file so the camera survives restarts
+1. Verbindet sich mit der RTSP-Quelle und entdeckt die verfügbaren Tracks (H264/AAC)
+2. Erstellt einen HKSV-Server mit HAP-Pairing und verschlüsselter Kommunikation
+3. Kündigt die Kamera per mDNS an — sie erscheint in der Home-App
+4. Bei Bewegungserkennung öffnet der Home Hub einen HDS DataStream und zeichnet fMP4-Fragmente auf
+5. Pairings werden in einer JSON-Datei gespeichert, damit die Kamera Neustarts übersteht
 
-### Architecture
+### Architektur
 
 ```
 RTSP Camera ──► rtsp.Conn (Producer)
@@ -670,23 +670,8 @@ RTSP Camera ──► rtsp.Conn (Producer)
                     └── mDNS advertisement
 ```
 
-## Testing
 
-```bash
-# Run all tests
-go test ./pkg/hksv/...
-
-# Run with verbose output
-go test -v ./pkg/hksv/...
-
-# Run benchmarks
-go test -bench=. ./pkg/hksv/...
-
-# Run specific test
-go test -v -run TestMotionDetector_BasicTrigger ./pkg/hksv/...
-```
-
-## Requirements
+## Anforderungen
 
 - Go 1.22+
-- Dependencies: `github.com/pion/rtp`, `github.com/rs/zerolog` (plus go2rtc `pkg/` packages)
+- Abhängigkeiten: `github.com/pion/rtp`, `github.com/rs/zerolog` (plus go2rtc-`pkg/`-Pakete)

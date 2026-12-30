@@ -2,22 +2,22 @@
 
 **RTSP**
 
-- PayloadType=10 - L16/44100/2 - Linear PCM 16-bit big endian
-- PayloadType=11 - L16/44100/1 - Linear PCM 16-bit big endian
+- PayloadType=10 - L16/44100/2 - lineares PCM, 16 Bit, Big Endian
+- PayloadType=11 - L16/44100/1 - lineares PCM, 16 Bit, Big Endian
 
 https://en.wikipedia.org/wiki/RTP_payload_formats
 
 **Apple QuickTime**
 
-- `raw` - 16-bit data is stored in little endian format
-- `twos` - 16-bit data is stored in big endian format
-- `sowt` - 16-bit data is stored in little endian format
-- `in24` - denotes 24-bit, big endian
-- `in32` - denotes 32-bit, big endian
-- `fl32` - denotes 32-bit floating point PCM
-- `fl64` - denotes 64-bit floating point PCM
-- `alaw` - denotes A-law logarithmic PCM
-- `ulaw` - denotes mu-law logarithmic PCM
+- `raw` - 16-Bit-Daten werden im Little-Endian-Format gespeichert
+- `twos` - 16-Bit-Daten werden im Big-Endian-Format gespeichert
+- `sowt` - 16-Bit-Daten werden im Little-Endian-Format gespeichert
+- `in24` - bezeichnet 24 Bit, Big Endian
+- `in32` - bezeichnet 32 Bit, Big Endian
+- `fl32` - bezeichnet 32-Bit-Gleitkomma-PCM
+- `fl64` - bezeichnet 64-Bit-Gleitkomma-PCM
+- `alaw` - bezeichnet logarithmisches A-law-PCM
+- `ulaw` - bezeichnet logarithmisches mu-law-PCM
 
 https://wiki.multimedia.cx/index.php/PCM
 

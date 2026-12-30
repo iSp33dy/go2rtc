@@ -1,9 +1,9 @@
 ## Tests
 
-- go2rtc rtmp client => Reolink
-- go2rtc rtmp server <= Dahua
-- go2rtc rtmp publish => YouTube
-- go2rtc rtmp publish => Telegram
+- go2rtc RTMP-Client => Reolink
+- go2rtc RTMP-Server <= Dahua
+- go2rtc RTMP-Publish => YouTube
+- go2rtc RTMP-Publish => Telegram
 
 ## Logs
 
@@ -19,7 +19,7 @@ request  []interface {}{"publish", 5, interface {}(nil), "xxxxx", "live"}
 response []interface {}{"onStatus", 0, interface {}(nil), map[string]interface {}{"code":"NetStream.Publish.Start", "description":"xxxxx is now published", "detail":"xxxxx", "level":"status"}}
 ```
 
-## Useful links
+## Nützliche Links
 
 - https://en.wikipedia.org/wiki/Flash_Video
 - https://en.wikipedia.org/wiki/Real-Time_Messaging_Protocol

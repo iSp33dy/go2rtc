@@ -1,35 +1,35 @@
 # Home Accessory Protocol
 
-> PS. Character = Characteristic
+> PS: Character = Characteristic
 
-**Device** - HomeKit end device (swith, camera, etc)
+**Device** - HomeKit-Endgerät (Schalter, Kamera usw.)
 
-- mDNS name: `MyCamera._hap._tcp.local.`
-- DeviceID - mac-like: `0E:AA:CE:2B:35:71`
-- HomeKit device is described by:
-  - one or more `Accessories` - has `AID` and `Services`  
-  - `Services` - has `IID`, `Type` and `Characters`  
-  - `Characters` - has `IID`, `Type`, `Format` and `Value`
+- mDNS-Name: `MyCamera._hap._tcp.local.`
+- DeviceID - MAC-ähnlich: `0E:AA:CE:2B:35:71`
+- Ein HomeKit-Gerät wird beschrieben durch:
+  - ein oder mehrere `Accessories` - haben `AID` und `Services`  
+  - `Services` - haben `IID`, `Type` und `Characters`  
+  - `Characters` - haben `IID`, `Type`, `Format` und `Value`
 
-**Client** - HomeKit client (iPhone, iPad, MacBook or opensource library)
+**Client** - HomeKit-Client (iPhone, iPad, MacBook oder Open-Source-Bibliothek)
 
-- ClientID - static random UUID
-- ClientPublic/ClientPrivate - static random 32 byte keypair
-- can pair with Device (exchange ClientID/ClientPublic, ServerID/ServerPublic using Pin)
-- can auth to Device using ClientPrivate
-- holding persistent Secure connection to device
-- can read device Accessories
-- can read and write device Characters
-- can subscribe on device Characters change (Event)
+- ClientID - statische zufällige UUID
+- ClientPublic/ClientPrivate - statisches zufälliges 32-Byte-Schlüsselpaar
+- kann sich mit dem Device paaren (Austausch von ClientID/ClientPublic, ServerID/ServerPublic über PIN)
+- kann sich mit ClientPrivate beim Device authentifizieren
+- hält eine dauerhafte sichere Verbindung zum Gerät
+- kann die Accessories des Geräts lesen
+- kann die Characters des Geräts lesen und schreiben
+- kann Änderungen der Characters des Geräts abonnieren (Event)
 
-**Server** - HomeKit server (soft on end device or opensource library)
+**Server** - HomeKit-Server (Software auf dem Endgerät oder Open-Source-Bibliothek)
 
-- ServerID - same as DeviceID (using for Client auth)
-- ServerPublic/ServerPrivate - static random 32 byte keypair
+- ServerID - identisch mit DeviceID (dient der Client-Authentifizierung)
+- ServerPublic/ServerPrivate - statisches zufälliges 32-Byte-Schlüsselpaar
 
 ## AAC ELD 
 
-Requires ffmpeg built with `--enable-libfdk-aac`
+Erfordert ffmpeg, das mit `--enable-libfdk-aac` gebaut wurde
 
 ```
 -acodec libfdk_aac -aprofile aac_eld 
@@ -43,12 +43,12 @@ Requires ffmpeg built with `--enable-libfdk-aac`
 | 16000      | 60      | =16000/1000*60=960 | 23 (AAC LD)  |
 | 24000      | 40      | =24000/1000*40=960 | 23 (AAC LD)  |
 
-## Useful links
+## Nützliche Links
 
 - https://github.com/apple/HomeKitADK/blob/master/Documentation/crypto.md
 - https://github.com/apple/HomeKitADK/blob/master/HAP/HAPPairingPairSetup.c
-- [Extracting HomeKit Pairing Keys](https://pvieito.com/2019/12/extract-homekit-pairing-keys)
-- [HAP in AirPlay2 receiver](https://github.com/openairplay/airplay2-receiver/blob/master/ap2/pairing/hap.py)
-- [HomeKit Secure Video Unofficial Specification](https://github.com/Supereg/secure-video-specification)
+- [Extrahieren von HomeKit-Pairing-Schlüsseln](https://pvieito.com/2019/12/extract-homekit-pairing-keys)
+- [HAP im AirPlay2-Empfänger](https://github.com/openairplay/airplay2-receiver/blob/master/ap2/pairing/hap.py)
+- [Inoffizielle Spezifikation für HomeKit Secure Video](https://github.com/Supereg/secure-video-specification)
 - [Homebridge Camera FFmpeg](https://sunoo.github.io/homebridge-camera-ffmpeg/configs/)
 - https://github.com/ljezny/Particle-HAP/blob/master/HAP-Specification-Non-Commercial-Version.pdf

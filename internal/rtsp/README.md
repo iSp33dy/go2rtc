@@ -1,15 +1,15 @@
 # Real Time Streaming Protocol
 
-This module provides the following features for the RTSP protocol:
+Dieses Modul bietet die folgenden Funktionen für das RTSP-Protokoll:
 
- - Streaming input - [RTSP client](#rtsp-client)
- - Streaming output - [RTSP server](#rtsp-server)
- - [Streaming ingest](#streaming-ingest)
- - [Two-way audio](#two-way-audio)
+ - Streaming-Eingang – [RTSP-Client](#rtsp-client)
+ - Streaming-Ausgang – [RTSP-Server](#rtsp-server)
+ - [Streaming-Ingest](#streaming-ingest)
+ - [Zweiwege-Audio](#zweiwege-audio)
 
-## RTSP Client
+## RTSP-Client
 
-### Configuration
+### Konfiguration
 
 ```yaml
 streams:
@@ -23,38 +23,27 @@ streams:
   glichy_camera: ffmpeg:rtsp://username:password@192.168.1.123/live/ch00_1 
 ```
 
-### Recommendations
+### Empfehlungen
 
-- **Amcrest Doorbell** users may want to disable two-way audio, because with an active stream, you won't have a working call button. You need to add `#backchannel=0` to the end of your RTSP link in YAML config file
-- **Dahua Doorbell** users may want to change [audio codec](https://github.com/AlexxIT/go2rtc/issues/49#issuecomment-2127107379) for proper two-way audio. Make sure not to request backchannel multiple times by adding `#backchannel=0` to other stream sources of the same doorbell. The `unicast=true&proto=Onvif` is preferred for two-way audio as this makes the doorbell accept multiple codecs for the incoming audio
-- **Reolink** users may want NOT to use RTSP protocol at all, some camera models have a very awful, unusable stream implementation
-- **Ubiquiti UniFi** users may want to disable HTTPS verification. Use `rtspx://` prefix instead of `rtsps://`. And don't use `?enableSrtp` [suffix](https://github.com/AlexxIT/go2rtc/issues/81)
-- **TP-Link Tapo** users may skip login and password, because go2rtc supports login [without them](https://drmnsamoliu.github.io/video.html)
-- If your camera has two RTSP links, you can add both as sources. This is useful when streams have different codecs, for example AAC audio with main stream and PCMU/PCMA audio with second stream
-- If the stream from your camera is glitchy, try using [ffmpeg source](../ffmpeg/README.md). It will not add CPU load if you don't use transcoding
-- If the stream from your camera is very glitchy, try to use transcoding with [ffmpeg source](../ffmpeg/README.md)
+- Nutzer der **Amcrest Doorbell** möchten möglicherweise Zweiwege-Audio deaktivieren, da bei einem aktiven Stream die Türklingel nicht funktioniert. Sie müssen `#backchannel=0` am Ende Ihres RTSP-Links in der YAML-Konfigurationsdatei hinzufügen
+- Nutzer der **Dahua Doorbell** möchten möglicherweise den [Audio-Codec](https://github.com/AlexxIT/go2rtc/issues/49#issuecomment-2127107379) für korrektes Zweiwege-Audio ändern. Achten Sie darauf, den Backchannel nicht mehrfach anzufordern, indem Sie `#backchannel=0` zu anderen Stream-Quellen derselben Türklingel hinzufügen. `unicast=true&proto=Onvif` wird für Zweiwege-Audio bevorzugt, da die Türklingel dadurch mehrere Codecs für das eingehende Audio akzeptiert
+- Nutzer von **Reolink** möchten das RTSP-Protokoll möglicherweise gar nicht verwenden; einige Kameramodelle haben eine sehr schlechte, unbrauchbare Stream-Implementierung
+- Nutzer von **Ubiquiti UniFi** möchten möglicherweise die HTTPS-Verifizierung deaktivieren. Verwenden Sie das Präfix `rtspx://` statt `rtsps://`. Und verwenden Sie nicht das `?enableSrtp`-[Suffix](https://github.com/AlexxIT/go2rtc/issues/81)
+- Nutzer von **TP-Link Tapo** können Anmeldename und Passwort weglassen, da go2rtc die Anmeldung [ohne diese](https://drmnsamoliu.github.io/video.html) unterstützt
+- Wenn Ihre Kamera zwei RTSP-Links hat, können Sie beide als Quellen hinzufügen. Dies ist nützlich, wenn Streams unterschiedliche Codecs haben, zum Beispiel AAC-Audio im Hauptstream und PCMU/PCMA-Audio im zweiten Stream
+- Wenn der Stream Ihrer Kamera fehlerhaft ist, versuchen Sie es mit der [ffmpeg-Quelle](../ffmpeg/README.md). Sie verursacht keine CPU-Last, wenn Sie keine Transkodierung verwenden
+- Wenn der Stream Ihrer Kamera sehr fehlerhaft ist, versuchen Sie es mit Transkodierung über die [ffmpeg-Quelle](../ffmpeg/README.md)
 
-### Other options
+### Weitere Optionen
 
 Format: `rtsp...#{param1}#{param2}#{param3}`
 
-- Add custom timeout `#timeout=30` (in seconds)
-- Change keepalive interval `#keepalive=10` (in seconds). Or disable it with `#keepalive=-1`, because some cameras [corrupt the stream](https://github.com/AlexxIT/go2rtc/pull/2746) when they get an `OPTIONS` request while streaming.
-- Ignore audio - `#media=video` or ignore video - `#media=audio`
-- Ignore two-way audio API `#backchannel=0` - important for some glitchy cameras
-- Use WebSocket transport `#transport=ws...`
+- Benutzerdefinierten Timeout hinzufügen: `#timeout=30` (in Sekunden)
+- Audio ignorieren – `#media=video` oder Video ignorieren – `#media=audio`
+- Zweiwege-Audio-API ignorieren – `#backchannel=0` – wichtig für einige fehlerhafte Kameras
+- WebSocket-Transport verwenden – `#transport=ws...`
 
-### Keyframes
-
-An advanced setting that allows you to request an extra keyframe from the camera. This is useful when connecting new consumer or when the current consumer (such as WebRTC) is dropping frames.
-
-Different cameras may support different options. Some cameras may not support any of these options.
-
-- `#keyframe=play` - sends a `PLAY` command over the current RTSP connection. Works with some Dahua cameras.
-- `#keyframe=resetup` / `#keyframe=replay` - sends `SETUP` or `PLAY` over a separate RTSP connection (which triggers a frame update on the main connection). Works with some UniFi Protect cameras.
-- `#keyframe=pli` / `#keyframe=fir` - request a keyframe with RTCP PLI or FIR, for cameras that follow RTCP feedback.
-
-### RTSP over WebSocket
+### RTSP über WebSocket
 
 ```yaml
 streams:
@@ -64,13 +53,13 @@ streams:
   dahua-rtsp-ws: rtsp://user:pass@192.168.1.123/cam/realmonitor?channel=1&subtype=1&proto=Private3#transport=ws://192.168.1.123/rtspoverwebsocket
 ```
 
-## RTSP Server
+## RTSP-Server
 
-You can get any stream as RTSP-stream: `rtsp://192.168.1.123:8554/{stream_name}`
+Sie können jeden Stream als RTSP-Stream beziehen: `rtsp://192.168.1.123:8554/{stream_name}`
 
-You can enable external password protection for your RTSP streams. Password protection is always disabled for localhost calls (ex. FFmpeg or Home Assistant on the same server).
+Sie können einen externen Passwortschutz für Ihre RTSP-Streams aktivieren. Der Passwortschutz ist für localhost-Aufrufe immer deaktiviert (z. B. FFmpeg oder Home Assistant auf demselben Server).
 
-### Configuration
+### Konfiguration
 
 ```yaml
 rtsp:
@@ -80,25 +69,25 @@ rtsp:
   default_query: "video&audio"  # optional, default codecs filters 
 ```
 
-By default go2rtc provide RTSP-stream with only one first video and only one first audio. You can change it with the `default_query` setting:
+Standardmäßig liefert go2rtc einen RTSP-Stream mit nur einem ersten Video und nur einem ersten Audio. Sie können dies mit der Einstellung `default_query` ändern:
 
-- `default_query: "mp4"` - MP4 compatible codecs (H264, H265, AAC)
-- `default_query: "video=all&audio=all"` - all tracks from all source (not all players can handle this)
-- `default_query: "video=h264,h265"` - only one video track (H264 or H265)
-- `default_query: "video&audio=all"` - only one first any video and all audio as separate tracks
+- `default_query: "mp4"` – MP4-kompatible Codecs (H264, H265, AAC)
+- `default_query: "video=all&audio=all"` – alle Tracks aus allen Quellen (nicht alle Player können damit umgehen)
+- `default_query: "video=h264,h265"` – nur ein Video-Track (H264 oder H265)
+- `default_query: "video&audio=all"` – nur ein erstes beliebiges Video und alle Audios als separate Tracks
 
-Read more about [codecs filters](../../README.md#codecs-filters).
+Mehr zu [Codec-Filtern](../../README.md#codec-filter).
 
-## Streaming ingest
+## Streaming-Ingest
 
 ```shell
 ffmpeg -re -i BigBuckBunny.mp4 -c copy -rtsp_transport tcp -f rtsp rtsp://localhost:8554/camera1
 ```
 
-## Two-way audio
+## Zweiwege-Audio
 
-Before purchasing, it is difficult to understand whether the camera supports two-way audio via the RTSP protocol or not. This isn't usually mentioned in a camera's description. You can only find out by reading reviews from real buyers.
+Vor dem Kauf ist es schwierig zu verstehen, ob die Kamera Zweiwege-Audio über das RTSP-Protokoll unterstützt oder nicht. Dies wird in der Regel nicht in der Kamerabeschreibung erwähnt. Sie können es nur durch das Lesen von Rezensionen echter Käufer herausfinden.
 
-A camera is considered to support two-way audio if it supports the ONVIF Profile T protocol. But in reality, this isn't always the case. And the ONVIF protocol has no connection with the camera's RTSP implementation.
+Eine Kamera gilt als Zweiwege-Audio-fähig, wenn sie das ONVIF-Profile-T-Protokoll unterstützt. In der Realität ist dies jedoch nicht immer der Fall. Und das ONVIF-Protokoll hat keinen Zusammenhang mit der RTSP-Implementierung der Kamera.
 
-In go2rtc you can find out if the camera supports two-way audio via WebUI > stream probe.
+In go2rtc können Sie über WebUI > Stream-Probe herausfinden, ob die Kamera Zweiwege-Audio unterstützt.

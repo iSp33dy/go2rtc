@@ -11,9 +11,9 @@ if DTS == 0 {
 }
 ```
 
-- MPEG-TS container uses PTS and optional DTS.
-- MP4 container uses DTS and CTS
-- RTP container uses PTS
+- Der MPEG-TS-Container verwendet PTS und optional DTS.
+- Der MP4-Container verwendet DTS und CTS
+- Der RTP-Container verwendet PTS
 
 ## MPEG-TS
 
@@ -28,7 +28,7 @@ Tapo:
 - H264: PESID=68, StreamType=27, StreamID=224
 - AAC: PESID=69, StreamType=144, StreamID=192
 
-## Useful links
+## Nützliche Links
 
 - https://github.com/theREDspace/video-onboarding/blob/main/MPEGTS%20Knowledge.md
 - https://en.wikipedia.org/wiki/MPEG_transport_stream

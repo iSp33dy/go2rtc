@@ -2,38 +2,38 @@
 
 [`new in v1.9.13`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.9.13)
 
-This source allows you to view cameras from the [Xiaomi Mi Home](https://home.mi.com/) ecosystem.
+Diese Quelle ermöglicht die Ansicht von Kameras aus dem [Xiaomi Mi Home](https://home.mi.com/)-Ökosystem.
 
-Since 2020, Xiaomi has introduced a unified protocol for cameras called `miss`. I think it means **Mi Secure Streaming**. Until this point, the camera protocols were in chaos. Almost every model had different authorization, encryption, command lists, and media packet formats.
+Seit 2020 hat Xiaomi ein einheitliches Protokoll für Kameras namens `miss` eingeführt. Ich denke, es steht für **Mi Secure Streaming**. Bis dahin herrschte bei den Kameraprotokollen Chaos. Fast jedes Modell hatte unterschiedliche Autorisierung, Verschlüsselung, Befehlslisten und Medienpaketformate.
 
-go2rtc supports two formats: `xiaomi/mess` and `xiaomi/legacy`.
-And multiple P2P protocols: `cs2+udp`, `cs2+tcp`, several versions of `tutk+udp`.
+go2rtc unterstützt zwei Formate: `xiaomi/mess` und `xiaomi/legacy`.
+Und mehrere P2P-Protokolle: `cs2+udp`, `cs2+tcp`, mehrere Versionen von `tutk+udp`.
 
-Almost all cameras in the `xiaomi/mess` format and the `cs2` protocol work well.
-Older `xiaomi/legacy` format cameras may have support issues.
-The `tutk` protocol is the worst thing that's ever happened to the P2P world. It works terribly.
+Fast alle Kameras im Format `xiaomi/mess` mit dem Protokoll `cs2` funktionieren gut.
+Ältere Kameras im Format `xiaomi/legacy` können Probleme bei der Unterstützung haben.
+Das Protokoll `tutk` ist das Schlimmste, was der P2P-Welt je passiert ist. Es funktioniert furchtbar.
 
-**Important:**
+**Wichtig:**
 
-1. **Not all cameras are supported**. The list of supported cameras is collected in [this file](DEVICES.md).
-2. Each time you connect to the camera, you need Internet access to obtain encryption keys.
-3. Connection to the camera is local only: the camera and go2rtc server must be on the same local network, and the firewall must allow incoming connections to go2rtc.
+1. **Nicht alle Kameras werden unterstützt**. Die Liste der unterstützten Kameras wird in [diesem Issue](https://github.com/AlexxIT/go2rtc/issues/1982) gesammelt.
+2. Jedes Mal, wenn du dich mit der Kamera verbindest, benötigst du Internetzugang, um die Verschlüsselungsschlüssel zu erhalten.
+3. Die Verbindung zur Kamera erfolgt nur lokal.
 
-**Features:**
+**Funktionen:**
 
-- Multiple Xiaomi accounts supported
-- Cameras from multiple regions are supported for a single account
-- Two-way audio is supported
-- Cameras with multiple lenses are supported
+- Mehrere Xiaomi-Konten werden unterstützt
+- Kameras aus mehreren Regionen werden für ein einzelnes Konto unterstützt
+- Zweiwege-Audio wird unterstützt
+- Kameras mit mehreren Objektiven werden unterstützt
 
-## Setup
+## Einrichtung
 
-1. Go to go2rtc WebUI > Add > Xiaomi > Login with username and password
-2. Receive verification code by email or phone if required.
-3. Complete the captcha if required.
-4. If everything is OK, your account will be added, and you can load cameras from it.
+1. Gehe zu go2rtc WebUI > Add > Xiaomi > Login mit Benutzername und Passwort
+2. Erhalte bei Bedarf einen Bestätigungscode per E-Mail oder Telefon.
+3. Löse bei Bedarf das Captcha.
+4. Wenn alles in Ordnung ist, wird dein Konto hinzugefügt und du kannst die Kameras daraus laden.
 
-**Example**
+**Beispiel**
 
 ```yaml
 xiaomi:
@@ -43,31 +43,22 @@ streams:
   xiaomi1: xiaomi://1234567890:cn@192.168.1.123?did=9876543210&model=isa.camera.hlc7
 ```
 
-## Configuration
+## Konfiguration
 
-Quality in the `miss` protocol is specified by a number from 0 to 5. Usually 0 means auto, 1 - sd, 2 - hd.
-Go2rtc by default sets quality to 2. But some new cameras have HD quality at number 3.
-Old cameras may have broken codec settings at number 3, so this number should not be set for all cameras.
+Die Qualität im `miss`-Protokoll wird durch eine Zahl von 0 bis 5 angegeben. Üblicherweise bedeutet 0 auto, 1 - sd, 2 - hd.
+go2rtc setzt die Qualität standardmäßig auf 2. Manche neuen Kameras haben jedoch HD-Qualität bei Nummer 3.
+Ältere Kameras können bei Nummer 3 fehlerhafte Codec-Einstellungen haben, daher sollte diese Nummer nicht für alle Kameras gesetzt werden.
 
-You can change camera quality: `subtype=hd/sd/auto/0-5`.
+Du kannst die Kameraqualität ändern: `subtype=hd/sd/auto/0-5`.
 
 ```yaml
 streams:
   xiaomi1: xiaomi://***&subtype=sd
 ```
 
-You can use a second channel for dual cameras: `channel=2`.
+Du kannst bei Dual-Kameras einen zweiten Kanal verwenden: `channel=2`.
 
 ```yaml
 streams:
   xiaomi1: xiaomi://***&channel=2
 ```
-
-Battery cameras that connect through a hub (e.g. `mxiang.camera.mwc11` cameras with the `mxiang.camera.mwc10` hub) have no IP of their own. Use the hub's IP, DID and model, and select the camera with `subdid=<camera DID>`:
-
-```yaml
-streams:
-  xiaomi1: xiaomi://<userid>:<region>@<hub-ip>?did=<hub-did>&model=<hub-model>&subdid=<cam-did>
-```
-
-These cameras sleep most of the time; the hub wakes them on request, so the first frame can take a few seconds.

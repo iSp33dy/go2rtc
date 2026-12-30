@@ -1,4 +1,4 @@
-## Useful links
+## Nützliche Links
 
 - https://developer.tuya.com/en/docs/iot/webrtc?id=Kacsd4x2hl0se
 - https://github.com/tuya/webrtc-demo-go

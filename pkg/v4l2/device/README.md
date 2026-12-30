@@ -1,6 +1,6 @@
 # Video For Linux Two
 
-Build on Ubuntu
+Kompilieren unter Ubuntu
 
 ```bash
 sudo apt install gcc-x86-64-linux-gnu
@@ -18,6 +18,6 @@ mipsel-linux-gnu-gcc -w -static videodev2_arch.c -o videodev2_mipsel -D_TIME_BIT
 riscv64-linux-gnu-gcc -w -static videodev2_arch.c -o videodev2_riscv64
 ```
 
-## Useful links
+## Nützliche Links
 
 - https://github.com/torvalds/linux/blob/master/include/uapi/linux/videodev2.h

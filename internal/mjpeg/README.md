@@ -1,21 +1,21 @@
 # Motion JPEG
 
-- This module can provide and receive streams in MJPEG format.
-- This module is also responsible for receiving snapshots in JPEG format.
-- This module also supports streaming to the server console (terminal) in the **animated ASCII art** format.
+- Dieses Modul kann Streams im MJPEG-Format bereitstellen und empfangen.
+- Dieses Modul ist auch für den Empfang von Snapshots im JPEG-Format zuständig.
+- Dieses Modul unterstützt außerdem das Streaming auf die Serverkonsole (Terminal) im Format **animierte ASCII-Kunst**.
 
-## MJPEG Client
+## MJPEG-Client
 
-**Important.** For a stream in MJPEG format, your source MUST contain the MJPEG codec. If your stream has the MJPEG codec, you can receive an **MJPEG stream** or **JPEG snapshots** via the API.
+**Wichtig.** Für einen Stream im MJPEG-Format MUSS Ihre Quelle den MJPEG-Codec enthalten. Wenn Ihr Stream den MJPEG-Codec enthält, können Sie über die API einen **MJPEG-Stream** oder **JPEG-Snapshots** beziehen.
 
-You can receive an MJPEG stream in several ways:
+Sie können einen MJPEG-Stream auf verschiedene Arten beziehen:
 
-- some cameras support MJPEG codec inside [RTSP stream](../rtsp/README.md) (ex. second stream for Dahua cameras)
-- some cameras have an HTTP link with [MJPEG stream](../http/README.md)
-- some cameras have an HTTP link with snapshots - go2rtc can convert them to [MJPEG stream](../http/README.md)
-- you can convert an H264/H265 stream from your camera via [FFmpeg integration](../ffmpeg/README.md)
+- Einige Kameras unterstützen den MJPEG-Codec innerhalb eines [RTSP-Streams](../rtsp/README.md) (z. B. der zweite Stream bei Dahua-Kameras)
+- Einige Kameras haben einen HTTP-Link mit [MJPEG-Stream](../http/README.md)
+- Einige Kameras haben einen HTTP-Link mit Snapshots – go2rtc kann sie in einen [MJPEG-Stream](../http/README.md) umwandeln
+- Sie können einen H264/H265-Stream Ihrer Kamera über die [FFmpeg-Integration](../ffmpeg/README.md) umwandeln
 
-With this example, your stream will have both H264 and MJPEG codecs:
+Mit diesem Beispiel hat Ihr Stream sowohl H264- als auch MJPEG-Codecs:
 
 ```yaml
 streams:
@@ -24,11 +24,11 @@ streams:
     - ffmpeg:camera1#video=mjpeg
 ```
 
-## MJPEG Server
+## MJPEG-Server
 
 ### mpjpeg
 
-Output a stream in [MJPEG](https://en.wikipedia.org/wiki/Motion_JPEG) format. In [FFmpeg](https://ffmpeg.org/), this format is called `mpjpeg` because it contains HTTP headers.
+Einen Stream im [MJPEG](https://en.wikipedia.org/wiki/Motion_JPEG)-Format ausgeben. In [FFmpeg](https://ffmpeg.org/) heißt dieses Format `mpjpeg`, weil es HTTP-Header enthält.
 
 ```
 ffplay http://192.168.1.123:1984/api/stream.mjpeg?src=camera1
@@ -36,54 +36,54 @@ ffplay http://192.168.1.123:1984/api/stream.mjpeg?src=camera1
 
 ### jpeg
 
-Receiving a JPEG snapshot.
+Empfang eines JPEG-Snapshots.
 
 ```
 curl http://192.168.1.123:1984/api/frame.jpeg?src=camera1
 ```
 
-- You can use `width`/`w` and/or `height`/`h` parameters.
-- You can use `rotate` param with `90`, `180`, `270` or `-90` values.
-- You can use `hardware`/`hw` param [read more](https://github.com/AlexxIT/go2rtc/wiki/Hardware-acceleration).
-- You can use `cache` param (`1m`, `10s`, etc.) to get a cached snapshot.
-  - The snapshot is cached only when requested with the `cache` parameter.
-  - A cached snapshot will be used if its time is not older than the time specified in the `cache` parameter.
-  - The `cache` parameter does not check the image dimensions from the cache and those specified in the query.
+- Sie können die Parameter `width`/`w` und/oder `height`/`h` verwenden.
+- Sie können den Parameter `rotate` mit den Werten `90`, `180`, `270` oder `-90` verwenden.
+- Sie können den Parameter `hardware`/`hw` verwenden, [mehr dazu](https://github.com/AlexxIT/go2rtc/wiki/Hardware-acceleration).
+- Sie können den Parameter `cache` (`1m`, `10s` usw.) verwenden, um einen zwischengespeicherten Snapshot zu erhalten.
+  - Der Snapshot wird nur zwischengespeichert, wenn er mit dem Parameter `cache` angefordert wird.
+  - Ein zwischengespeicherter Snapshot wird verwendet, wenn sein Alter nicht größer ist als die im Parameter `cache` angegebene Zeit.
+  - Der Parameter `cache` prüft nicht die Bildabmessungen aus dem Cache und jene aus der Abfrage.
 
 ### ascii
 
-Stream as ASCII to Terminal. This format is just for fun. You can boast to your friends that you can stream cameras even to the server console without a GUI.
+Stream als ASCII im Terminal. Dieses Format dient nur der Unterhaltung. Sie können vor Ihren Freunden angeben, dass Sie Kameras sogar auf die Serverkonsole ohne GUI streamen können.
 
 [![](https://img.youtube.com/vi/sHj_3h_sX7M/mqdefault.jpg)](https://www.youtube.com/watch?v=sHj_3h_sX7M)
 
-> The demo video features a combination of several settings for this format with added audio. Of course, the format doesn't support audio out of the box.
+> Das Demo-Video zeigt eine Kombination mehrerer Einstellungen für dieses Format mit hinzugefügtem Audio. Natürlich unterstützt das Format Audio nicht ohne weiteres.
 
-**Tips**
+**Tipps**
 
-- this feature works only with MJPEG codec (use transcoding)
-- choose a low frame rate (FPS)
-- choose the width and height to fit in your terminal
-- different terminals support different numbers of colors (8, 256, rgb)
-- URL-encode the `text` parameter
-- you can stream any camera or file from disk
+- Diese Funktion funktioniert nur mit dem MJPEG-Codec (verwenden Sie Transkodierung)
+- Wählen Sie eine niedrige Bildrate (FPS)
+- Wählen Sie Breite und Höhe passend zu Ihrem Terminal
+- Verschiedene Terminals unterstützen unterschiedliche Anzahlen von Farben (8, 256, rgb)
+- URL-kodieren Sie den Parameter `text`
+- Sie können jede Kamera oder Datei von der Festplatte streamen
 
-**go2rtc.yaml** - transcoding to MJPEG, terminal size - 210x59 (16/9), fps - 10
+**go2rtc.yaml** – Transkodierung zu MJPEG, Terminalgröße – 210x59 (16/9), fps – 10
 
 ```yaml
 streams:
   gamazda: ffmpeg:gamazda.mp4#video=mjpeg#hardware#width=210#height=59#raw=-r 10
 ```
 
-**API params**
+**API-Parameter**
 
-- `color` - foreground color, values: empty, `8`, `256`, `rgb`, [SGR](https://en.wikipedia.org/wiki/ANSI_escape_code)
-  - example: `30` (black), `37` (white), `38;5;226` (yellow)
-- `back` - background color, values: empty, `8`, `256`, `rgb`, [SGR](https://en.wikipedia.org/wiki/ANSI_escape_code)
-  - example: `40` (black), `47` (white), `48;5;226` (yellow)
-- `text` - character set, values: empty, one character, `block`, list of chars (in order of brightness)
-  - example: `%20` (space), `block` (keyword for block elements), `ox` (two chars)
+- `color` – Vordergrundfarbe, Werte: leer, `8`, `256`, `rgb`, [SGR](https://en.wikipedia.org/wiki/ANSI_escape_code)
+  - Beispiel: `30` (schwarz), `37` (weiß), `38;5;226` (gelb)
+- `back` – Hintergrundfarbe, Werte: leer, `8`, `256`, `rgb`, [SGR](https://en.wikipedia.org/wiki/ANSI_escape_code)
+  - Beispiel: `40` (schwarz), `47` (weiß), `48;5;226` (gelb)
+- `text` – Zeichensatz, Werte: leer, ein Zeichen, `block`, Liste von Zeichen (in der Reihenfolge der Helligkeit)
+  - Beispiel: `%20` (Leerzeichen), `block` (Schlüsselwort für Blockelemente), `ox` (zwei Zeichen)
 
-**Examples**
+**Beispiele**
 
 ```bash
 % curl "http://192.168.1.123:1984/api/stream.ascii?src=gamazda"
@@ -95,13 +95,13 @@ streams:
 
 ### yuv4mpegpipe
 
-Raw [YUV](https://en.wikipedia.org/wiki/Y%E2%80%B2UV) frame stream with [YUV4MPEG](https://manned.org/yuv4mpeg) header.
+Rohdaten-[YUV](https://en.wikipedia.org/wiki/Y%E2%80%B2UV)-Framestream mit [YUV4MPEG](https://manned.org/yuv4mpeg)-Header.
 
 ```
 ffplay http://192.168.1.123:1984/api/stream.y4m?src=camera1
 ```
 
-## Streaming ingest
+## Streaming-Ingest
 
 ```shell
 ffmpeg -re -i BigBuckBunny.mp4 -c mjpeg -f mpjpeg http://localhost:1984/api/stream.mjpeg?dst=camera1

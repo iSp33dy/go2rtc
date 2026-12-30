@@ -2,28 +2,28 @@
 
 [`new in v1.8.3`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.8.3)
 
-Support streaming from [GoPro](https://gopro.com/) cameras, connected via USB or Wi-Fi to Linux, Mac, Windows.
+Unterstützt das Streamen von [GoPro](https://gopro.com/)-Kameras, die über USB oder Wi-Fi mit Linux, Mac oder Windows verbunden sind.
 
-Supported models: HERO9, HERO10, HERO11, HERO12.  
-Supported OS: Linux, Mac, Windows, [HassOS](https://www.home-assistant.io/installation/)
+Unterstützte Modelle: HERO9, HERO10, HERO11, HERO12.  
+Unterstützte Betriebssysteme: Linux, Mac, Windows, [HassOS](https://www.home-assistant.io/installation/)
 
-Other camera models have different APIs. I will try to add them in future versions.
+Andere Kameramodelle haben andere APIs. Ich werde versuchen, sie in zukünftigen Versionen hinzuzufügen.
 
-## Configuration
+## Konfiguration
 
-- USB-connected cameras create a new network interface in the system
-- Linux users do not need to install anything
-- Windows users should install the [network driver](https://community.gopro.com/s/article/GoPro-Webcam)
-- if the camera is detected but the stream does not start, you need to disable the firewall
+- Über USB verbundene Kameras erstellen im System eine neue Netzwerkschnittstelle
+- Linux-Nutzer müssen nichts installieren
+- Windows-Nutzer sollten den [Netzwerktreiber](https://community.gopro.com/s/article/GoPro-Webcam) installieren
+- Wenn die Kamera erkannt wird, aber der Stream nicht startet, musst du die Firewall deaktivieren
 
-1. Discover camera address: WebUI > Add > GoPro
-2. Add camera to config
+1. Kameradresse ermitteln: WebUI > Add > GoPro
+2. Kamera zur Konfiguration hinzufügen
 
 ```yaml
 streams:
   hero12: gopro://172.20.100.51
 ```
 
-## Useful links
+## Nützliche Links
 
 - https://gopro.github.io/OpenGoPro/

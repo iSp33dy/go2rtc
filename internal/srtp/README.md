@@ -1,11 +1,11 @@
 # SRTP
 
-This is a support module for the [HomeKit](../homekit/README.md) module.
+Dies ist ein Zusatzmodul für das [HomeKit](../homekit/README.md)-Modul.
 
 > [!NOTE]
-> This module can be removed and its functionality transferred to the homekit module.
+> Dieses Modul kann entfernt und seine Funktionalität an das HomeKit-Modul übertragen werden.
 
-## Configuration
+## Konfiguration
 
 ```yaml
 srtp:

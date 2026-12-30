@@ -1,18 +1,18 @@
 # Yandex
 
-Source for receiving stream from new [Yandex IP camera](https://alice.yandex.ru/smart-home/security/ipcamera).
+Quelle zum Empfangen eines Streams von der neuen [Yandex-IP-Kamera](https://alice.yandex.ru/smart-home/security/ipcamera).
 
-## Get Yandex token
+## Yandex-Token abrufen
 
-1. Install HomeAssistant integration [YandexStation](https://github.com/AlexxIT/YandexStation).
-2. Copy token from HomeAssistant config folder: `/config/.storage/core.config_entries`, key: `"x_token"`.
+1. Installieren Sie die HomeAssistant-Integration [YandexStation](https://github.com/AlexxIT/YandexStation).
+2. Kopieren Sie das Token aus dem HomeAssistant-Konfigurationsordner: `/config/.storage/core.config_entries`, Schlüssel: `"x_token"`.
 
-## Get device ID
+## Geräte-ID abrufen
 
-1. Open this link in any browser: https://iot.quasar.yandex.ru/m/v3/user/devices
-2. Copy ID of your camera, key: `"id"`.
+1. Öffnen Sie diesen Link in einem beliebigen Browser: https://iot.quasar.yandex.ru/m/v3/user/devices
+2. Kopieren Sie die ID Ihrer Kamera, Schlüssel: `"id"`.
 
-## Configuration
+## Konfiguration
 
 ```yaml
 streams:

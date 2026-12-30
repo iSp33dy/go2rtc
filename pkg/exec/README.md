@@ -173,11 +173,3 @@ termination provides no guarantee that a child exits; Linux group supervision
 and `Pdeathsig` are also disabled in that mode. Processes that leave the Linux
 process group are not guaranteed to be cleaned up.
 
-## Tests
-
-```sh
-go test -race ./pkg/exec
-```
-
-The tests exercise process lifecycle, stdout retention, stderr capture, I/O
-deadlines, termination options and Linux process group cleanup.

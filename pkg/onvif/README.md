@@ -1,17 +1,17 @@
-## Profiles
+## Profile
 
-- Profile A - For access control configuration
-- Profile C - For door control and event management
-- Profile S - For basic video streaming
-  - Video streaming and configuration
-- Profile T - For advanced video streaming
-  - H.264 / H.265 video compression
-  - Imaging settings
-  - Motion alarm and tampering events
-  - Metadata streaming
-  - Bi-directional audio
+- Profil A - Für die Zugriffskontroll-Konfiguration
+- Profil C - Für Türsteuerung und Ereignisverwaltung
+- Profil S - Für einfaches Video-Streaming
+  - Video-Streaming und Konfiguration
+- Profil T - Für erweitertes Video-Streaming
+  - H.264-/H.265-Videokompression
+  - Bildeinstellungen
+  - Bewegungsalarm- und Manipulationsereignisse
+  - Metadaten-Streaming
+  - Bidirektionales Audio
 
-## Services
+## Dienste
 
 https://www.onvif.org/profiles/specifications/
 
@@ -23,14 +23,14 @@ https://www.onvif.org/profiles/specifications/
 
 |                        | Dahua   | Reolink | TP-Link |
 |------------------------|---------|---------|---------|
-| GetCapabilities        | no auth | no auth | no auth |
-| GetServices            | no auth | no auth | no auth |
-| GetServiceCapabilities | no auth | no auth | auth    |
-| GetSystemDateAndTime   | no auth | no auth | no auth |
-| GetNetworkInterfaces   | auth    | auth    | auth    |
-| GetDeviceInformation   | auth    | auth    | auth    |
-| GetProfiles            | auth    | auth    | auth    |
-| GetScopes              | auth    | auth    | auth    |
+| GetCapabilities        | ohne Authentifizierung | ohne Authentifizierung | ohne Authentifizierung |
+| GetServices            | ohne Authentifizierung | ohne Authentifizierung | ohne Authentifizierung |
+| GetServiceCapabilities | ohne Authentifizierung | ohne Authentifizierung | Authentifizierung    |
+| GetSystemDateAndTime   | ohne Authentifizierung | ohne Authentifizierung | ohne Authentifizierung |
+| GetNetworkInterfaces   | Authentifizierung    | Authentifizierung    | Authentifizierung    |
+| GetDeviceInformation   | Authentifizierung    | Authentifizierung    | Authentifizierung    |
+| GetProfiles            | Authentifizierung    | Authentifizierung    | Authentifizierung    |
+| GetScopes              | Authentifizierung    | Authentifizierung    | Authentifizierung    |
 
 - Dahua - onvif://192.168.10.90:80
 - Reolink - onvif://192.168.10.92:8000

@@ -1,46 +1,46 @@
 # Streams
 
-This core module is responsible for managing the stream list.
+Dieses Kernmodul ist für die Verwaltung der Stream-Liste zuständig.
 
-## Stream to camera
+## Stream an die Kamera
 
-[`new in v1.3.0`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.3.0)
+[`neu in v1.3.0`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.3.0)
 
-go2rtc supports playing audio files (ex. music or [TTS](https://www.home-assistant.io/integrations/#text-to-speech)) and live streams (ex. radio) on cameras with [two-way audio](../../README.md#two-way-audio) support.
+go2rtc unterstützt das Abspielen von Audiodateien (z. B. Musik oder [TTS](https://www.home-assistant.io/integrations/#text-to-speech)) und Live-Streams (z. B. Radio) auf Kameras mit [Zweiwege-Audio](../../README.md#zwei-wege-audio)-Unterstützung.
 
-API example:
+API-Beispiel:
 
 ```text
 POST http://localhost:1984/api/streams?dst=camera1&src=ffmpeg:http://example.com/song.mp3#audio=pcma#input=file
 ```
 
-- you can stream: local files, web files, live streams or any format, supported by FFmpeg
-- you should use [ffmpeg source](../ffmpeg/README.md) for transcoding audio to codec, that your camera supports
-- you can check camera codecs on the go2rtc WebUI info page when the stream is active
-- some cameras support only low quality `PCMA/8000` codec (ex. [Tapo](../tapo/README.md))
-- it is recommended to choose higher quality formats if your camera supports them (ex. `PCMA/48000` for some Dahua cameras)
-- if you play files over `http` link, you need to add `#input=file` params for transcoding, so the file will be transcoded and played in real time
-- if you play live streams, you should skip `#input` param, because it is already in real time
-- you can stop active playback by calling the API with the empty `src` parameter
-- you will see one active producer and one active consumer in go2rtc WebUI info page during streaming
+- Sie können streamen: lokale Dateien, Webdateien, Live-Streams oder jedes Format, das von FFmpeg unterstützt wird
+- Für die Transkodierung von Audio in einen Codec, den Ihre Kamera unterstützt, sollten Sie die [ffmpeg-Quelle](../ffmpeg/README.md) verwenden
+- Sie können die Kameracodecs auf der Info-Seite der go2rtc-WebUI prüfen, während der Stream aktiv ist
+- Einige Kameras unterstützen nur den Codec `PCMA/8000` in niedriger Qualität (z. B. [Tapo](../tapo/README.md))
+- Es wird empfohlen, Formate höherer Qualität zu wählen, wenn Ihre Kamera sie unterstützt (z. B. `PCMA/48000` für einige Dahua-Kameras)
+- Wenn Sie Dateien über einen `http`-Link abspielen, müssen Sie die Parameter `#input=file` für die Transkodierung hinzufügen, damit die Datei transkodiert und in Echtzeit abgespielt wird
+- Wenn Sie Live-Streams abspielen, sollten Sie den Parameter `#input` weglassen, da sie bereits in Echtzeit vorliegen
+- Sie können die aktive Wiedergabe stoppen, indem Sie die API mit dem leeren Parameter `src` aufrufen
+- Während des Streamings sehen Sie auf der Info-Seite der go2rtc-WebUI einen aktiven Producer und einen aktiven Consumer
 
-## Publish stream
+## Stream veröffentlichen
 
-[`new in v1.8.0`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.8.0)
+[`neu in v1.8.0`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.8.0)
 
-You can publish any stream to streaming services (YouTube, Telegram, etc.) via RTMP/RTMPS. Important:
+Sie können jeden Stream über RTMP/RTMPS auf Streaming-Dienste (YouTube, Telegram usw.) veröffentlichen. Wichtig:
 
-- Supported codecs: H264 for video and AAC for audio
-- AAC audio is required for YouTube; videos without audio will not work
-- You don't need to enable [RTMP module](../rtmp/README.md) listening for this task
+- Unterstützte Codecs: H264 für Video und AAC für Audio
+- AAC-Audio ist für YouTube erforderlich; Videos ohne Audio funktionieren nicht
+- Sie müssen für diese Aufgabe nicht den [RTMP-Modul](../rtmp/README.md)-Listener aktivieren
 
-You can use the API:
+Sie können die API verwenden:
 
 ```text
 POST http://localhost:1984/api/streams?src=camera1&dst=rtmps://...
 ```
 
-Or config file:
+Oder die Konfigurationsdatei:
 
 ```yaml
 publish:
@@ -59,14 +59,14 @@ streams:
     - ffmpeg:rtsp://user:pass@192.168.1.123/stream1#video=copy#audio=aac
 ```
 
-- **Telegram Desktop App** > Any public or private channel or group (where you admin) > Live stream > Start with... > Start streaming.
-- **YouTube** > Create > Go live > Stream latency: Ultra low-latency > Copy: Stream URL + Stream key.
+- **Telegram Desktop App** > Ein beliebiger öffentlicher oder privater Kanal oder eine Gruppe (in der Sie Admin sind) > Live-Stream > Starten mit... > Streaming starten.
+- **YouTube** > Erstellen > Live gehen > Stream-Latenz: Ultra low-latency > Kopieren: Stream-URL + Stream-Schlüssel.
 
-## Preload stream
+## Stream vorladen
 
-[`new in v1.9.11`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.9.11)
+[`neu in v1.9.11`](https://github.com/AlexxIT/go2rtc/releases/tag/v1.9.11)
 
-You can preload any stream on go2rtc start. This is useful for cameras that take a long time to start up.
+Sie können jeden Stream beim Start von go2rtc vorladen. Dies ist für Kameras nützlich, deren Start lange dauert.
 
 ```yaml
 preload:
@@ -84,7 +84,7 @@ streams:
     - ffmpeg:camera3#video=h264#audio=opus#hardware
 ```
 
-## Examples
+## Beispiele
 
 ```yaml
 streams:
